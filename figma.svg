@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2720" height="1220" viewBox="0 0 2720 1220">
+  <!-- Figma Canvas Background -->
+  <rect id="Figma_Canvas_Bg" width="2720" height="1220" fill="#E6E1E3" />
+
+  <!-- ================= DESIGN SYSTEM & WCAG AAA ACCESSIBILITY HEADER ================= -->
+  <g id="Section_00_Design_System_Tokens" transform="translate(40, 32)">
+    <rect width="2640" height="230" rx="20" fill="#FFFFFF" stroke="#D5C5C9" stroke-width="2" />
+    <!-- Ren-Ai Official Cross + Heart Emblem -->
+    <g id="Logo_RenAi_Emblem" transform="translate(32, 30)">
+      <rect x="20" y="0" width="20" height="60" rx="5" fill="#EA8928" />
+      <rect x="0" y="20" width="60" height="20" rx="5" fill="#EA8928" />
+      <rect x="15" y="15" width="30" height="30" rx="7" fill="#FFFFFF" />
+      <path d="M30 41C30 41 19 33.8 19 26.8C19 23.2 21.8 21 25 21C27.1 21 28.9 22.1 30 23.8C31.1 22.1 32.9 21 35 21C38.2 21 41 23.2 41 26.8C41 33.8 30 41 30 41Z" fill="#C23E62" />
+    </g>
+    <text x="112" y="55" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="26" font-weight="800" fill="#A62648">財團法人新竹市天主教仁愛社會福利基金會｜故事好幫手 Figma UI/UX 設計規範畫布</text>
+    <text x="112" y="86" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="16" font-weight="600" fill="#4A3B3E">色系來源：仁愛官網 (www.charity.org.tw) 實證色票　｜　無障礙標準：WCAG 2.1 AAA 高對比 (7.6:1 ~ 16.5:1) ＋ 中高齡友善一頁一步驟 ＋ 60px 超大觸控目標</text>
+
+    <!-- Color Tokens -->
+    <g id="Swatches_Row" transform="translate(32, 112)">
+      <g id="Token_Primary_Rose">
+        <rect width="310" height="92" rx="12" fill="#FDF6F7" stroke="#E598AC" />
+        <rect x="12" y="12" width="68" height="68" rx="10" fill="#A62648" />
+        <text x="94" y="38" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">仁愛玫瑰紅 Primary</text>
+        <text x="94" y="60" font-family="monospace" font-size="14" fill="#4A3B3E">#A62648 (AAA 7.6:1)</text>
+        <text x="94" y="78" font-family="PingFang TC, sans-serif" font-size="12" fill="#4A3B3E">官網Logo與教保圍裙主色</text>
+      </g>
+      <g id="Token_Sakura_Blush" transform="translate(330, 0)">
+        <rect width="310" height="92" rx="12" fill="#FDF6F7" stroke="#E598AC" />
+        <rect x="12" y="12" width="68" height="68" rx="10" fill="#FCEEEF" stroke="#E598AC" stroke-width="2" />
+        <text x="94" y="38" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">櫻花粉柔框 Blush</text>
+        <text x="94" y="60" font-family="monospace" font-size="14" fill="#4A3B3E">#FCEEEF / #E598AC</text>
+        <text x="94" y="78" font-family="PingFang TC, sans-serif" font-size="12" fill="#4A3B3E">官網「消息活動」標題粉框</text>
+      </g>
+      <g id="Token_Agape_Amber" transform="translate(660, 0)">
+        <rect width="310" height="92" rx="12" fill="#FFF5EA" stroke="#EDA968" />
+        <rect x="12" y="12" width="68" height="68" rx="10" fill="#EA8928" />
+        <text x="94" y="38" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">博愛十字暖橘 Amber</text>
+        <text x="94" y="60" font-family="monospace" font-size="14" fill="#8F4700">#EA8928 / 字 #8F4700</text>
+        <text x="94" y="78" font-family="PingFang TC, sans-serif" font-size="12" fill="#4A3B3E">官網十字徽章與捐款提示色</text>
+      </g>
+      <g id="Token_A11y_Green" transform="translate(990, 0)">
+        <rect width="310" height="92" rx="12" fill="#EAF6F0" stroke="#7FC49F" />
+        <rect x="12" y="12" width="68" height="68" rx="10" fill="#1B633E" />
+        <text x="94" y="38" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">無障礙安心綠 Success</text>
+        <text x="94" y="60" font-family="monospace" font-size="14" fill="#1B633E">#1B633E (AAA 7.4:1)</text>
+        <text x="94" y="78" font-family="PingFang TC, sans-serif" font-size="12" fill="#4A3B3E">離線存檔與後台已接球狀態</text>
+      </g>
+      <g id="Token_Cocoa_Ink" transform="translate(1320, 0)">
+        <rect width="310" height="92" rx="12" fill="#FFFFFF" stroke="#7A666B" />
+        <rect x="12" y="12" width="68" height="68" rx="10" fill="#1F1719" />
+        <text x="94" y="38" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">愛心樹深可可字 Ink</text>
+        <text x="94" y="60" font-family="monospace" font-size="14" fill="#4A3B3E">#1F1719 (AAA 16.5:1)</text>
+        <text x="94" y="78" font-family="PingFang TC, sans-serif" font-size="12" fill="#4A3B3E">杜絕淺灰字，長輩強光清晰</text>
+      </g>
+      <g id="Token_Senior_UX_Rules" transform="translate(1650, 0)">
+        <rect width="926" height="92" rx="12" fill="#FFF9FA" stroke="#A62648" stroke-width="1.5" />
+        <text x="20" y="32" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#A62648">中高齡友善與台灣無障礙 2.1 (MODA) 五大檢核準則（可直接拖入 Figma 拆解編輯圖層）</text>
+        <text x="20" y="56" font-family="PingFang TC, sans-serif" font-size="14" fill="#1F1719">① 零專有名詞：隱藏「服務可見線/SDGs/ORID」於後台資料庫，前場全白話對話　② 一頁只問一題：3 步驟大進度條降低認知負荷</text>
+        <text x="20" y="78" font-family="PingFang TC, sans-serif" font-size="14" fill="#1F1719">③ 三段字級放大：18px / 20.5px / 23px　④ 超大觸控鈕：高度 ≥ 60px 防誤觸　⑤ 平板雙欄自適應：iPad 橫放自動展開右側大字即時預覽</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= FRAME 01: 溫暖首頁 (390x844) ================= -->
+  <g id="Frame_01_Home_Welcome" transform="translate(40, 310)">
+    <text x="4" y="-12" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#4A3B3E">01_首頁_零術語雙主軸入口 (390×844)</text>
+    <rect width="390" height="844" rx="32" fill="#FDF6F7" stroke="#2C2225" stroke-width="4" />
+    <!-- Topbar -->
+    <rect x="4" y="4" width="382" height="72" rx="28" fill="#FFFFFF" />
+    <line x1="4" y1="76" x2="386" y2="76" stroke="#E598AC" stroke-width="3" />
+    <rect x="20" y="22" width="32" height="32" rx="8" fill="#EA8928" />
+    <text x="62" y="37" font-family="PingFang TC, sans-serif" font-size="11" font-weight="700" fill="#8F4700">新竹市天主教仁愛社會福利基金會</text>
+    <text x="62" y="57" font-family="PingFang TC, sans-serif" font-size="18" font-weight="800" fill="#A62648">仁愛故事好幫手</text>
+    <!-- Font Resizer Pill -->
+    <rect x="250" y="24" width="122" height="32" rx="16" fill="#FCEEEF" stroke="#E598AC" />
+    <rect x="253" y="27" width="42" height="26" rx="13" fill="#A62648" />
+    <text x="262" y="45" font-family="PingFang TC, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">標準</text>
+    <text x="302" y="45" font-family="PingFang TC, sans-serif" font-size="12" font-weight="800" fill="#4A3B3E">大 特大</text>
+
+    <!-- Hero Box -->
+    <rect x="20" y="98" width="350" height="190" rx="20" fill="#FCEEEF" stroke="#E598AC" stroke-width="2" />
+    <rect x="75" y="114" width="240" height="28" rx="14" fill="#EAF6F0" stroke="#7FC49F" />
+    <text x="92" y="133" font-family="PingFang TC, sans-serif" font-size="13" font-weight="800" fill="#1B633E">✓ 手機・平板離線免網路可用</text>
+    <text x="95" y="176" font-family="PingFang TC, sans-serif" font-size="23" font-weight="800" fill="#1F1719">老師、夥伴辛苦了 ❤️</text>
+    <text x="38" y="210" font-family="PingFang TC, sans-serif" font-size="15" fill="#1F1719">像聊天一樣打幾句話（或用說的），</text>
+    <text x="38" y="236" font-family="PingFang TC, sans-serif" font-size="15" fill="#1F1719">自動幫您排好「官網稿」與「季刊稿」！</text>
+
+    <!-- Primary CTA 1 -->
+    <rect x="20" y="312" width="350" height="84" rx="16" fill="#A62648" />
+    <text x="42" y="352" font-family="PingFang TC, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">✍️ 開始記下今天的故事</text>
+    <text x="74" y="378" font-family="PingFang TC, sans-serif" font-size="14" fill="#FCEEEF">只要 3 個簡單步驟，隨時可修改</text>
+
+    <!-- Primary CTA 2 -->
+    <rect x="20" y="414" width="350" height="84" rx="16" fill="#FFFFFF" stroke="#1F1719" stroke-width="2.5" />
+    <text x="42" y="454" font-family="PingFang TC, sans-serif" font-size="19" font-weight="800" fill="#1F1719">📬 看紀錄 ＆ 主管／公事組回覆</text>
+    <text x="74" y="480" font-family="PingFang TC, sans-serif" font-size="14" font-weight="700" fill="#1B633E">目前有 3 筆紀錄（可匯出總表）</text>
+
+    <!-- Reassurance Note -->
+    <rect x="20" y="524" width="350" height="164" rx="16" fill="#FFFFFF" stroke="#E6CDD3" stroke-width="2" />
+    <text x="36" y="556" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#A62648">💡 貼心小提醒</text>
+    <text x="36" y="586" font-family="PingFang TC, sans-serif" font-size="14" fill="#4A3B3E">1. 自動附上官網規定的「無障礙照片說明」</text>
+    <text x="36" y="612" font-family="PingFang TC, sans-serif" font-size="14" fill="#4A3B3E">   與該單位正確郵局劃撥帳號。</text>
+    <text x="36" y="642" font-family="PingFang TC, sans-serif" font-size="14" fill="#4A3B3E">2. 順便寫下的「缺器材、彎腰吃力」只會</text>
+    <text x="36" y="668" font-family="PingFang TC, sans-serif" font-size="14" font-weight="700" fill="#1F1719">   私下傳給專資部與公事組，不會公開！</text>
+  </g>
+
+  <!-- ================= FRAME 02: 第 1 步 選單位 (390x844) ================= -->
+  <g id="Frame_02_Step1_Select_Unit" transform="translate(476, 310)">
+    <text x="4" y="-12" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#4A3B3E">02_第1步_選服務單位與記憶署名 (390×844)</text>
+    <rect width="390" height="844" rx="32" fill="#FDF6F7" stroke="#2C2225" stroke-width="4" />
+    <!-- Progress Bar -->
+    <rect x="20" y="28" width="350" height="68" rx="14" fill="#FFFFFF" stroke="#E6CDD3" stroke-width="2" />
+    <text x="34" y="54" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#A62648">第 1 步，共 3 步：選擇服務單位</text>
+    <rect x="34" y="68" width="100" height="10" rx="5" fill="#A62648" />
+    <rect x="144" y="68" width="100" height="10" rx="5" fill="#F9DFE5" />
+    <rect x="254" y="68" width="100" height="10" rx="5" fill="#F9DFE5" />
+
+    <!-- Main Step Card -->
+    <rect x="20" y="112" width="350" height="704" rx="20" fill="#FFFFFF" stroke="#E598AC" stroke-width="2" />
+    <text x="38" y="152" font-family="PingFang TC, sans-serif" font-size="22" font-weight="800" fill="#1F1719">請問您在哪個單位服務？</text>
+    <text x="38" y="180" font-family="PingFang TC, sans-serif" font-size="14" fill="#4A3B3E">選一次就會自動記住，下次不用重選喔！</text>
+
+    <!-- Radio Card 1 Selected -->
+    <rect x="36" y="204" width="318" height="74" rx="14" fill="#FCEEEF" stroke="#A62648" stroke-width="2.5" />
+    <text x="52" y="236" font-family="PingFang TC, sans-serif" font-size="17" font-weight="800" fill="#A62648">🌅 附設晨曦發展中心</text>
+    <text x="52" y="260" font-family="PingFang TC, sans-serif" font-size="13" fill="#4A3B3E">展能組、展藝組、技發組、技陶組</text>
+    <circle cx="326" cy="241" r="14" fill="#A62648" />
+    <text x="320" y="247" font-family="sans-serif" font-size="16" font-weight="900" fill="#FFFFFF">✓</text>
+
+    <!-- Radio Card 2 -->
+    <rect x="36" y="290" width="318" height="74" rx="14" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="52" y="322" font-family="PingFang TC, sans-serif" font-size="17" font-weight="800" fill="#1F1719">🌱 仁愛基金會（據點／早療）</text>
+    <text x="52" y="346" font-family="PingFang TC, sans-serif" font-size="13" fill="#4A3B3E">西大、光復(902小舖)、竹香北、社居組</text>
+
+    <!-- Radio Card 3 -->
+    <rect x="36" y="376" width="318" height="74" rx="14" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="52" y="408" font-family="PingFang TC, sans-serif" font-size="17" font-weight="800" fill="#1F1719">🏡 仁啟小型住宿所</text>
+    <text x="52" y="432" font-family="PingFang TC, sans-serif" font-size="13" fill="#4A3B3E">夜間住宿照顧、35歲以上成功老化</text>
+
+    <!-- Dropdown & Author -->
+    <text x="38" y="486" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">選擇組別或據點：</text>
+    <rect x="36" y="498" width="318" height="54" rx="12" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="52" y="531" font-family="PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#1F1719">展藝組　　　　　　　　　　▾</text>
+
+    <text x="38" y="588" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">您的稱呼（季刊結尾署名）：</text>
+    <rect x="36" y="600" width="318" height="54" rx="12" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="52" y="633" font-family="PingFang TC, sans-serif" font-size="17" fill="#1F1719">教保員 林老師</text>
+
+    <!-- Bottom Nav -->
+    <rect x="36" y="728" width="114" height="62" rx="14" fill="#FFFFFF" stroke="#1F1719" stroke-width="2" />
+    <text x="54" y="766" font-family="PingFang TC, sans-serif" font-size="17" font-weight="800" fill="#1F1719">← 首頁</text>
+    <rect x="162" y="728" width="192" height="62" rx="14" fill="#A62648" />
+    <text x="184" y="766" font-family="PingFang TC, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">下一步：說故事 →</text>
+  </g>
+
+  <!-- ================= FRAME 03: 第 2 步 白話打字/語音說故事 (390x844) ================= -->
+  <g id="Frame_03_Step2_Tell_Story" transform="translate(912, 310)">
+    <text x="4" y="-12" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#4A3B3E">03_第2步_大字自由輸入與語音口述 (390×844)</text>
+    <rect width="390" height="844" rx="32" fill="#FDF6F7" stroke="#2C2225" stroke-width="4" />
+    <!-- Progress Bar -->
+    <rect x="20" y="28" width="350" height="68" rx="14" fill="#FFFFFF" stroke="#E6CDD3" stroke-width="2" />
+    <text x="34" y="54" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#A62648">第 2 步，共 3 步：寫下或說出新故事</text>
+    <rect x="34" y="68" width="100" height="10" rx="5" fill="#A62648" />
+    <rect x="144" y="68" width="100" height="10" rx="5" fill="#A62648" />
+    <rect x="254" y="68" width="100" height="10" rx="5" fill="#F9DFE5" />
+
+    <rect x="20" y="112" width="350" height="704" rx="20" fill="#FFFFFF" stroke="#E598AC" stroke-width="2" />
+    <text x="36" y="150" font-family="PingFang TC, sans-serif" font-size="21" font-weight="800" fill="#1F1719">今天發生了什麼溫暖的事？</text>
+
+    <text x="36" y="186" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#1F1719">主角小名（化名保護隱私）：</text>
+    <rect x="36" y="196" width="318" height="50" rx="12" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="50" y="227" font-family="PingFang TC, sans-serif" font-size="16" fill="#1F1719">小安（輪椅學員）</text>
+
+    <!-- Big Voice Dictation CTA -->
+    <rect x="36" y="262" width="318" height="54" rx="14" fill="#FCEEEF" stroke="#A62648" stroke-width="2" stroke-dasharray="6,4" />
+    <text x="58" y="295" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#A62648">🎤 點這裡直接說話變成文字</text>
+
+    <!-- High-Contrast Large Textarea -->
+    <rect x="36" y="328" width="318" height="196" rx="12" fill="#FFFFFF" stroke="#A62648" stroke-width="2.5" />
+    <text x="50" y="360" font-family="PingFang TC, sans-serif" font-size="16" fill="#1F1719">今天手作課做糖葫蘆，小安一開始</text>
+    <text x="50" y="388" font-family="PingFang TC, sans-serif" font-size="16" fill="#1F1719">對環境聲音有點緊張。我們先溫柔</text>
+    <text x="50" y="416" font-family="PingFang TC, sans-serif" font-size="16" fill="#1F1719">安撫他的情緒，慢慢扶著他的手一</text>
+    <text x="50" y="444" font-family="PingFang TC, sans-serif" font-size="16" fill="#1F1719">起把草莓裹上糖衣，小安終於露出</text>
+    <text x="50" y="472" font-family="PingFang TC, sans-serif" font-size="16" fill="#1F1719">超開心的笑容！</text>
+
+    <!-- Starter Stickers -->
+    <text x="36" y="550" font-family="PingFang TC, sans-serif" font-size="13" font-weight="700" fill="#4A3B3E">👇 點小貼紙可幫您貼入開頭句子：</text>
+    <rect x="36" y="562" width="152" height="38" rx="19" fill="#FCEEEF" stroke="#E598AC" />
+    <text x="48" y="586" font-family="PingFang TC, sans-serif" font-size="13" font-weight="700" fill="#1F1719">＋學會新動作突破</text>
+    <rect x="198" y="562" width="156" height="38" rx="19" fill="#FCEEEF" stroke="#E598AC" />
+    <text x="210" y="586" font-family="PingFang TC, sans-serif" font-size="13" font-weight="700" fill="#1F1719">＋大家投票做決定</text>
+
+    <!-- Alt-text simple input -->
+    <text x="36" y="636" font-family="PingFang TC, sans-serif" font-size="14" font-weight="800" fill="#1F1719">照片說明（留空自動幫您產生）：</text>
+    <rect x="36" y="646" width="318" height="48" rx="12" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="50" y="676" font-family="PingFang TC, sans-serif" font-size="14" fill="#4A3B3E">教保員(左右)扶小安(中)一起做糖葫蘆</text>
+
+    <!-- Bottom Nav -->
+    <rect x="36" y="728" width="114" height="62" rx="14" fill="#FFFFFF" stroke="#1F1719" stroke-width="2" />
+    <text x="50" y="766" font-family="PingFang TC, sans-serif" font-size="17" font-weight="800" fill="#1F1719">← 上一步</text>
+    <rect x="162" y="728" width="192" height="62" rx="14" fill="#A62648" />
+    <text x="180" y="766" font-family="PingFang TC, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">下一步：提需求 →</text>
+  </g>
+
+  <!-- ================= FRAME 04: 第 3 步 私下反映現場需求 (390x844) ================= -->
+  <g id="Frame_04_Step3_Private_Needs" transform="translate(1348, 310)">
+    <text x="4" y="-12" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#4A3B3E">04_第3步_私下提現場需求・不公開 (390×844)</text>
+    <rect width="390" height="844" rx="32" fill="#FDF6F7" stroke="#2C2225" stroke-width="4" />
+    <!-- Progress Bar -->
+    <rect x="20" y="28" width="350" height="68" rx="14" fill="#FFFFFF" stroke="#E6CDD3" stroke-width="2" />
+    <text x="34" y="54" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#A62648">第 3 步，共 3 步：現場需求（可略過）</text>
+    <rect x="34" y="68" width="100" height="10" rx="5" fill="#A62648" />
+    <rect x="144" y="68" width="100" height="10" rx="5" fill="#A62648" />
+    <rect x="254" y="68" width="100" height="10" rx="5" fill="#A62648" />
+
+    <rect x="20" y="112" width="350" height="704" rx="20" fill="#FFFFFF" stroke="#E598AC" stroke-width="2" />
+    <rect x="36" y="132" width="318" height="32" rx="16" fill="#FFF5EA" stroke="#EDA968" />
+    <text x="48" y="153" font-family="PingFang TC, sans-serif" font-size="13" font-weight="800" fill="#8F4700">🔒 這頁只傳內部主管與專資部，不公開上網</text>
+    <text x="36" y="196" font-family="PingFang TC, sans-serif" font-size="20" font-weight="800" fill="#1F1719">現場有沒有吃力或缺器材的地方？</text>
+
+    <!-- Checkable Need Cards -->
+    <rect x="36" y="220" width="318" height="76" rx="14" fill="#FCEEEF" stroke="#A62648" stroke-width="2.5" />
+    <text x="50" y="250" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#A62648">🩺 彎腰扶握吃力，想評估桌高／輔具</text>
+    <text x="50" y="274" font-family="PingFang TC, sans-serif" font-size="13" fill="#4A3B3E">轉交：專業資源部（物理治療師團隊）</text>
+    <circle cx="328" cy="258" r="13" fill="#A62648" />
+    <text x="322" y="264" font-family="sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">✓</text>
+
+    <rect x="36" y="308" width="318" height="72" rx="14" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="50" y="338" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">🖼️ 缺少易讀圖卡耗材或 A4 直立木框</text>
+    <text x="50" y="362" font-family="PingFang TC, sans-serif" font-size="13" fill="#4A3B3E">轉交：公事組（官網捐物專區媒合）</text>
+
+    <rect x="36" y="392" width="318" height="72" rx="14" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="50" y="422" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">🚌 外出或樂團公演需志工／3.5噸貨車</text>
+    <text x="50" y="446" font-family="PingFang TC, sans-serif" font-size="13" fill="#4A3B3E">轉交：公事組（分機 1688 企業 ESG）</text>
+
+    <rect x="36" y="476" width="318" height="72" rx="14" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="50" y="506" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#1F1719">🍪 推廣據點手工蛋捲餅乾／902小舖</text>
+    <text x="50" y="530" font-family="PingFang TC, sans-serif" font-size="13" fill="#4A3B3E">轉交：公事組（竹科企業下午茶採購）</text>
+
+    <text x="36" y="584" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#1F1719">或自己寫下其他需求（選填）：</text>
+    <rect x="36" y="596" width="318" height="54" rx="12" fill="#FFFFFF" stroke="#7A666B" stroke-width="2" />
+    <text x="50" y="629" font-family="PingFang TC, sans-serif" font-size="14" fill="#4A3B3E">例：陽台斜坡雨天較滑，盼加裝防滑條</text>
+
+    <!-- Bottom Nav -->
+    <rect x="36" y="728" width="114" height="62" rx="14" fill="#FFFFFF" stroke="#1F1719" stroke-width="2" />
+    <text x="50" y="766" font-family="PingFang TC, sans-serif" font-size="17" font-weight="800" fill="#1F1719">← 上一步</text>
+    <rect x="162" y="728" width="192" height="62" rx="14" fill="#A62648" />
+    <text x="180" y="766" font-family="PingFang TC, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">✨ 幫我產生文章！</text>
+  </g>
+
+  <!-- ================= FRAME 05: 完成領稿與複製 (390x844) ================= -->
+  <g id="Frame_05_Result_Copy" transform="translate(1784, 310)">
+    <text x="4" y="-12" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#4A3B3E">05_完成領稿_官網無障礙稿＋季刊稿 (390×844)</text>
+    <rect width="390" height="844" rx="32" fill="#FDF6F7" stroke="#2C2225" stroke-width="4" />
+
+    <rect x="20" y="28" width="350" height="788" rx="20" fill="#FFFFFF" stroke="#E598AC" stroke-width="2" />
+    <rect x="36" y="48" width="246" height="30" rx="15" fill="#EAF6F0" stroke="#7FC49F" />
+    <text x="50" y="68" font-family="PingFang TC, sans-serif" font-size="13" font-weight="800" fill="#1B633E">🎉 已照仁愛官網與季刊格式排好！</text>
+    <text x="36" y="108" font-family="PingFang TC, sans-serif" font-size="19" font-weight="800" fill="#1F1719">點選版本（框內可直接修改）：</text>
+
+    <!-- 3 Big Format Tabs -->
+    <rect x="36" y="124" width="102" height="52" rx="10" fill="#A62648" />
+    <text x="46" y="148" font-family="PingFang TC, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">① 官網交稿版</text>
+    <text x="46" y="166" font-family="PingFang TC, sans-serif" font-size="11" fill="#FCEEEF">(含無障礙圖說)</text>
+
+    <rect x="144" y="124" width="102" height="52" rx="10" fill="#FFFFFF" stroke="#7A666B" stroke-width="1.5" />
+    <text x="154" y="148" font-family="PingFang TC, sans-serif" font-size="13" font-weight="800" fill="#1F1719">② 仁愛之聲</text>
+    <text x="158" y="166" font-family="PingFang TC, sans-serif" font-size="11" fill="#4A3B3E">(季刊專欄版)</text>
+
+    <rect x="252" y="124" width="102" height="52" rx="10" fill="#FFFFFF" stroke="#7A666B" stroke-width="1.5" />
+    <text x="264" y="148" font-family="PingFang TC, sans-serif" font-size="13" font-weight="800" fill="#1F1719">③ FB 短貼文</text>
+    <text x="266" y="166" font-family="PingFang TC, sans-serif" font-size="11" fill="#4A3B3E">(溫暖好讀版)</text>
+
+    <!-- Editable Article Preview -->
+    <rect x="36" y="190" width="318" height="370" rx="12" fill="#FFFDFD" stroke="#7A666B" stroke-width="2" />
+    <text x="50" y="220" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#1F1719">【展藝組最新消息】看見小安的閃亮時刻</text>
+    <text x="50" y="254" font-family="PingFang TC, sans-serif" font-size="14" fill="#1F1719">在附設晨曦發展中心展藝組的日常裡，</text>
+    <text x="50" y="278" font-family="PingFang TC, sans-serif" font-size="14" fill="#1F1719">今天手作課做糖葫蘆，我們先溫柔安撫</text>
+    <text x="50" y="302" font-family="PingFang TC, sans-serif" font-size="14" fill="#1F1719">小安的緊張情緒，扶著他的手一起裹上</text>
+    <text x="50" y="326" font-family="PingFang TC, sans-serif" font-size="14" fill="#1F1719">糖衣，小安終於露出超開心的笑容！</text>
+    <line x1="50" y1="358" x2="338" y2="358" stroke="#E6CDD3" />
+    <text x="50" y="384" font-family="PingFang TC, sans-serif" font-size="13" font-weight="800" fill="#A62648">【官網無障礙 2.1 照片圖說】</text>
+    <text x="50" y="408" font-family="PingFang TC, sans-serif" font-size="13" fill="#1F1719">圖一說明：教保員(左右)扶坐輪椅之小安</text>
+    <text x="50" y="430" font-family="PingFang TC, sans-serif" font-size="13" fill="#1F1719">(中)一起做糖葫蘆，展現溫暖自信笑容。</text>
+    <text x="50" y="466" font-family="PingFang TC, sans-serif" font-size="13" font-weight="700" fill="#4A3B3E">【郵局劃撥一般捐款帳號：50037774】</text>
+
+    <!-- Big Action Buttons -->
+    <rect x="36" y="578" width="318" height="62" rx="14" fill="#A62648" />
+    <text x="64" y="616" font-family="PingFang TC, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">📋 點一下複製文字（去交稿）</text>
+
+    <rect x="36" y="652" width="318" height="62" rx="14" fill="#1B633E" />
+    <text x="54" y="690" font-family="PingFang TC, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">💾 存入離線紀錄簿＆傳給後台</text>
+
+    <rect x="36" y="728" width="152" height="54" rx="12" fill="#FFFFFF" stroke="#1F1719" stroke-width="2" />
+    <text x="54" y="762" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#1F1719">← 回去修改</text>
+    <rect x="202" y="728" width="152" height="54" rx="12" fill="#FFF5EA" stroke="#EDA968" stroke-width="2" />
+    <text x="220" y="762" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#8F4700">✍️ 再寫下一篇</text>
+  </g>
+
+  <!-- ================= FRAME 06: 回到人回覆＆匯出嫁接後台總表 (390x844) ================= -->
+  <g id="Frame_06_Offline_Records_And_DB_Export" transform="translate(2220, 310)">
+    <text x="4" y="-12" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#4A3B3E">06_回到人回覆＆一鍵匯出嫁接後台 (390×844)</text>
+    <rect width="390" height="844" rx="32" fill="#FDF6F7" stroke="#2C2225" stroke-width="4" />
+
+    <rect x="20" y="28" width="350" height="788" rx="20" fill="#FFFFFF" stroke="#E598AC" stroke-width="2" />
+    <text x="36" y="68" font-family="PingFang TC, sans-serif" font-size="20" font-weight="800" fill="#1F1719">📬 紀錄簿 ＆ 主管／公事組回覆</text>
+    <text x="36" y="98" font-family="PingFang TC, sans-serif" font-size="13" fill="#4A3B3E">沒網路會先存在這台平板，隨時可匯出總表</text>
+
+    <!-- Export to Master DB Button -->
+    <rect x="36" y="114" width="318" height="56" rx="14" fill="#FFF5EA" stroke="#EDA968" stroke-width="2" />
+    <text x="48" y="148" font-family="PingFang TC, sans-serif" font-size="15" font-weight="800" fill="#8F4700">📥 匯出 CSV 總表（嫁接後台資料庫）</text>
+
+    <!-- Record Card 1 -->
+    <rect x="36" y="188" width="318" height="270" rx="16" fill="#FFFFFF" stroke="#E6CDD3" stroke-width="2" />
+    <rect x="50" y="204" width="142" height="28" rx="14" fill="#FFF5EA" stroke="#EDA968" />
+    <text x="62" y="223" font-family="PingFang TC, sans-serif" font-size="12" font-weight="800" fill="#8F4700">⏳ 專資部已接球</text>
+    <text x="230" y="223" font-family="monospace" font-size="12" fill="#4A3B3E">2026-12-12</text>
+    <text x="50" y="256" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#A62648">展藝組｜小安做糖葫蘆（林老師）</text>
+    <rect x="50" y="270" width="290" height="56" rx="10" fill="#FFF5EA" />
+    <text x="60" y="292" font-family="PingFang TC, sans-serif" font-size="13" font-weight="700" fill="#8F4700">🔒 私下需求：長時間彎腰扶輪椅吃力</text>
+    <text x="60" y="314" font-family="PingFang TC, sans-serif" font-size="13" fill="#8F4700">盼評估桌高與省力輔具（帳號 50037774）</text>
+    <rect x="50" y="336" width="290" height="104" rx="10" fill="#EAF6F0" />
+    <text x="60" y="360" font-family="PingFang TC, sans-serif" font-size="13" font-weight="800" fill="#1B633E">🤝 專業資源部（物理治療師）回覆：</text>
+    <text x="60" y="384" font-family="PingFang TC, sans-serif" font-size="13" fill="#1F1719">林老師辛苦了！已排定週四下午入班測</text>
+    <text x="60" y="406" font-family="PingFang TC, sans-serif" font-size="13" fill="#1F1719">量輪椅與升降桌高度，減輕腰背負擔！</text>
+
+    <!-- Record Card 2 -->
+    <rect x="36" y="474" width="318" height="236" rx="16" fill="#FFFFFF" stroke="#E6CDD3" stroke-width="2" />
+    <rect x="50" y="490" width="142" height="28" rx="14" fill="#EAF6F0" stroke="#7FC49F" />
+    <text x="62" y="509" font-family="PingFang TC, sans-serif" font-size="12" font-weight="800" fill="#1B633E">✓ 資源已送到現場</text>
+    <text x="50" y="542" font-family="PingFang TC, sans-serif" font-size="16" font-weight="800" fill="#A62648">西大據點｜投票選行程與手工蛋捲</text>
+    <rect x="50" y="558" width="290" height="134" rx="10" fill="#EAF6F0" />
+    <text x="60" y="582" font-family="PingFang TC, sans-serif" font-size="13" font-weight="800" fill="#1B633E">🤝 公共事務組（分機 1688）回覆：</text>
+    <text x="60" y="608" font-family="PingFang TC, sans-serif" font-size="13" fill="#1F1719">🎉 好消息！已結合「愛飛羊手工蛋捲禮</text>
+    <text x="60" y="630" font-family="PingFang TC, sans-serif" font-size="13" fill="#1F1719">盒（義賣專屬劃撥 50046446）」媒合竹</text>
+    <text x="60" y="652" font-family="PingFang TC, sans-serif" font-size="13" fill="#1F1719">科企業下午茶訂購 90 組！</text>
+  </g>
+</svg>

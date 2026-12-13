@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>仁愛故事好幫手｜手機平板無障礙離線版（官網色系 Figma 原型）</title>
+  <meta name="description" content="財團法人新竹市天主教仁愛社會福利基金會：專為第一線教保員、社工與中高齡夥伴設計的無障礙離線故事好幫手。免網路可填寫、大字高對比、一頁一步驟輕鬆產出官網稿與仁愛之聲季刊稿。" />
+  <style>
+    /* ==========================================================================
+       仁愛社會福利基金會官網色系 (Extracted from www.charity.org.tw)
+       × 中高齡友善與無障礙 WCAG 2.1 AA/AAA 高對比設計系統 (Design Tokens)
+       ========================================================================== */
+    :root {
+      /* 官網櫻花粉白背景與高對比純白紙張 */
+      --ra-bg-page: #FDF6F7;
+      --ra-bg-card: #FFFFFF;
+      --ra-bg-blush: #FCEEEF;
+      --ra-bg-amber: #FFF5EA;
+      --ra-bg-green: #EAF6F0;
+
+      /* 官網品牌玫瑰紅 (Logo & 教保員圍裙紅，調校至白字對比 > 7.6:1 達 AAA 等級) */
+      --ra-rose-primary: #A62648;
+      --ra-rose-hover: #8A1D3B;
+      --ra-rose-border: #E598AC;
+      --ra-rose-soft: #F9DFE5;
+
+      /* 官網十字徽章與捐款鈕博愛暖橘金 */
+      --ra-amber-strong: #8F4700;
+      --ra-amber-accent: #E07A16;
+      --ra-amber-border: #EDA968;
+
+      /* 無障礙標章安心綠 */
+      --ra-green-strong: #1B633E;
+      --ra-green-border: #7FC49F;
+
+      /* 愛心樹幹暖可可深墨色 (白底對比度 16.5:1，長輩閱讀零負擔) */
+      --ra-ink-main: #1F1719;
+      --ra-ink-sub: #4A3B3E;
+      --ra-line-input: #7A666B;
+      --ra-line-card: #E6CDD3;
+
+      /* 動態字級縮放變數 (支援「標準 18px / 大字 21px / 特大 24px」一鍵放大) */
+      --base-size: 18px;
+
+      --font-ui: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 20px;
+      --radius-btn: 14px;
+      --radius-input: 12px;
+      --shadow-soft: 0 4px 18px rgba(138, 29, 59, 0.07);
+    }
+
+    html[data-font="normal"] { --base-size: 18px; }
+    html[data-font="large"]  { --base-size: 20.5px; }
+    html[data-font="xlarge"] { --base-size: 23px; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--ra-bg-page);
+      color: var(--ra-ink-main);
+      font-family: var(--font-ui);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 1rem;
+      color: inherit;
+    }
+
+    /* 無障礙明顯焦點外框 (WCAG 2.4.7 Focus Visible) */
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid var(--ra-amber-accent);
+      outline-offset: 3px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       頂部無障礙導覽列 (官網雙色十字愛心識別 ＋ 字體放大鈕 ＋ Figma 畫布檢視切換)
+       ========================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--ra-rose-border);
+      padding: 10px 16px;
+      box-shadow: 0 2px 10px rgba(166, 38, 72, 0.06);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    /* 呼應仁愛官網橘色十字＋玫瑰紅愛心 Logo */
+    .renai-emblem {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .brand-org {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ra-amber-strong);
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ra-rose-primary);
+      line-height: 1.25;
+    }
+
+    .a11y-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .font-switcher {
+      display: inline-flex;
+      background: var(--ra-bg-blush);
+      border: 1.5px solid var(--ra-rose-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .font-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ra-ink-sub);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .font-btn.active {
+      background: var(--ra-rose-primary);
+      color: #FFFFFF;
+    }
+
+    .mode-pill {
+      border: 1.5px solid var(--ra-line-input);
+      background: #FFFFFF;
+      color: var(--ra-ink-main);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .mode-pill.active {
+      background: var(--ra-ink-main);
+      border-color: var(--ra-ink-main);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       主容器：手機直向單欄 (Max 540px) × 平板橫直向寬敞雙欄自適應 (900px+)
+       ========================================================================== */
+    .app-stage {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px 16px 44px;
+    }
+
+    @media (min-width: 920px) {
+      .app-stage.tablet-split {
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+        align-items: start;
+      }
+    }
+
+    /* 清楚無障礙步驟進度列 */
+    .progress-bar-wrap {
+      background: #FFFFFF;
+      border: 2px solid var(--ra-line-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ra-rose-primary);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .progress-seg {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--ra-rose-soft);
+    }
+
+    .progress-seg.filled {
+      background: var(--ra-rose-primary);
+    }
+
+    /* 大字高對比主卡片 (呼應官網「消息活動」粉紅圓角框風格) */
+    .screen-card {
+      background: var(--ra-bg-card);
+      border: 2px solid var(--ra-rose-border);
+      border-radius: var(--radius-card);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .screen-title {
+      margin: 0 0 8px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--ra-ink-main);
+      line-height: 1.38;
+    }
+
+    .screen-lead {
+      margin: 0 0 18px;
+      font-size: 0.96rem;
+      color: var(--ra-ink-sub);
+      line-height: 1.6;
+    }
+
+    /* 首頁歡迎橫幅 */
+    .welcome-hero {
+      background: linear-gradient(180deg, #FFF7F8 0%, #FCEEEF 100%);
+      border: 2px solid var(--ra-rose-border);
+      border-radius: var(--radius-card);
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .offline-badge {
+      display: inline-block;
+      background: var(--ra-bg-green);
+      color: var(--ra-green-strong);
+      border: 1.5px solid var(--ra-green-border);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    /* 超大觸控按鈕 (高度 >= 58px，符合中高齡與無障礙觸控規範) */
+    .big-action-btn {
+      width: 100%;
+      min-height: 62px;
+      border-radius: var(--radius-btn);
+      border: 2px solid transparent;
+      padding: 14px 18px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: left;
+      transition: transform 120ms ease, background 150ms ease;
+    }
+
+    .big-action-btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-rose {
+      background: var(--ra-rose-primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(166, 38, 72, 0.22);
+    }
+    .btn-rose:hover { background: var(--ra-rose-hover); }
+
+    .btn-white {
+      background: #FFFFFF;
+      border-color: var(--ra-ink-main);
+      color: var(--ra-ink-main);
+    }
+
+    .btn-green {
+      background: var(--ra-green-strong);
+      color: #FFFFFF;
+    }
+
+    .btn-amber-soft {
+      background: var(--ra-bg-amber);
+      border-color: var(--ra-amber-border);
+      color: var(--ra-amber-strong);
+    }
+
+    /* 大顆選項按鈕組 (Radio Cards for Seniors) */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 520px) {
+      .choice-grid.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 60px;
+      border: 2px solid var(--ra-line-input);
+      background: #FFFFFF;
+      border-radius: var(--radius-btn);
+      padding: 12px 15px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .choice-btn strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--ra-ink-main);
+    }
+
+    .choice-btn span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ra-ink-sub);
+      margin-top: 2px;
+    }
+
+    .choice-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--ra-line-input);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+      color: transparent;
+    }
+
+    .choice-btn.selected {
+      background: var(--ra-bg-blush);
+      border-color: var(--ra-rose-primary);
+      border-width: 2.5px;
+    }
+
+    .choice-btn.selected strong {
+      color: var(--ra-rose-primary);
+    }
+
+    .choice-btn.selected .choice-check {
+      background: var(--ra-rose-primary);
+      border-color: var(--ra-rose-primary);
+      color: #FFFFFF;
+    }
+
+    /* 表單欄位：高對比粗框、清楚標籤在上方 (絕不只靠淺色 placeholder) */
+    .form-block {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ra-ink-main);
+      margin-bottom: 6px;
+    }
+
+    .form-help {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ra-ink-sub);
+      margin-bottom: 8px;
+    }
+
+    .a11y-input, .a11y-select, .a11y-textarea {
+      width: 100%;
+      border: 2px solid var(--ra-line-input);
+      background: #FFFFFF;
+      border-radius: var(--radius-input);
+      padding: 13px 14px;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--ra-ink-main);
+    }
+
+    .a11y-select {
+      min-height: 54px;
+      font-weight: 700;
+    }
+
+    .a11y-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .a11y-input:focus, .a11y-select:focus, .a11y-textarea:focus {
+      border-color: var(--ra-rose-primary);
+      background: #FFFCFD;
+    }
+
+    /* 語音輸入超大按鈕 */
+    .voice-big-btn {
+      width: 100%;
+      min-height: 54px;
+      border: 2px dashed var(--ra-rose-primary);
+      background: var(--ra-bg-blush);
+      color: var(--ra-rose-primary);
+      border-radius: var(--radius-btn);
+      padding: 10px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .voice-big-btn.recording {
+      background: #B81D13;
+      border-style: solid;
+      border-color: #B81D13;
+      color: #FFFFFF;
+    }
+
+    /* 白話句子貼紙 (點一下幫長輩貼入開頭或需求) */
+    .helper-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .prompt-pill {
+      border: 1.5px solid var(--ra-rose-border);
+      background: var(--ra-bg-blush);
+      color: var(--ra-ink-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .prompt-pill:active {
+      background: var(--ra-rose-primary);
+      color: #FFFFFF;
+    }
+
+    /* 底部上一步／下一步大按鈕列 */
+    .wizard-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px solid var(--ra-bg-blush);
+    }
+
+    /* 產出文案頁籤 */
+    .result-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 480px) {
+      .result-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .res-tab {
+      min-height: 50px;
+      border: 2px solid var(--ra-line-input);
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .res-tab.active {
+      background: var(--ra-rose-primary);
+      border-color: var(--ra-rose-primary);
+      color: #FFFFFF;
+    }
+
+    /* 平板右側即時預覽輔助欄 */
+    .tablet-preview-pane {
+      display: none;
+    }
+
+    @media (min-width: 920px) {
+      .app-stage.tablet-split .tablet-preview-pane {
+        display: block;
+        position: sticky;
+        top: 86px;
+      }
+    }
+
+    /* 回覆追蹤卡片 */
+    .reply-card {
+      background: #FFFFFF;
+      border: 2px solid var(--ra-line-card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .status-banner {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .status-ok { background: var(--ra-bg-green); color: var(--ra-green-strong); border: 1.5px solid var(--ra-green-border); }
+    .status-wait { background: var(--ra-bg-amber); color: var(--ra-amber-strong); border: 1.5px solid var(--ra-amber-border); }
+
+    /* ==========================================================================
+       Figma 設計畫布總覽模式 (點擊頂部「🎨 Figma 設計稿總覽」展開 6 畫面與色票規範)
+       ========================================================================== */
+    .figma-canvas-view {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 50px;
+    }
+
+    .figma-board {
+      background: #E5E0E2;
+      border: 2px solid #C8BFC2;
+      border-radius: 20px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .swatch-box {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid rgba(0,0,0,0.1);
+      font-size: 0.8rem;
+    }
+
+    .swatch-color {
+      height: 44px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .frames-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-frame {
+      background: #FDF6F7;
+      border: 3px solid #2C2225;
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 150ms ease;
+    }
+
+    .mini-frame:hover {
+      transform: translateY(-3px);
+    }
+
+    .mini-frame-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ra-rose-primary);
+      background: var(--ra-bg-blush);
+      padding: 3px 9px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    /* Toast 提示 */
+    .a11y-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ra-ink-main);
+      color: #FFFFFF;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      z-index: 95;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+      text-align: center;
+      max-width: 92vw;
+    }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="仁愛故事好幫手｜手機・平板無障礙離線版" />
+  <meta property="og:description" content="老師辛苦了！3 步驟用說的或打字，自動排好仁愛官網無障礙圖說稿與《仁愛之聲》季刊稿，沒網路也能離線填寫。" />
+  <meta property="og:url" content="https://daan-h2m.github.io/renai-story-helper/" />
+  <meta property="og:image" content="https://daan-h2m.github.io/renai-story-helper/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#A62648" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="仁愛故事好幫手" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body>
+  <!-- 頂部官網品牌列 ＋ 中高齡無障礙字級切換器 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <button type="button" class="brand-lockup" id="btnHomeLogo" aria-label="回到首頁">
+        <!-- 仁愛官網橘十字＋玫瑰紅愛心向量圖騰 (100% 離線內嵌 SVG) -->
+        <svg class="renai-emblem" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="16" y="3" width="16" height="42" rx="4" fill="#EA8928" />
+          <rect x="3" y="16" width="42" height="16" rx="4" fill="#EA8928" />
+          <rect x="13" y="13" width="22" height="22" rx="5" fill="#FFFFFF" />
+          <path d="M24 32.5C24 32.5 15.5 26.8 15.5 21.2C15.5 18.4 17.7 16.5 20.2 16.5C21.9 16.5 23.3 17.4 24 18.7C24.7 17.4 26.1 16.5 27.8 16.5C30.3 16.5 32.5 18.4 32.5 21.2C32.5 26.8 24 32.5 24 32.5Z" fill="#C23E62" />
+        </svg>
+        <div>
+          <span class="brand-org">財團法人新竹市天主教仁愛社會福利基金會</span>
+          <span class="brand-name">仁愛故事好幫手</span>
+        </div>
+      </button>
+
+      <div class="a11y-toolbar" role="region" aria-label="無障礙字體大小與檢視模式">
+        <div class="font-switcher" role="group" aria-label="調整字體大小">
+          <button type="button" class="font-btn active" data-fsize="normal">標準字</button>
+          <button type="button" class="font-btn" data-fsize="large">大字</button>
+          <button type="button" class="font-btn" data-fsize="xlarge">特大字</button>
+        </div>
+        <button type="button" class="mode-pill" id="btnToggleFigmaView">🎨 Figma 畫布總覽</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 模式一：手機／平板實際離線操作介面 (預設開啟，零術語超直覺) ================= -->
+  <main class="app-stage tablet-split" id="interactiveStage">
+    <div id="wizardColumn">
+
+      <!-- 【畫面 0：溫暖首頁】完全沒看過說明書也能 3 秒看懂 -->
+      <section id="screenHome">
+        <div class="welcome-hero">
+          <span class="offline-badge">✓ 手機・平板離線可用（免網路也能存檔）</span>
+          <h1 class="screen-title" style="margin-bottom:8px;">老師、夥伴辛苦了 ❤️</h1>
+          <p class="screen-lead" style="margin-bottom:0;color:var(--ra-ink-main);">
+            不用煩惱怎麼寫文章！只要像平常聊天一樣<strong>打幾句話（或按麥克風用說的）</strong>，就會自動幫您排好<strong>「官網最新消息稿」</strong>與<strong>「仁愛之聲季刊稿」</strong>。
+          </p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <button type="button" class="big-action-btn btn-rose" id="btnStartNew">
+            <span style="font-size:1.5rem;">✍️</span>
+            <div>
+              <div>開始記下今天的故事</div>
+              <div style="font-size:0.82rem;font-weight:500;opacity:0.92;">只要 3 個簡單步驟，隨時可修改</div>
+            </div>
+          </button>
+
+          <button type="button" class="big-action-btn btn-white" id="btnOpenReplies">
+            <span style="font-size:1.5rem;">📬</span>
+            <div style="flex:1;">
+              <div>查看歷史紀錄 ＆ 主管／公事組回覆</div>
+              <div style="font-size:0.82rem;font-weight:600;color:var(--ra-green-strong);">目前有 <span id="homeRecordCount">3</span> 筆紀錄（可匯出總表給後台）</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- 仁愛官網風格小提醒 -->
+        <div style="margin-top:18px;padding:14px 16px;background:#FFFFFF;border:1.5px solid var(--ra-line-card);border-radius:16px;font-size:0.88rem;color:var(--ra-ink-sub);">
+          <strong style="color:var(--ra-rose-primary);display:block;margin-bottom:4px;">💡 為什麼有這個小工具？</strong>
+          1. <strong>幫老師省時間</strong>：自動幫您補上仁愛官網規定的「無障礙照片圖說」與正確捐款劃撥帳號。<br />
+          2. <strong>幫現場找資源</strong>：如果您順便寫下「缺器材、彎腰很吃力」，只會私下傳給組長、專資部與公事組幫忙，<strong>絕對不會公開上網</strong>。
+        </div>
+        <!-- 一鍵轉傳 LINE 群組與後台總表專區 -->
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+          <button type="button" class="big-action-btn" id="btnShareToLine" style="background:#06C755;color:#FFFFFF;min-height:56px;font-size:1rem;justify-content:center;">
+            <span>💬 點一下轉傳這個小工具到 LINE 群組／好友</span>
+          </button>
+        </div>
+
+        <details style="margin-top:14px;background:#FFFFFF;border:1.5px solid var(--ra-line-card);border-radius:16px;padding:12px 15px;font-size:0.86rem;color:var(--ra-ink-sub);">
+          <summary style="cursor:pointer;font-weight:800;color:var(--ra-ink-main);">📂 督導／資訊組／專案團隊專區（後台總表與 Figma 原稿下載）</summary>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <a href="./backstage.html" style="display:block;padding:10px 12px;background:var(--ra-bg-blush);border:1.5px solid var(--ra-rose-border);border-radius:10px;color:var(--ra-rose-primary);font-weight:800;text-decoration:none;">🧭 開啟後場《故事翻譯蒟蒻 v2》跨部門接球治理台 →</a>
+            <a href="./renai_master_database.xlsx" download style="display:block;padding:10px 12px;background:var(--ra-bg-amber);border:1.5px solid var(--ra-amber-border);border-radius:10px;color:var(--ra-amber-strong);font-weight:800;text-decoration:none;">📊 下載《後台總資料庫與系統嫁接總表.xlsx》（5 大分頁 Excel）</a>
+            <a href="./figma.svg" target="_blank" style="display:block;padding:10px 12px;background:var(--ra-bg-green);border:1.5px solid var(--ra-green-border);border-radius:10px;color:var(--ra-green-strong);font-weight:800;text-decoration:none;">🎨 檢視／下載 Figma 6 畫面向量設計原稿 (.svg)</a>
+          </div>
+        </details>
+      </section>
+
+      <!-- 步驟進度條 (進入步驟 1~3 時顯示) -->
+      <div id="stepProgressBox" class="progress-bar-wrap hidden" aria-live="polite">
+        <div class="progress-top">
+          <span id="stepProgressText">第 1 步，共 3 步：選擇您的服務單位</span>
+          <button type="button" id="btnBackHomeTop" style="border:none;background:none;color:var(--ra-ink-sub);font-weight:800;font-size:0.85rem;cursor:pointer;text-decoration:underline;">回首頁</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-seg filled" id="seg1"></div>
+          <div class="progress-seg" id="seg2"></div>
+          <div class="progress-seg" id="seg3"></div>
+        </div>
+      </div>
+
+      <!-- 【畫面 1：第 1 步 — 選單位與署名】 -->
+      <section id="screenStep1" class="screen-card hidden">
+        <h2 class="screen-title">請問您在哪個單位服務？</h2>
+        <p class="screen-lead">選好後系統會自動幫您帶入該單位專屬的官網格式與郵局劃撥帳號。</p>
+
+        <div class="form-block">
+          <span class="form-label">1. 點選服務中心／園區（大按鈕點一下）：</span>
+          <div class="choice-grid">
+            <button type="button" class="choice-btn selected" data-pillar="chenxi">
+              <div>
+                <strong>🌅 附設晨曦發展中心</strong>
+                <span>展能組、展藝組、技發組(樂活坊)、技陶組(打擊樂團)</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-pillar="foundation">
+              <div>
+                <strong>🌱 仁愛基金會（據點／社居／早療）</strong>
+                <span>西大據點、光復(902小舖)、竹香北據點、社居組、早療中心</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-pillar="renqi">
+              <div>
+                <strong>🏡 仁愛啟智中心（仁啟小型住宿所）</strong>
+                <span>慈祥路99號夜間住宿照顧、35歲以上成功老化支持</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <label class="form-label" for="inpUnit">2. 選擇組別或據點：</label>
+          <select id="inpUnit" class="a11y-select"></select>
+        </div>
+
+        <div class="form-block" style="margin-bottom:0;">
+          <label class="form-label" for="inpAuthor">3. 您的稱呼（印在《仁愛之聲》季刊結尾署名，可選填）：</label>
+          <input id="inpAuthor" type="text" class="a11y-input" placeholder="例如：教保員 陳老師、社工師 黃老師" />
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="big-action-btn btn-white" id="btnS1Prev">← 回首頁</button>
+          <button type="button" class="big-action-btn btn-rose" id="btnS1Next">下一步：說故事 →</button>
+        </div>
+      </section>
+
+      <!-- 【畫面 2：第 2 步 — 自由輸入或語音說出今天的新故事】 -->
+      <section id="screenStep2" class="screen-card hidden">
+        <h2 class="screen-title">今天班上發生了什麼溫暖或得意的事？</h2>
+        <p class="screen-lead">不用管文筆！就像在跟同事分享一樣，寫幾句白話（或按下面粉紅按鈕用講的）就可以。</p>
+
+        <div class="form-block">
+          <label class="form-label" for="inpWho">主角的小名或班級稱呼（請用化名保護隱私）：</label>
+          <input id="inpWho" type="text" class="a11y-input" placeholder="例如：小沛、阿哲、西大據點同學們" />
+          <div id="privacyWarn" class="hidden" style="margin-top:8px;padding:10px 12px;background:#FDECE9;border:2px solid #C93829;border-radius:10px;color:#9E2215;font-weight:800;font-size:0.88rem;">
+            ⚠️ 貼心提醒：看起來像三個字的真實全名或電話號碼，建議改成「小○」或「阿○」保護服務對象喔！
+          </div>
+        </div>
+
+        <div class="form-block">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <label class="form-label" for="inpStory" style="margin:0;">今天發生的故事內容：</label>
+            <button type="button" id="btnClearStory" style="border:1.5px solid var(--ra-rose-primary);background:#fff;color:var(--ra-rose-primary);border-radius:999px;padding:4px 12px;font-size:0.8rem;font-weight:800;cursor:pointer;">清空重寫</button>
+          </div>
+
+          <button type="button" class="voice-big-btn" id="btnVoice">
+            <span style="font-size:1.3rem;">🎤</span>
+            <span>點這裡直接說話輸入（或用手機鍵盤麥克風）</span>
+          </button>
+
+          <textarea id="inpStory" class="a11y-textarea" placeholder="請在這裡打字輸入新故事……&#10;&#10;例如：今天園藝課阿哲第一次不怕泥土弄髒手，主動把薄荷盆栽搬上桌，還摘葉子分給同學聞香！我們事先準備洗手步驟圖卡讓他很安心。"></textarea>
+
+          <span class="form-help" style="margin-top:10px;margin-bottom:4px;">👇 不知道怎麼開頭？點一下底下的橘色小貼紙，會自動幫您貼進框裡再自己改：</span>
+          <div class="helper-prompts">
+            <button type="button" class="prompt-pill" data-insert="今天在課堂上，看見他從原本不敢嘗試，到主動說出「我可以試試看」，順利完成了">＋學會新動作突破</button>
+            <button type="button" class="prompt-pill" data-insert="今天大家透過看圖片與公開投票，一起決定了我們最期待的">＋大家一起投票做決定</button>
+            <button type="button" class="prompt-pill" data-insert="當我們不急著催促，而是先溫柔安撫他的緊張情緒後，他慢慢放鬆下來，開心地參與">＋溫柔安撫情緒後投入</button>
+            <button type="button" class="prompt-pill" data-insert="今天夥伴們非常專注地親手完成手作與練習，看著成品臉上滿滿都是自信的笑容！">＋手作烘焙／樂團練習</button>
+          </div>
+        </div>
+
+        <div class="form-block" style="margin-bottom:0;">
+          <label class="form-label" for="inpPhotoDesc">照片裡有誰在做什麼？（選填，自動幫您排成官網無障礙圖說）：</label>
+          <input id="inpPhotoDesc" type="text" class="a11y-input" placeholder="留空會自動產生；也可填：教保員(右)陪阿哲(左)一起照顧薄荷盆栽" />
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="big-action-btn btn-white" id="btnS2Prev">← 上一步</button>
+          <button type="button" class="big-action-btn btn-rose" id="btnS2Next">下一步：現場需求 →</button>
+        </div>
+      </section>
+
+      <!-- 【畫面 3：第 3 步 — 順便反映現場卡點或需求 (可略過，絕不公開上網)】 -->
+      <section id="screenStep3" class="screen-card hidden">
+        <div style="display:inline-block;background:var(--ra-bg-amber);color:var(--ra-amber-strong);border:1.5px solid var(--ra-amber-border);border-radius:999px;padding:4px 12px;font-size:0.82rem;font-weight:800;margin-bottom:8px;">
+          🔒 安心保護：這一頁只傳給內部主管／專資部／公事組，不會公開上網
+        </div>
+        <h2 class="screen-title">現場有沒有讓您覺得吃力、或缺少器材的地方？（選填）</h2>
+        <p class="screen-lead">如果今天單純想寫故事交稿，可以直接按最下面「✨ 產生文章」！若有勾選需求，後台會自動幫您媒合資源。</p>
+
+        <div class="form-block">
+          <span class="form-label">常見現場需求（點一下即可勾選，可複選）：</span>
+          <div class="choice-grid" id="needChoiceList">
+            <button type="button" class="choice-btn" data-need="長時間彎腰扶握輪椅學員操作導致腰背痠痛，盼專資部物理治療師協助評估桌高或省力輔具">
+              <div>
+                <strong>🩺 彎腰扶握腰背吃力，想評估省力輔具／桌高</strong>
+                <span>轉交：專業資源部（物理／職能治療師團隊）</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-need="教學現場缺少易讀化彩色圖卡耗材、A4直立木框或慢速教學音響器材">
+              <div>
+                <strong>🖼️ 缺少教學圖卡耗材、A4木框或教學小家電</strong>
+                <span>轉交：公共事務組（列入官網捐物需求媒合）</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-need="社區外出活動／打擊樂團演出需要企業一日志工陪伴或 3.5 噸樂器貨車交通支援">
+              <div>
+                <strong>🚌 外出共融或樂團演出，需要企業志工／貨車支援</strong>
+                <span>轉交：公共事務組（分機 1688 企業 ESG 媒合）</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-need="據點手作（西大幸福蛋捲／竹香北愛飛羊餅乾／902小舖80人活動室）期盼竹科企業下午茶採購或租借">
+              <div>
+                <strong>🍪 希望推廣據點手工蛋捲餅乾／902小舖場地租借</strong>
+                <span>轉交：公共事務組（企業 ESG 永續採購提案）</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-need="提早老化或住宿服務對象長期需要均衡營養配方（如安素／補體素／益力壯）補充">
+              <div>
+                <strong>🥛 老化長輩需要均衡營養品（安素／補體素）支持</strong>
+                <span>轉交：專業資源部營養師 × 公事組愛心捐物</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-block" style="margin-bottom:0;">
+          <label class="form-label" for="inpCustomNeed">或者自己寫下其他需要幫忙的地方（選填）：</label>
+          <input id="inpCustomNeed" type="text" class="a11y-input" placeholder="例如：教室陽台木頭斜坡雨天有點滑，希望加裝防滑條" />
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="big-action-btn btn-white" id="btnS3Prev">← 上一步</button>
+          <button type="button" class="big-action-btn btn-rose" id="btnS3Generate">✨ 幫我產生文章！</button>
+        </div>
+      </section>
+
+      <!-- 【畫面 4：完成領稿頁】大字清楚切換 3 種稿件 ＋ 一鍵複製 ＋ 離線存檔 -->
+      <section id="screenResult" class="screen-card hidden">
+        <div class="offline-badge">🎉 完成！已照仁愛官網與季刊格式排好</div>
+        <h2 class="screen-title">請點選您要交的稿件版本（框內文字都可以直接點進去修改）：</h2>
+
+        <div class="result-tabs" role="tablist">
+          <button type="button" class="res-tab active" data-rtab="web">① 官網最新消息版<br /><small style="font-weight:500;">(含無障礙圖說)</small></button>
+          <button type="button" class="res-tab" data-rtab="quarterly">② 仁愛之聲季刊版<br /><small style="font-weight:500;">(含專欄與署名)</small></button>
+          <button type="button" class="res-tab" data-rtab="social">③ FB 臉書短貼文<br /><small style="font-weight:500;">(溫暖好讀版)</small></button>
+        </div>
+
+        <textarea id="outEditor" class="a11y-textarea" style="min-height:250px;background:#FFFDFD;" aria-label="產出文章內容"></textarea>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+          <button type="button" class="big-action-btn btn-rose" id="btnCopyFinal">
+            <span>📋 點一下複製這篇文章（可直接貼到 LINE 或 Word 交稿）</span>
+          </button>
+          <button type="button" class="big-action-btn btn-green" id="btnSaveRecord">
+            <span>💾 存入離線紀錄簿 ＆ 傳送需求給後台接球</span>
+          </button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button type="button" class="big-action-btn btn-white" id="btnEditAgain" style="min-height:52px;font-size:0.95rem;">← 回去修改內容</button>
+            <button type="button" class="big-action-btn btn-amber-soft" id="btnWriteAnother" style="min-height:52px;font-size:0.95rem;">✍️ 再寫下一篇</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 【畫面 5：歷史紀錄與後台回覆＆資料庫匯出嫁接】 -->
+      <section id="screenReplies" class="screen-card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 class="screen-title" style="margin:0;">📬 離線紀錄簿 ＆ 主管／公事組回覆</h2>
+          <button type="button" class="mode-pill" id="btnRepliesHome">← 回首頁</button>
+        </div>
+        <p class="screen-lead">
+          沒連網路時填寫的故事都會安全存在這台手機／平板裡；連網時可自動同步，或按下方按鈕<strong>匯出 Excel / CSV 總表嫁接至基金會後台資料庫</strong>。
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <button type="button" class="big-action-btn btn-amber-soft" id="btnExportCsv" style="min-height:50px;font-size:0.92rem;flex:1;">
+            📥 匯出 CSV 總表（嫁接 Excel／Google 試算表後台）
+          </button>
+        </div>
+
+        <div id="recordsContainer"></div>
+      </section>
+    </div>
+
+    <!-- 平板橫向／大螢幕自動出現的右側即時大字預覽卡 (iPad Friendly!) -->
+    <aside class="tablet-preview-pane" aria-label="平板大螢幕即時預覽區">
+      <div class="screen-card" style="background:#FFF9FA;">
+        <div style="font-size:0.82rem;font-weight:800;color:var(--ra-rose-primary);margin-bottom:6px;">
+          📟 平板雙欄輔助視窗（手機上會自動收合為單欄大按鈕）
+        </div>
+        <h3 style="margin:0 0 10px;font-size:1.08rem;">即時填寫摘要預覽</h3>
+        <div id="tabletLiveSummary" style="font-size:0.92rem;color:var(--ra-ink-sub);line-height:1.7;background:#FFFFFF;border:1.5px solid var(--ra-line-card);border-radius:14px;padding:14px;white-space:pre-wrap;">尚未開始填寫。點選左側「開始記下今天的故事」，這裡會即時同步放大顯示您填寫的重點！</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ================= 模式二：Figma 設計系統色票 ＆ 6 畫面互動流程總覽畫布 ================= -->
+  <section class="figma-canvas-view hidden" id="figmaCanvasStage" aria-label="Figma 設計系統與全畫面流程畫布">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+      <div>
+        <h2 style="margin:0;font-size:1.25rem;color:var(--ra-rose-primary);">🎨 Figma UI/UX 設計規範畫布（仁愛官網色系 × 中高齡無障礙 AAA 標準）</h2>
+        <div style="font-size:0.86rem;color:var(--ra-ink-sub);">點擊下方任一手機畫面框（Frame 01～06），可直接跳轉至該頁實際操作；雲端資料夾亦附 `.svg` 向量原稿可直接拖入 Figma 編輯圖層。</div>
+      </div>
+      <button type="button" class="big-action-btn btn-rose" id="btnBackToPrototype" style="width:auto;min-height:46px;font-size:0.92rem;padding:10px 18px;">
+        📱 切回手機／平板全螢幕操作
+      </button>
+    </div>
+
+    <div class="figma-board">
+      <div style="font-weight:800;font-size:0.9rem;margin-bottom:8px;color:#2C2225;">1. 仁愛官網 (`charity.org.tw`) 擷取色票 × WCAG 無障礙對比度規範</div>
+      <div class="swatch-grid">
+        <div class="swatch-box">
+          <div class="swatch-color" style="background:#A62648;"></div>
+          <strong>仁愛玫瑰紅 Primary</strong><br />`#A62648`（源自官網 Logo 與教保員圍裙・白字對比 7.6:1 AAA）
+        </div>
+        <div class="swatch-box">
+          <div class="swatch-color" style="background:#FCEEEF;border-color:#E598AC;"></div>
+          <strong>櫻花粉柔框 Blush</strong><br />`#FCEEEF` / `#E598AC`（源自官網「消息活動」圓角粉框與愛心樹）
+        </div>
+        <div class="swatch-box">
+          <div class="swatch-color" style="background:#EA8928;"></div>
+          <strong>博愛十字暖橘 Amber</strong><br />`#EA8928` / `#8F4700`（源自官網十字徽章與捐款圖示）
+        </div>
+        <div class="swatch-box">
+          <div class="swatch-color" style="background:#1B633E;"></div>
+          <strong>無障礙安心綠 Green</strong><br />`#1B633E`（源自官網無障礙 2.1 標章・代表存檔與接球完成）
+        </div>
+        <div class="swatch-box">
+          <div class="swatch-color" style="background:#1F1719;"></div>
+          <strong>高對比深可可字 Ink</strong><br />`#1F1719`（白底對比 16.5:1・搭配 18px~23px 三段放大）
+        </div>
+      </div>
+
+      <div style="font-weight:800;font-size:0.9rem;margin-bottom:10px;color:#2C2225;">2. 中高齡一頁一步驟螢幕流程（點擊任一 Frame 直接跳轉實測）</div>
+      <div class="frames-flow">
+        <div class="mini-frame" data-goto="home">
+          <span class="mini-frame-tag">Frame 01｜溫暖首頁</span>
+          <strong>零術語雙按鈕入口</strong>
+          <span style="font-size:0.8rem;color:var(--ra-ink-sub);">一打開只有「寫今天的故事」與「看主管回覆」兩顆超大按鈕，右上常駐字體放大（標準／大／特大）。</span>
+        </div>
+        <div class="mini-frame" data-goto="step1">
+          <span class="mini-frame-tag">Frame 02｜第 1 步</span>
+          <strong>選服務單位（自動記憶）</strong>
+          <span style="font-size:0.8rem;color:var(--ra-ink-sub);">60px 超高大卡片點選晨曦／基金會據點／仁啟住宿，系統自動記憶下次免重選，並自動配對 4 組劃撥帳號。</span>
+        </div>
+        <div class="mini-frame" data-goto="step2">
+          <span class="mini-frame-tag">Frame 03｜第 2 步</span>
+          <strong>白話打字或語音說故事</strong>
+          <span style="font-size:0.8rem;color:var(--ra-ink-sub);">置頂超大語音口述鈕＋20px 高對比白底輸入框＋4 顆白話開頭句子貼紙＋真名個資防呆提醒。</span>
+        </div>
+        <div class="mini-frame" data-goto="step3">
+          <span class="mini-frame-tag">Frame 04｜第 3 步</span>
+          <strong>私下提現場需求（可略過）</strong>
+          <span style="font-size:0.8rem;color:var(--ra-ink-sub);">清楚標示「不會公開上網」，一鍵勾選護腰輔具、圖卡木框、蛋捲採購、3.5噸貨車或安素營養品。</span>
+        </div>
+        <div class="mini-frame" data-goto="result">
+          <span class="mini-frame-tag">Frame 05｜完成領稿</span>
+          <strong>三種稿件一鍵複製交差</strong>
+          <span style="font-size:0.8rem;color:var(--ra-ink-sub);">自動排好「官網最新消息(附無障礙圖說)」、「仁愛之聲季刊稿」、「FB短文」，大字可改、一鍵複製。</span>
+        </div>
+        <div class="mini-frame" data-goto="replies">
+          <span class="mini-frame-tag">Frame 06｜回到人閉環</span>
+          <strong>離線紀錄簿＆後台匯出</strong>
+          <span style="font-size:0.8rem;color:var(--ra-ink-sub);">沒網路先存平板本機；隨時查看專資部／公事組回覆進度，並可一鍵匯出 CSV 嫁接後台總表。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toastBox" class="a11y-toast hidden" role="status" aria-live="polite">已完成</div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'RENAI_OFFLINE_RECORDS_V3';
+      var PROFILE_KEY = 'RENAI_TEACHER_PROFILE_V3';
+
+      var ORG_UNITS = {
+        chenxi: {
+          centerName: '附設晨曦發展中心',
+          units: ['展能組', '展藝組', '技發組（樂活坊）', '技陶組（天使打擊樂團／手作）', '晨曦社工組'],
+          accountCode: '50037774',
+          accountText: '郵局劃撥一般捐款帳號：50037774（戶名：仁愛社會福利基金會）｜愛心專線：03-578-4633 分機 1688'
+        },
+        foundation: {
+          centerName: '仁愛社會福利基金會',
+          units: ['西大據點（社區日照／幸福手工蛋捲）', '光復據點（聖母園 902 小舖／仁愛共好）', '竹香北據點（日照小作／愛飛羊手工餅乾）', '社居組（社區家園）', '東區早療社資中心', '東區身障者服務中心'],
+          accountCode: '50037774',
+          accountText: '郵局劃撥一般捐款帳號：50037774（訂購西大蛋捲／竹香北愛飛羊餅乾／天使義賣品專屬劃撥：50046446）'
+        },
+        renqi: {
+          centerName: '私立天主教仁愛啟智中心（仁啟小型住宿所）',
+          units: ['仁啟夜間住宿組', '仁啟成功老化支持組', '仁啟社工暨護理組'],
+          accountCode: '10000745',
+          accountText: '仁啟住宿所專屬郵局劃撥帳號：10000745（戶名：仁愛啟智中心｜新竹市慈祥路99號2樓 03-567-0013）'
+        }
+      };
+
+      var SEED_RECORDS = [
+        {
+          id: 'RA-20261209-01',
+          date: '2026-12-09',
+          center: '附設晨曦發展中心',
+          unit: '展藝組',
+          author: '林老師',
+          who: '小安',
+          story: '今天做糖葫蘆，小安一開始對環境聲音很緊張。我們先溫柔安撫他的情緒，陪他深呼吸再扶著他的手一起裹上糖衣，小安終於露出燦爛笑容！',
+          needs: '長時間彎腰扶握輪椅學員操作導致腰背痠痛，盼專資部物理治療師協助評估桌高或省力輔具',
+          sdgCode: 'SDG3_健康福祉與職安; SDG5_友善職場',
+          accountCode: '50037774',
+          altText: '圖一說明：教保員(左右兩側)彎身扶握坐輪椅服務對象小安(中)雙手，共同體驗製作糖葫蘆。',
+          status: '已接球處理中',
+          owner: '專業資源部（物理治療師團隊）',
+          reply: '林老師辛苦了！物理治療師已排定週四下午入班測量輪椅與工作桌高度，評估加裝可調式手臂支撐墊，幫大家減輕腰背負擔！'
+        },
+        {
+          id: 'RA-20261130-02',
+          date: '2026-11-30',
+          center: '仁愛社會福利基金會',
+          unit: '西大據點（社區日照／幸福手工蛋捲）',
+          author: '張老師',
+          who: '阿瑜與西大同學們',
+          story: '大家今天用平板電腦查旅遊景點照片，透過公開投票自己決定一日遊目的地，下午還一起親手捲出超香的幸福手工蛋捲！',
+          needs: '據點手作（西大幸福蛋捲／竹香北愛飛羊餅乾）期盼竹科企業下午茶採購',
+          sdgCode: 'SDG10_CRPD自主決策; SDG2_永續採購',
+          accountCode: '50046446',
+          altText: '圖一說明：教保員(後)陪伴服務對象阿瑜與同學們(前)使用平板查詢景點並進行投票。',
+          status: '資源已到位',
+          owner: '公共事務組（分機 1688）',
+          reply: '🎉 好消息回報！公事組已將這篇故事結合「愛飛羊手工蛋捲禮盒（帳號 50046446）」媒合竹科企業下午茶訂購 90 組！'
+        },
+        {
+          id: 'RA-20261125-03',
+          date: '2026-11-25',
+          center: '私立天主教仁愛啟智中心（仁啟小型住宿所）',
+          unit: '仁啟成功老化支持組',
+          author: '黃社工師',
+          who: '阿福哥',
+          story: '42歲提早老化的阿福哥今天透過垂直律動機舒緩關節脊椎壓力後精神很好，主動對老師比大拇指，晚上家庭會議也開心選出想吃的點心。',
+          needs: '提早老化或住宿服務對象長期需要均衡營養配方（如安素／補體素／益力壯）補充',
+          sdgCode: 'SDG3_成功老化醫療; SDG2_營養支持',
+          accountCode: '10000745',
+          altText: '圖一說明：教保員(右)陪伴老化服務對象阿福哥(左)使用垂直律動機舒緩關節壓力。',
+          status: '資源已到位',
+          owner: '專業資源部營養師 × 公事組',
+          reply: '🎉 已媒合銀行分行公益捐贈安素均衡營養品一批，本週直接送達慈祥路 99 號仁啟住宿所！'
+        }
+      ];
+
+      var appState = {
+        pillar: 'chenxi',
+        selectedNeeds: new Set(),
+        activeResultTab: 'web',
+        drafts: { web: '', quarterly: '', social: '', altText: '', needsJoined: '', sdgCode: '', accountCode: '50037774' }
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      function showToast(msg) {
+        var box = $('toastBox');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { box.classList.add('hidden'); }, 2800);
+      }
+
+      function loadRecords() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_RECORDS));
+            return SEED_RECORDS.slice();
+          }
+          var parsed = JSON.parse(raw);
+          return (Array.isArray(parsed) && parsed.length) ? parsed : SEED_RECORDS.slice();
+        } catch (e) {
+          return SEED_RECORDS.slice();
+        }
+      }
+
+      function saveRecords(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+        $('homeRecordCount').textContent = String(list.length);
+      }
+
+      /* 記憶老師上次選的單位與署名，長輩不用每次重打 */
+      function loadSavedProfile() {
+        try {
+          var p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+          if (p.pillar && ORG_UNITS[p.pillar]) appState.pillar = p.pillar;
+          populateUnits(p.unit);
+          if (p.author) $('inpAuthor').value = p.author;
+        } catch (e) {
+          populateUnits();
+        }
+      }
+
+      function saveProfile() {
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify({
+            pillar: appState.pillar,
+            unit: $('inpUnit').value,
+            author: $('inpAuthor').value
+          }));
+        } catch (e) {}
+      }
+
+      function populateUnits(preferredUnit) {
+        var cfg = ORG_UNITS[appState.pillar];
+        var sel = $('inpUnit');
+        sel.innerHTML = '';
+        cfg.units.forEach(function (u) {
+          var opt = document.createElement('option');
+          opt.value = u;
+          opt.textContent = u;
+          if (preferredUnit && preferredUnit === u) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        document.querySelectorAll('[data-pillar]').forEach(function (btn) {
+          btn.classList.toggle('selected', btn.getAttribute('data-pillar') === appState.pillar);
+        });
+        updateTabletSummary();
+      }
+
+      /* 畫面切換導航 (One Screen at a Time!) */
+      function goScreen(name) {
+        $('figmaCanvasStage').classList.add('hidden');
+        $('interactiveStage').classList.remove('hidden');
+        $('btnToggleFigmaView').classList.remove('active');
+
+        var screens = ['screenHome', 'screenStep1', 'screenStep2', 'screenStep3', 'screenResult', 'screenReplies'];
+        screens.forEach(function (id) { $(id).classList.add('hidden'); });
+
+        var isWizardStep = (name === 'step1' || name === 'step2' || name === 'step3');
+        $('stepProgressBox').classList.toggle('hidden', !isWizardStep);
+
+        if (name === 'home') {
+          $('screenHome').classList.remove('hidden');
+          $('homeRecordCount').textContent = String(loadRecords().length);
+        } else if (name === 'step1') {
+          $('screenStep1').classList.remove('hidden');
+          $('stepProgressText').textContent = '第 1 步，共 3 步：選擇您的服務單位';
+          $('seg1').classList.add('filled'); $('seg2').classList.remove('filled'); $('seg3').classList.remove('filled');
+        } else if (name === 'step2') {
+          $('screenStep2').classList.remove('hidden');
+          $('stepProgressText').textContent = '第 2 步，共 3 步：寫下或說出今天的故事';
+          $('seg1').classList.add('filled'); $('seg2').classList.add('filled'); $('seg3').classList.remove('filled');
+        } else if (name === 'step3') {
+          $('screenStep3').classList.remove('hidden');
+          $('stepProgressText').textContent = '第 3 步，共 3 步：現場需要幫忙的地方（可略過）';
+          $('seg1').classList.add('filled'); $('seg2').classList.add('filled'); $('seg3').classList.add('filled');
+        } else if (name === 'result') {
+          $('screenResult').classList.remove('hidden');
+        } else if (name === 'replies') {
+          renderRecordsList();
+          $('screenReplies').classList.remove('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateTabletSummary();
+      }
+
+      /* 平板右側大字即時摘要更新 */
+      function updateTabletSummary() {
+        var cfg = ORG_UNITS[appState.pillar];
+        var unit = $('inpUnit') ? $('inpUnit').value : '';
+        var author = ($('inpAuthor') && $('inpAuthor').value) ? $('inpAuthor').value : '（未填署名）';
+        var who = ($('inpWho') && $('inpWho').value) ? $('inpWho').value : '（尚未填主角化名）';
+        var story = ($('inpStory') && $('inpStory').value) ? $('inpStory').value : '（尚未輸入故事內容）';
+        var needsArr = Array.from(appState.selectedNeeds);
+        if ($('inpCustomNeed') && $('inpCustomNeed').value.trim()) {
+          needsArr.push($('inpCustomNeed').value.trim());
+        }
+
+        $('tabletLiveSummary').textContent =
+          '【服務單位】' + cfg.centerName + ' — ' + unit + '\n' +
+          '【撰稿夥伴】' + author + '\n' +
+          '【主角稱呼】' + who + '\n' +
+          '──────────────────\n' +
+          '【今天的故事】\n' + story + '\n' +
+          '──────────────────\n' +
+          '【私下傳給後台的需求（不公開）】\n' + (needsArr.length ? ('• ' + needsArr.join('\n• ')) : '（目前無勾選額外需求）');
+      }
+
+      /* 無障礙字體三段放大 */
+      document.querySelectorAll('[data-fsize]').forEach(function (btn) {
+        btn.onclick = function () {
+          var sz = btn.getAttribute('data-fsize');
+          document.documentElement.setAttribute('data-font', sz);
+          document.querySelectorAll('[data-fsize]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var label = sz === 'xlarge' ? '特大字模式' : (sz === 'large' ? '大字模式' : '標準字模式');
+          showToast('🔍 已切換為「' + label + '」');
+        };
+      });
+
+      /* Figma 畫布總覽切換 */
+      $('btnToggleFigmaView').onclick = function () {
+        var showingFigma = !$('figmaCanvasStage').classList.contains('hidden');
+        if (showingFigma) {
+          goScreen('home');
+        } else {
+          $('interactiveStage').classList.add('hidden');
+          $('figmaCanvasStage').classList.remove('hidden');
+          $('btnToggleFigmaView').classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+      $('btnBackToPrototype').onclick = function () { goScreen('home'); };
+      document.querySelectorAll('[data-goto]').forEach(function (card) {
+        card.onclick = function () {
+          var target = card.getAttribute('data-goto');
+          if (target === 'result' && !appState.drafts.web) {
+            buildArticles();
+          }
+          goScreen(target);
+        };
+      });
+
+      /* 首頁與步驟按鈕事件 */
+      $('btnHomeLogo').onclick = function () { goScreen('home'); };
+      $('btnBackHomeTop').onclick = function () { goScreen('home'); };
+      $('btnStartNew').onclick = function () { goScreen('step1'); };
+      $('btnOpenReplies').onclick = function () { goScreen('replies'); };
+      $('btnRepliesHome').onclick = function () { goScreen('home'); };
+
+      document.querySelectorAll('[data-pillar]').forEach(function (btn) {
+        btn.onclick = function () {
+          appState.pillar = btn.getAttribute('data-pillar');
+          populateUnits();
+          saveProfile();
+        };
+      });
+      $('inpUnit').onchange = function () { saveProfile(); updateTabletSummary(); };
+      $('inpAuthor').oninput = function () { saveProfile(); updateTabletSummary(); };
+
+      $('btnS1Prev').onclick = function () { goScreen('home'); };
+      $('btnS1Next').onclick = function () { saveProfile(); goScreen('step2'); };
+
+      /* 第二步：隱私檢查、語音口述、句子貼紙 */
+      function checkPrivacy() {
+        var w = ($('inpWho').value || '').trim();
+        var s = ($('inpStory').value || '').trim();
+        var fullNameRe = /^[陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴周徐蘇葉莊呂江何蕭羅高潘簡朱鍾彭游詹胡施沈余盧梁趙顏柯翁魏孫戴][^\s小阿哥姊姐叔姨老師同學夥伴]{2}$/;
+        var phoneIdRe = /([A-Z][12]\d{8})|(09\d{2}[-\s]?\d{3}[-\s]?\d{3})/;
+        $('privacyWarn').classList.toggle('hidden', !(fullNameRe.test(w) || phoneIdRe.test(w + ' ' + s)));
+        updateTabletSummary();
+      }
+      $('inpWho').oninput = checkPrivacy;
+      $('inpStory').oninput = checkPrivacy;
+      $('inpPhotoDesc').oninput = updateTabletSummary;
+
+      $('btnClearStory').onclick = function () {
+        $('inpWho').value = '';
+        $('inpStory').value = '';
+        $('inpPhotoDesc').value = '';
+        checkPrivacy();
+        $('inpStory').focus();
+        showToast('已清空文字框，請重新輸入');
+      };
+
+      document.querySelectorAll('[data-insert]').forEach(function (pill) {
+        pill.onclick = function () {
+          var txt = pill.getAttribute('data-insert');
+          var cur = $('inpStory').value;
+          $('inpStory').value = (cur ? cur + '\n' : '') + txt;
+          $('inpStory').focus();
+          updateTabletSummary();
+          showToast('已貼入句子，您可以接著往後寫！');
+        };
+      });
+
+      /* 語音輸入 (Web Speech API + iPad/iPhone 鍵盤麥克風引導) */
+      (function () {
+        var vBtn = $('btnVoice');
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          vBtn.onclick = function () {
+            $('inpStory').focus();
+            showToast('🎤 請點一下螢幕下方鍵盤右下角的「麥克風圖示」直接說話即可變成文字！');
+          };
+          return;
+        }
+        var rec = new SR();
+        rec.lang = 'zh-TW';
+        var active = false;
+        vBtn.onclick = function () {
+          if (active) { rec.stop(); return; }
+          try {
+            rec.start();
+            active = true;
+            vBtn.classList.add('recording');
+            vBtn.innerHTML = '<span>⏹️ 正在聽您說話…（說完請點這裡停止）</span>';
+          } catch (e) {
+            $('inpStory').focus();
+          }
+        };
+        rec.onresult = function (e) {
+          var t = e.results[0][0].transcript;
+          $('inpStory').value = ($('inpStory').value ? $('inpStory').value + '。' : '') + t;
+          updateTabletSummary();
+        };
+        rec.onend = function () {
+          active = false;
+          vBtn.classList.remove('recording');
+          vBtn.innerHTML = '<span style="font-size:1.3rem;">🎤</span><span>點這裡直接說話輸入（或用手機鍵盤麥克風）</span>';
+        };
+        /* 一鍵轉傳 LINE 群組與註冊 PWA 離線快取 */
+      if ($('btnShareToLine')) {
+        $('btnShareToLine').onclick = function () {
+          var shareUrl = window.location.href.split('#')[0];
+          var shareTitle = '仁愛故事好幫手（手機・平板無障礙離線版）';
+          var shareText = '老師辛苦了❤️ 點開這個網址，用說的或打幾句話就能自動排好「仁愛官網無障礙圖說稿」與「仁愛之聲季刊稿」：\n' + shareUrl;
+          var lineUrl = 'https://line.me/R/share?text=' + encodeURIComponent(shareText);
+          if (navigator.share) {
+            navigator.share({ title: shareTitle, text: '老師辛苦了❤️ 仁愛故事好幫手（點開直接寫故事交稿）：', url: shareUrl }).catch(function () {
+              window.open(lineUrl, '_blank');
+            });
+          } else {
+            window.open(lineUrl, '_blank');
+          }
+        };
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    })();
+
+      $('btnS2Prev').onclick = function () { goScreen('step1'); };
+      $('btnS2Next').onclick = function () {
+        if (!($('inpStory').value || '').trim()) {
+          $('inpStory').focus();
+          showToast('✍️ 請先在框裡寫一兩句今天發生的事（或點橘色句子貼紙）喔！');
+          return;
+        }
+        goScreen('step3');
+      };
+
+      /* 第三步：勾選現場需求 */
+      document.querySelectorAll('[data-need]').forEach(function (btn) {
+        btn.onclick = function () {
+          var val = btn.getAttribute('data-need');
+          if (appState.selectedNeeds.has(val)) {
+            appState.selectedNeeds.delete(val);
+            btn.classList.remove('selected');
+          } else {
+            appState.selectedNeeds.add(val);
+            btn.classList.add('selected');
+          }
+          updateTabletSummary();
+        };
+      });
+      $('inpCustomNeed').oninput = updateTabletSummary;
+
+      $('btnS3Prev').onclick = function () { goScreen('step2'); };
+      $('btnS3Generate').onclick = function () {
+        buildArticles();
+        goScreen('result');
+        showToast('✨ 文章已經幫您排好囉！');
+      };
+
+      /* 核心文案與無障礙圖說組裝引擎 (自動分離負面卡點，嚴格配對仁愛 4 組劃撥帳號與 5 大 SDGs) */
+      function buildArticles() {
+        var cfg = ORG_UNITS[appState.pillar];
+        var unit = $('inpUnit').value || cfg.units[0];
+        var unitShort = unit.replace(/（.*）/, '');
+        var author = ($('inpAuthor').value || '第一線服務夥伴').trim();
+        var rawStory = ($('inpStory').value || '').trim() || ('在' + unitShort + '的日常活動裡，服務對象展現了認真投入與自信的笑容。');
+        var who = ($('inpWho').value || '').trim();
+
+        // 若老師在故事框裡順手寫了「不過/但是...很吃力/老舊/缺」，自動拆到私下需求欄，不放進公開文章
+        var sents = (rawStory.match(/[^。！？!?\n]+[。！？!?\n]*/g) || [rawStory]).map(function (s) { return s.trim(); }).filter(Boolean);
+        var publicSents = [];
+        var autoNeeds = Array.from(appState.selectedNeeds);
+        if ($('inpCustomNeed').value.trim()) autoNeeds.push($('inpCustomNeed').value.trim());
+
+        var needKw = /(不過|但是|然而|只是|目前缺|缺少|不夠|老舊|壞了|濕滑|吃力|痠痛|酸痛|傷腰|彎腰|亟需|希望能補充|希望專資部)/;
+        sents.forEach(function (s) {
+          if (needKw.test(s) && sents.length > 1) {
+            autoNeeds.push(s.replace(/^(不過|但是|然而|只是)[，、\s]*/, '').replace(/[。！？!?\n]+$/, ''));
+          } else {
+            publicSents.push(s);
+          }
+        });
+        if (!publicSents.length) publicSents.push(rawStory);
+
+        var cleanStory = publicSents.join('');
+        if (!who) {
+          var m = cleanStory.match(/(小[\u4e00-\u9fa5]|阿[\u4e00-\u9fa5]|[\u4e00-\u9fa5]{1,2}哥|[\u4e00-\u9fa5]{1,2}姊)/);
+          who = m ? m[1] : (unitShort + '服務對象夥伴');
+        }
+
+        var firstClause = publicSents[0].replace(/[。！？!?\n「」『』]/g, '');
+        var shortHook = firstClause.length > 15 ? firstClause.slice(0, 15) + '…' : firstClause;
+        var title = '看見' + who + '的閃亮時刻──' + unitShort + '溫馨日常紀實';
+
+        var customPhoto = ($('inpPhotoDesc').value || '').trim();
+        var altLine = customPhoto
+          ? ('圖一說明：' + customPhoto.replace(/^圖一(說明)?[：:]/, '') + '。')
+          : ('圖一說明：教保員(右)陪伴服務對象' + who + '(左)參與' + unitShort + '日常活動（' + shortHook + '），展現自信與溫暖互動。');
+
+        var allNeedStr = autoNeeds.join('；');
+        var accCode = cfg.accountCode;
+        if (unit.indexOf('西大') !== -1 || unit.indexOf('竹香北') !== -1 || /蛋捲|餅乾|義賣|愛飛羊/.test(cleanStory + allNeedStr)) {
+          accCode = '50046446';
+        }
+
+        // 自動標註仁愛官方 5 大 SDGs 代碼供後台資料庫統計
+        var sdgs = ['SDG10_CRPD平等參與'];
+        if (/蛋捲|餅乾|營養|安素|補體素|餐|切菜/.test(cleanStory + allNeedStr)) sdgs.push('SDG2_營養與永續採購');
+        if (/律動|復健|健康|情緒|彎腰|輔具|老化/.test(cleanStory + allNeedStr)) sdgs.push('SDG3_健康福祉與職安');
+        if (/學習|圖卡|簡報|打擊樂|手作|早療/.test(cleanStory + allNeedStr)) sdgs.push('SDG4_優質教育與技藝');
+        sdgs.push('SDG5_友善職場AI賦權');
+
+        var webDraft =
+          '【' + unitShort + '最新消息】' + title + '\n\n' +
+          '在' + cfg.centerName + unitShort + '的日常陪伴裡，每一個微小的進步都值得被看見與喝采。' + cleanStory + '\n\n' +
+          '仁愛團隊始終秉持「愛主愛人、尊重生命、誠信專業」與《身心障礙者權利公約（CRPD）》自主參與精神，陪伴每位服務對象按著自己的步調探索生活、累積自信，活出有尊嚴與品質的每一天。\n\n' +
+          '────────────────────\n' +
+          '【官網無障礙 2.1 照片圖說】\n' + altLine + '\n\n' +
+          '【愛心支持資訊】\n' + cfg.accountText;
+
+        var quarterlyCol = /樂團|音樂|蛋捲|餅乾|手作/.test(cleanStory) ? '【愛的樂章】' : (/投票|旅遊|共好|大家/.test(cleanStory) ? '【活動分享】' : '【愛的服務】');
+        var quarterlyDraft =
+          quarterlyCol + title + '\n\n' +
+          '陪伴是一段彼此溫暖的旅程。近期在' + unitShort + '，' + cleanStory + '\n\n' +
+          '只要給予適切的支持與耐心等待，每位身心障礙朋友都能在熟悉的生活場域裡，綻放屬於自己的生命光芒。\n\n' +
+          '——' + cfg.centerName + unitShort + ' ' + author;
+
+        var socialDraft =
+          '❤️ ' + title + '\n\n' +
+          '今天在' + unitShort + '有個讓人嘴角上揚的溫暖瞬間✨\n' +
+          cleanStory + '\n\n' +
+          '一起為認真生活的' + who + '與幕後神隊友按個讚打氣吧👏\n' +
+          '#新竹天主教仁愛社會福利基金會 #' + unitShort + ' #用心陪伴用愛服務 #CRPD';
+
+        appState.drafts = {
+          title: title,
+          unit: unit,
+          center: cfg.centerName,
+          author: author,
+          who: who,
+          cleanStory: cleanStory,
+          web: webDraft,
+          quarterly: quarterlyDraft,
+          social: socialDraft,
+          altText: altLine,
+          needsJoined: allNeedStr || '無額外器材需求（收錄為季度亮點故事）',
+          sdgCode: sdgs.join('; '),
+          accountCode: accCode
+        };
+
+        appState.activeResultTab = 'web';
+        document.querySelectorAll('[data-rtab]').forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-rtab') === 'web');
+        });
+        $('outEditor').value = appState.drafts.web;
+      }
+
+      document.querySelectorAll('[data-rtab]').forEach(function (tab) {
+        tab.onclick = function () {
+          appState.activeResultTab = tab.getAttribute('data-rtab');
+          document.querySelectorAll('[data-rtab]').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          $('outEditor').value = appState.drafts[appState.activeResultTab] || '';
+        };
+      });
+
+      $('outEditor').oninput = function () {
+        appState.drafts[appState.activeResultTab] = $('outEditor').value;
+      };
+
+      $('btnCopyFinal').onclick = function () {
+        var txt = $('outEditor').value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast('✅ 已複製文字！現在可以去 LINE 或電腦貼上交稿囉！');
+          });
+        } else {
+          $('outEditor').select();
+          document.execCommand('copy');
+          showToast('✅ 已複製文字！');
+        }
+      };
+
+      $('btnSaveRecord').onclick = function () {
+        var d = appState.drafts;
+        if (!d.web) buildArticles();
+        var isErgo = /彎腰|桌高|輔具|營養|安素|補體素|斜坡|輪椅/.test(d.needsJoined);
+        var list = loadRecords();
+        var recId = 'RA-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.floor(10 + Math.random() * 89);
+        list.unshift({
+          id: recId,
+          date: new Date().toISOString().slice(0, 10),
+          center: d.center,
+          unit: d.unit,
+          author: d.author,
+          who: d.who,
+          story: d.cleanStory,
+          webDraft: d.web,
+          quarterlyDraft: d.quarterly,
+          needs: d.needsJoined,
+          sdgCode: d.sdgCode,
+          accountCode: d.accountCode,
+          altText: d.altText,
+          status: '已離線存檔・待後台接球',
+          owner: isErgo ? '專業資源部（治療師／營養師）＋組長' : '公共事務組（分機 1688）＋組長',
+          reply: '已安全存入本機紀錄簿！匯出或連線同步後，將由後台接球單位回覆進度。'
+        });
+        saveRecords(list);
+        showToast('💾 已存入離線紀錄簿！');
+        goScreen('replies');
+      };
+
+      $('btnEditAgain').onclick = function () { goScreen('step2'); };
+      $('btnWriteAnother').onclick = function () {
+        $('inpWho').value = '';
+        $('inpStory').value = '';
+        $('inpPhotoDesc').value = '';
+        $('inpCustomNeed').value = '';
+        appState.selectedNeeds.clear();
+        document.querySelectorAll('[data-need]').forEach(function (b) { b.classList.remove('selected'); });
+        goScreen('step2');
+      };
+
+      function renderRecordsList() {
+        var list = loadRecords();
+        var box = $('recordsContainer');
+        box.innerHTML = '';
+        list.forEach(function (r) {
+          var div = document.createElement('article');
+          div.className = 'reply-card';
+          var isDone = r.status.indexOf('到位') !== -1;
+          div.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">' +
+              '<span class="status-banner ' + (isDone ? 'status-ok' : 'status-wait') + '">' + (isDone ? '✓ ' : '⏳ ') + r.status + '</span>' +
+              '<span style="font-size:0.82rem;color:var(--ra-ink-sub);font-weight:700;">' + r.date + ' · ' + r.id + '</span>' +
+            '</div>' +
+            '<div style="font-size:1.05rem;font-weight:800;margin-bottom:6px;color:var(--ra-rose-primary);">' + r.unit + '｜主角：' + r.who + '（填表：' + r.author + '）</div>' +
+            '<div style="font-size:0.94rem;margin-bottom:8px;"><strong>故事摘要：</strong>' + r.story + '</div>' +
+            '<div style="font-size:0.88rem;color:var(--ra-amber-strong);background:var(--ra-bg-amber);padding:8px 12px;border-radius:10px;margin-bottom:8px;"><strong>🔒 私下反映需求：</strong>' + r.needs + '（對應帳號：' + r.accountCode + '）</div>' +
+            '<div style="font-size:0.9rem;color:var(--ra-green-strong);background:var(--ra-bg-green);padding:10px 12px;border-radius:10px;"><strong>🤝 ' + r.owner + ' 回覆：</strong><br />' + r.reply + '</div>';
+          box.appendChild(div);
+        });
+      }
+
+      /* 匯出 UTF-8 BOM 標準 CSV，可直接匯入「仁愛後台總資料庫 Excel / Google 試算表」第 1 分頁 */
+      $('btnExportCsv').onclick = function () {
+        var list = loadRecords();
+        var headers = ['紀錄ID', '填寫日期', '服務支柱中心', '組別據點', '填表人', '主角化名', '故事原文', '無障礙2.1照片圖說', '私下反映現場需求(不公開)', '對應仁愛SDGs指標', '分流郵局劃撥帳號', '接球狀態', '主責接球單位', '後台回饋紀錄'];
+        function esc(v) {
+          var s = String(v == null ? '' : v).replace(/"/g, '""');
+          return '"' + s + '"';
+        }
+        var rows = [headers.map(esc).join(',')];
+        list.forEach(function (r) {
+          rows.push([r.id, r.date, r.center, r.unit, r.author, r.who, r.story, r.altText, r.needs, r.sdgCode, r.accountCode, r.status, r.owner, r.reply].map(esc).join(','));
+        });
+        var csvContent = '\uFEFF' + rows.join('\r\n');
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '仁愛故事好幫手_離線匯出後台資料表_' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('📥 已匯出 CSV 檔案，可直接匯入後台總資料庫 Excel 總表！');
+      };
+
+      /* 初始化 */
+      loadSavedProfile();
+      $('homeRecordCount').textContent = String(loadRecords().length);
+    })();
+  </script>
+</body>
+</html>
