@@ -1,4 +1,4 @@
-const CACHE_NAME = 'renai-story-helper-v1';
+const CACHE_NAME = 'renai-story-helper-v2';
 const OFFLINE_ASSETS = [
   './',
   './index.html',
@@ -34,22 +34,22 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+// Network-First with Offline Cache Fallback so online users always see the latest version!
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then(function (cached) {
-      var fetchPromise = fetch(event.request).then(function (networkResp) {
-        if (networkResp && networkResp.status === 200) {
-          var copy = networkResp.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(event.request, copy);
-          });
-        }
-        return networkResp;
-      }).catch(function () {
+    fetch(event.request).then(function (networkResp) {
+      if (networkResp && networkResp.status === 200) {
+        var copy = networkResp.clone();
+        caches.open(CACHE_NAME).then(function (cache) {
+          cache.put(event.request, copy);
+        });
+      }
+      return networkResp;
+    }).catch(function () {
+      return caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
         return cached || caches.match('./index.html');
       });
-      return cached || fetchPromise;
     })
   );
 });
