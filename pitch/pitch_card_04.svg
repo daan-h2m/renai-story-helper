@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <!-- Card Background & Signature Ren-Ai Blush Frame -->
+  <rect id="Card_4_OuterBg" width="1080" height="1350" fill="#FFF8F9" />
+  <rect id="Card_4_MainSheet" x="36" y="36" width="1008" height="1278" rx="36" fill="#FFFFFF" stroke="#E598AC" stroke-width="4" />
+
+  <!-- Top Brand & Card Number Row -->
+  <g id="Card_4_TopBar" transform="translate(76, 74)">
+    <!-- Ren-Ai Cross + Heart Emblem -->
+    <g id="RenAi_Logo_4">
+      <rect x="17" y="0" width="18" height="52" rx="5" fill="#EA8928" />
+      <rect x="0" y="17" width="52" height="18" rx="5" fill="#EA8928" />
+      <rect x="13" y="13" width="26" height="26" rx="6" fill="#FFFFFF" />
+      <path d="M26 35.5C26 35.5 16.5 29.3 16.5 23.3C16.5 20.2 18.9 18.3 21.7 18.3C23.5 18.3 25 19.3 26 20.7C27 19.3 28.5 18.3 30.3 18.3C33.1 18.3 35.5 20.2 35.5 23.3C35.5 29.3 26 35.5 26 35.5Z" fill="#C23E62" />
+    </g>
+    <text x="68" y="22" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="700" fill="#8F4700">財團法人新竹市天主教仁愛社會福利基金會</text>
+    <text x="68" y="49" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="24" font-weight="900" fill="#A62648">仁愛故事好幫手｜服務共創交流提案</text>
+
+    <!-- Category Pill Right -->
+    <rect x="652" y="4" width="276" height="46" rx="23" fill="#FCEEEF" stroke="#E598AC" stroke-width="2" />
+    <text x="790" y="35" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="21" font-weight="800" fill="#A62648">04｜安心承諾與資料主權</text>
+  </g>
+
+  <line x1="76" y1="148" x2="1004" y2="148" stroke="#F3D5DC" stroke-width="2.5" />
+
+  <!-- Headline Block -->
+  <g id="Card_4_Headline" transform="translate(76, 210)">
+    <text x="0" y="0" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="45" font-weight="900" fill="#1F1719">是幫大家省力的「護腰帶」，</text>
+    <text x="0" y="62" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="45" font-weight="900" fill="#A62648">絕不變成強制填表的新工作！</text>
+  </g>
+
+  <text x="76" y="324" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="25" font-weight="600" fill="#4A3B3E">為保護第一線心理安全感與機構資安，我們建議共同建立「三不承諾」與移交機制：</text>
+
+  <!-- Guardrail 1 -->
+  <g id="C4_Rule1" transform="translate(76, 360)">
+    <rect width="928" height="170" rx="22" fill="#FFF9FA" stroke="#E598AC" stroke-width="2.5" />
+    <rect x="26" y="36" width="96" height="96" rx="22" fill="#A62648" />
+    <text x="74" y="96" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="38" font-weight="900" fill="#FFFFFF">不催</text>
+    <text x="148" y="62" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="29" font-weight="900" fill="#A62648">不加碼寫稿篇數、不排行個人填表量</text>
+    <text x="148" y="106" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="23" font-weight="600" fill="#1F1719">只用來「省時替代」原本就要交的官網／季刊輪值稿，絕不規定每週必填；</text>
+    <text x="148" y="142" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="23" font-weight="700" fill="#4A3B3E">後台刻意不設老師個人填表排行榜，只追蹤「後台資源接球率」！</text>
+  </g>
+
+  <!-- Guardrail 2 -->
+  <g id="C4_Rule2" transform="translate(76, 550)">
+    <rect width="928" height="170" rx="22" fill="#FFF8F0" stroke="#EDA968" stroke-width="2.5" />
+    <rect x="26" y="36" width="96" height="96" rx="22" fill="#EA8928" />
+    <text x="74" y="96" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="38" font-weight="900" fill="#FFFFFF">不丟</text>
+    <text x="148" y="62" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="29" font-weight="900" fill="#8F4700">不貼抱怨標籤、不把採購行政丟回給老師</text>
+    <text x="148" y="106" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="22" font-weight="600" fill="#1F1719">需求包裹在學員成長亮點裡（也可用「班級共同名義」反映空間設備卡點）；</text>
+    <text x="148" y="142" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="22" font-weight="700" fill="#4A3B3E">老師送出訊號即完成，後續丈量、詢價與媒合企業由專資部與公事組接手！</text>
+  </g>
+
+  <!-- Guardrail 3: Master DB & Data Sovereignty -->
+  <g id="C4_Rule3" transform="translate(76, 740)">
+    <rect width="928" height="370" rx="24" fill="#EDF3F8" stroke="#234E6B" stroke-width="3" />
+    <rect x="26" y="32" width="96" height="96" rx="22" fill="#234E6B" />
+    <text x="74" y="92" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="38" font-weight="900" fill="#FFFFFF">自管</text>
+    <text x="148" y="60" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="29" font-weight="900" fill="#234E6B">零月租費・資料主權 100% 移交仁愛官方帳號</text>
+    <text x="148" y="102" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="22" font-weight="600" fill="#1F1719">試用期資料僅留存在老師手機與點對點連結，清大團隊不收存任何個資。</text>
+    <text x="148" y="138" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="22" font-weight="700" fill="#234E6B">正式移交附完整《5 大分頁後台總資料庫（Excel / Google 試算表 / SQL）》：</text>
+
+    <g transform="translate(26, 166)">
+      <rect width="876" height="176" rx="16" fill="#FFFFFF" stroke="#9CC0D8" stroke-width="2" />
+      <text x="24" y="44" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20.5" font-weight="800" fill="#1F1719">• 路線 A（零架站最簡單）：平板離線填寫 ➔ 一鍵匯出 CSV 貼入仁愛內部 Excel 總表</text>
+      <text x="24" y="94" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20.5" font-weight="800" fill="#1F1719">• 路線 B（機構雲端同步）：一鍵轉入仁愛官方 @sjc.org.tw Google 試算表分權管理</text>
+      <text x="24" y="144" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20.5" font-weight="800" fill="#1F1719">• 路線 C（嫁接官網後台）：對應官網 A-Cart 最新消息草稿欄（私下需求嚴格隔離）</text>
+    </g>
+  </g>
+  <!-- Bottom Insight Banner & Page Indicator -->
+  <g id="Card_4_Footer">
+    <rect x="76" y="1146" width="928" height="84" rx="20" fill="#FCEEEF" stroke="#E598AC" stroke-width="2" />
+    <text x="540" y="1197" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="24" font-weight="800" fill="#A62648">🛡️ 符合仁愛 SDG 5「AI 科技賦權員工」永續目標，安全、免費、機構完全自主！</text>
+    <text x="76" y="1269" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="19" font-weight="700" fill="#6E5A5F">國立清華大學服務科學研究所 × 新竹仁愛基金會 服務設計共創團隊</text>
+    <circle cx="820" cy="1261" r="5" fill="#F2C6D2" /><circle cx="842" cy="1261" r="5" fill="#F2C6D2" /><circle cx="864" cy="1261" r="5" fill="#F2C6D2" /><rect x="875" y="1256" width="22" height="10" rx="5" fill="#A62648" /><circle cx="908" cy="1261" r="5" fill="#F2C6D2" />
+    <text x="1004" y="1269" text-anchor="end" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="900" fill="#A62648">4 / 5</text>
+  </g>
+</svg>

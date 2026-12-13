@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <!-- Card Background & Signature Ren-Ai Blush Frame -->
+  <rect id="Card_5_OuterBg" width="1080" height="1350" fill="#FFF8F9" />
+  <rect id="Card_5_MainSheet" x="36" y="36" width="1008" height="1278" rx="36" fill="#FFFFFF" stroke="#E598AC" stroke-width="4" />
+
+  <!-- Top Brand & Card Number Row -->
+  <g id="Card_5_TopBar" transform="translate(76, 74)">
+    <!-- Ren-Ai Cross + Heart Emblem -->
+    <g id="RenAi_Logo_5">
+      <rect x="17" y="0" width="18" height="52" rx="5" fill="#EA8928" />
+      <rect x="0" y="17" width="52" height="18" rx="5" fill="#EA8928" />
+      <rect x="13" y="13" width="26" height="26" rx="6" fill="#FFFFFF" />
+      <path d="M26 35.5C26 35.5 16.5 29.3 16.5 23.3C16.5 20.2 18.9 18.3 21.7 18.3C23.5 18.3 25 19.3 26 20.7C27 19.3 28.5 18.3 30.3 18.3C33.1 18.3 35.5 20.2 35.5 23.3C35.5 29.3 26 35.5 26 35.5Z" fill="#C23E62" />
+    </g>
+    <text x="68" y="22" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="700" fill="#8F4700">財團法人新竹市天主教仁愛社會福利基金會</text>
+    <text x="68" y="49" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="24" font-weight="900" fill="#A62648">仁愛故事好幫手｜服務共創交流提案</text>
+
+    <!-- Category Pill Right -->
+    <rect x="652" y="4" width="276" height="46" rx="23" fill="#FCEEEF" stroke="#E598AC" stroke-width="2" />
+    <text x="790" y="35" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="21" font-weight="800" fill="#A62648">05｜共創落地邀請</text>
+  </g>
+
+  <line x1="76" y1="148" x2="1004" y2="148" stroke="#F3D5DC" stroke-width="2.5" />
+
+  <!-- Headline Block -->
+  <g id="Card_5_Headline" transform="translate(76, 210)">
+    <text x="0" y="0" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="45" font-weight="900" fill="#1F1719">這不是定案，而是對話的起點：</text>
+    <text x="0" y="62" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="45" font-weight="900" fill="#A62648">把筆交給您，一起改出最順手的做法！</text>
+  </g>
+
+  <text x="76" y="324" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="24" font-weight="600" fill="#4A3B3E">學期結束不是句點！我們承諾延續至 2027 外部督導，陪仁愛夥伴穩健落地：</text>
+
+  <!-- 3-Stage Gentle Timeline -->
+  <g id="C5_Timeline" transform="translate(76, 360)">
+    <rect width="928" height="292" rx="24" fill="#FFF9FA" stroke="#E598AC" stroke-width="2.5" />
+    <text x="32" y="48" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="27" font-weight="900" fill="#A62648">🌱 三階段零壓力陪伴節奏（由小試點自然擴散，不強推全院上線）：</text>
+
+    <g transform="translate(28, 74)">
+      <rect width="272" height="190" rx="18" fill="#FFFFFF" stroke="#E598AC" stroke-width="2" />
+      <rect x="18" y="18" width="166" height="34" rx="17" fill="#FCEEEF" />
+      <text x="101" y="42" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="18" font-weight="800" fill="#A62648">第 1 步｜近期試體驗</text>
+      <text x="18" y="84" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="23" font-weight="900" fill="#1F1719">挑 1 個小場景試試</text>
+      <text x="18" y="122" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="600" fill="#4A3B3E">在下期《仁愛之聲》或</text>
+      <text x="18" y="152" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="600" fill="#4A3B3E">單一據點自由試玩寫稿</text>
+    </g>
+
+    <g transform="translate(328, 74)">
+      <rect width="272" height="190" rx="18" fill="#FFFFFF" stroke="#EA8928" stroke-width="2.5" />
+      <rect x="18" y="18" width="194" height="34" rx="17" fill="#FFF0DF" />
+      <text x="115" y="42" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="18" font-weight="800" fill="#8F4700">第 2 步｜2027 年 4 月</text>
+      <text x="18" y="84" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="23" font-weight="900" fill="#1F1719">圓桌共創挑毛病</text>
+      <text x="18" y="122" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="600" fill="#4A3B3E">外部督導工作坊，由老</text>
+      <text x="18" y="152" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="600" fill="#4A3B3E">師與主管親手刪改欄位</text>
+    </g>
+
+    <g transform="translate(628, 74)">
+      <rect width="272" height="190" rx="18" fill="#FFFFFF" stroke="#1B633E" stroke-width="2.5" />
+      <rect x="18" y="18" width="198" height="34" rx="17" fill="#E1F2E9" />
+      <text x="117" y="42" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="18" font-weight="800" fill="#1B633E">第 3 步｜2027 年 10 月</text>
+      <text x="18" y="84" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="23" font-weight="900" fill="#1F1719">驗收資源媒合成效</text>
+      <text x="18" y="122" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="600" fill="#4A3B3E">盤點輔具改善與企業採</text>
+      <text x="18" y="152" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="600" fill="#4A3B3E">購實績，正式移交自管</text>
+    </g>
+  </g>
+
+  <!-- 3 Open Co-Creation Questions (Prof. Lin's ORID Spirit: Never ask "Is it good?", ask "How should we shape it together?") -->
+  <g id="C5_Questions" transform="translate(76, 680)">
+    <rect width="928" height="432" rx="26" fill="#FFF8F0" stroke="#A62648" stroke-width="3" />
+    <text x="36" y="54" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="30" font-weight="900" fill="#A62648">🤝 想誠摯請教最懂仁愛現場的主任、組長與老師們 3 個問題：</text>
+
+    <g transform="translate(36, 84)">
+      <rect width="856" height="96" rx="18" fill="#FFFFFF" stroke="#E598AC" stroke-width="2" />
+      <text x="24" y="42" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="24" font-weight="900" fill="#A62648">Q1｜放在哪個既有時機點最自然、最不打擾大家作息？</text>
+      <text x="24" y="78" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="21" font-weight="600" fill="#4A3B3E">例如：每月輪值寫官網稿的下午？《仁愛之聲》季刊收稿週？或先挑哪一個據點試試？</text>
+    </g>
+
+    <g transform="translate(36, 196)">
+      <rect width="856" height="96" rx="18" fill="#FFFFFF" stroke="#EDA968" stroke-width="2" />
+      <text x="24" y="42" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="24" font-weight="900" fill="#8F4700">Q2｜在仁愛現有的跨部門互動裡，怎麼接球最沒壓力？</text>
+      <text x="24" y="78" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="21" font-weight="600" fill="#4A3B3E">LINE 接球信先傳給組長、還是雙週會議一起看總表？專資部與公事組怎麼接手最順暢？</text>
+    </g>
+
+    <g transform="translate(36, 308)">
+      <rect width="856" height="96" rx="18" fill="#FFFFFF" stroke="#7FC49F" stroke-width="2" />
+      <text x="24" y="42" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="24" font-weight="900" fill="#1B633E">Q3｜畫面上哪個按鈕或字句，改成你們習慣的說法會更好？</text>
+      <text x="24" y="78" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="21" font-weight="600" fill="#4A3B3E">任何覺得多餘的步驟都可以刪掉！你們期待怎麼調整，才會變成大家真正想用的工具？</text>
+    </g>
+  </g>
+  <!-- Bottom Insight Banner & Page Indicator -->
+  <g id="Card_5_Footer">
+    <rect x="76" y="1146" width="928" height="84" rx="20" fill="#FCEEEF" stroke="#E598AC" stroke-width="2" />
+    <text x="540" y="1197" text-anchor="middle" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="24" font-weight="800" fill="#A62648">❤️ 工具只是火種，與仁愛夥伴一起共創出省力又溫暖的日常才是目的！</text>
+    <text x="76" y="1269" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="19" font-weight="700" fill="#6E5A5F">國立清華大學服務科學研究所 × 新竹仁愛基金會 服務設計共創團隊</text>
+    <circle cx="820" cy="1261" r="5" fill="#F2C6D2" /><circle cx="842" cy="1261" r="5" fill="#F2C6D2" /><circle cx="864" cy="1261" r="5" fill="#F2C6D2" /><circle cx="886" cy="1261" r="5" fill="#F2C6D2" /><rect x="897" y="1256" width="22" height="10" rx="5" fill="#A62648" />
+    <text x="1004" y="1269" text-anchor="end" font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="20" font-weight="900" fill="#A62648">5 / 5</text>
+  </g>
+</svg>
