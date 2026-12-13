@@ -182,7 +182,7 @@
     .app-stage {
       max-width: 600px;
       margin: 0 auto;
-      padding: 14px 15px 44px;
+      padding: 14px 15px 104px;
     }
 
     @media (min-width: 920px) {
@@ -672,7 +672,7 @@
         <details style="margin-top:12px;background:#FFFFFF;border:1.5px solid var(--ra-line-card);border-radius:16px;padding:12px 15px;font-size:0.86rem;color:var(--ra-ink-sub);">
           <summary style="cursor:pointer;font-weight:800;color:var(--ra-ink-main);">📂 主管接球信箱／後台 5 分頁總表／Figma 原稿專區</summary>
           <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
-            <a href="./backstage.html" style="display:block;padding:10px 12px;background:var(--ra-bg-blush);border:1.5px solid var(--ra-rose-border);border-radius:10px;color:var(--ra-rose-primary);font-weight:800;text-decoration:none;">📬 開啟主管《仁愛後台接球信箱》→</a>
+            <a href="./backstage.html?v=3" style="display:block;padding:10px 12px;background:var(--ra-bg-blush);border:1.5px solid var(--ra-rose-border);border-radius:10px;color:var(--ra-rose-primary);font-weight:800;text-decoration:none;">📬 開啟主管《仁愛後台接球信箱》→</a>
             <a href="./renai_master_database.xlsx" download style="display:block;padding:10px 12px;background:var(--ra-bg-amber);border:1.5px solid var(--ra-amber-border);border-radius:10px;color:var(--ra-amber-strong);font-weight:800;text-decoration:none;">📊 下載《後台總資料庫與系統嫁接總表.xlsx》（5 大分頁 Excel）</a>
             <a href="./figma.svg" target="_blank" style="display:block;padding:10px 12px;background:var(--ra-bg-green);border:1.5px solid var(--ra-green-border);border-radius:10px;color:var(--ra-green-strong);font-weight:800;text-decoration:none;">🎨 檢視／下載 Figma 6 畫面向量設計原稿 (.svg)</a>
           </div>
@@ -865,18 +865,21 @@
           </button>
 
           <!-- 跨手機 LINE 點開收信接球區 -->
-          <div style="margin-top:6px;padding:14px;background:var(--ra-bg-green);border:2px solid var(--ra-green-border);border-radius:16px;">
-            <div style="font-size:0.95rem;font-weight:800;color:var(--ra-green-strong);margin-bottom:6px;">
-              📨 2. 把現場需求包成「接球信」傳到 LINE 給主管接球！
+          <div style="margin-top:6px;padding:15px;background:var(--ra-bg-green);border:2.5px solid var(--ra-green-strong);border-radius:16px;">
+            <div style="font-size:0.98rem;font-weight:800;color:var(--ra-green-strong);margin-bottom:6px;">
+              📨 2. 把現場故事＆需求寄出「接球信」給主管！
             </div>
-            <div style="font-size:0.84rem;color:var(--ra-ink-sub);margin-bottom:10px;">
-              主管在自己手機的 LINE 點開這封信，就會直接看到您的故事與私下反映需求，並能一鍵回信給您！
+            <div style="font-size:0.85rem;color:var(--ra-ink-main);margin-bottom:12px;">
+              點下方綠色大按鈕會<strong>直接打開 LINE 選擇群組或主管寄出</strong>；主管在手機點開就能拆信並回信給您！
             </div>
             <button type="button" class="big-action-btn btn-line" id="btnSaveAndSendLine">
-              <span>💬 存檔並用 LINE 寄出「接球信」給主管</span>
+              <span>💬 存檔並直接打開 LINE 寄「接球信」給主管</span>
             </button>
-            <button type="button" class="big-action-btn btn-white" id="btnSaveRecord" style="margin-top:8px;min-height:50px;font-size:0.92rem;">
-              <span>💾 先只存入本機紀錄簿（稍後在紀錄簿也能寄信）</span>
+            <button type="button" class="big-action-btn btn-white" id="btnSaveAndCopyLetter" style="margin-top:8px;min-height:54px;font-size:0.95rem;">
+              <span>📋 或存檔並複製「接球信＋連結」手動貼到 LINE</span>
+            </button>
+            <button type="button" class="big-action-btn btn-amber-soft" id="btnSaveRecord" style="margin-top:8px;min-height:48px;font-size:0.88rem;">
+              <span>💾 先只存入本機紀錄簿（稍後再寄）</span>
             </button>
           </div>
 
@@ -1028,26 +1031,43 @@
         return getBackstageBaseUrl() + '?ball=' + encodeLetter(packet);
       }
 
-      function shareLetterToSupervisorViaLine(rec) {
-        var link = buildSupervisorLetterLink(rec);
-        var msg =
-          '📩【仁愛現場故事＆需求接球信】\n' +
-          '來自：' + rec.unit + ' ' + rec.author + '（主角：' + rec.who + '）\n' +
-          '私下反映需求：' + String(rec.needs || '').slice(0, 60) + '\n' +
-          '👉 請主管點開下方連結收信並點選接球回覆：\n' + link;
-
-        var lineShareUrl = 'https://line.me/R/share?text=' + encodeURIComponent(msg);
-        if (navigator.share) {
-          navigator.share({
-            title: '📩 仁愛現場故事＆需求接球信（' + rec.unit + '）',
-            text: '📩【仁愛接球信】來自 ' + rec.unit + ' ' + rec.author + '（主角：' + rec.who + '），請點開連結收信並接球回覆：',
-            url: link
+      function copyTextSafe(txt, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast(successMsg);
           }).catch(function () {
-            window.open(lineShareUrl, '_blank');
+            fallbackCopy(txt, successMsg);
           });
         } else {
-          window.open(lineShareUrl, '_blank');
+          fallbackCopy(txt, successMsg);
         }
+      }
+
+      function fallbackCopy(txt, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
+      function buildFullLetterMessage(rec) {
+        var link = buildSupervisorLetterLink(rec);
+        return '📩【仁愛現場故事＆需求接球信】\n' +
+          '來自：' + rec.unit + ' ' + rec.author + '（主角：' + rec.who + '）\n' +
+          '私下反映需求：' + String(rec.needs || '').slice(0, 70) + '\n' +
+          '👉 請主管點開下方連結收信並點選接球回覆：\n' + link;
+      }
+
+      function shareLetterToSupervisorViaLine(rec) {
+        var msg = buildFullLetterMessage(rec);
+        var lineShareUrl = 'https://line.me/R/share?text=' + encodeURIComponent(msg);
+        window.location.href = lineShareUrl;
       }
 
       var ORG_UNITS = {
@@ -1365,19 +1385,24 @@
         };
         if ($('btnShareToLine')) {
         $('btnShareToLine').onclick = function () {
-          var shareUrl = window.location.href.split('?')[0].split('#')[0];
+          var shareUrl = window.location.href.split('?')[0].split('#')[0] + '?v=3';
           var shareText = '老師辛苦了❤️ 點開這個網址，用說的或打幾句話就能排好「仁愛官網無障礙圖說稿」與「季刊稿」，還能寄接球信給主管回覆喔：\n' + shareUrl;
-          var lineUrl = 'https://line.me/R/share?text=' + encodeURIComponent(shareText);
-          if (navigator.share) {
-            navigator.share({ title: '仁愛故事好幫手', text: '老師辛苦了❤️ 仁愛故事好幫手（支援LINE點開收信接球）：', url: shareUrl }).catch(function () { window.open(lineUrl, '_blank'); });
-          } else {
-            window.open(lineUrl, '_blank');
-          }
+          window.location.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareText);
         };
+      }
+      /* 主動洗除舊版 v1/v2 快取並更新 Service Worker 為 v3 */
+      if ('caches' in window) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) {
+            if (k !== 'renai-story-helper-v3') caches.delete(k);
+          });
+        });
       }
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=3').then(function (reg) {
+            reg.update();
+          }).catch(function () {});
         });
       }
     })();
@@ -1567,7 +1592,16 @@
       $('btnSaveAndSendLine').onclick = function () {
         var rec = createAndSaveCurrentRecord('📨 已寄出接球信・待主管回信');
         goScreen('replies');
-        shareLetterToSupervisorViaLine(rec);
+        setTimeout(function () {
+          shareLetterToSupervisorViaLine(rec);
+        }, 120);
+      };
+
+      $('btnSaveAndCopyLetter').onclick = function () {
+        var rec = createAndSaveCurrentRecord('📨 已複製接球信・待貼上 LINE');
+        var fullTxt = buildFullLetterMessage(rec);
+        copyTextSafe(fullTxt, '✅ 已存檔並複製整封「接球信＋連結」！請直接切到 LINE 貼上傳送');
+        goScreen('replies');
       };
 
       $('btnSaveRecord').onclick = function () {
@@ -1606,7 +1640,7 @@
             '<div style="font-size:0.88rem;color:var(--ra-green-strong);background:var(--ra-bg-green);padding:10px 12px;border-radius:10px;"><strong>🤝 ' + r.owner + ' 回覆：</strong><br />' + r.reply + '</div>' +
             '<div class="letter-actions">' +
               '<button type="button" class="letter-btn" data-sendline="' + r.id + '" style="background:#06C755;color:#FFFFFF;">📨 用 LINE 寄「接球信」給主管</button>' +
-              '<button type="button" class="letter-btn" data-copylink="' + r.id + '" style="background:#FFFFFF;border:1.5px solid var(--ra-ink-main);color:var(--ra-ink-main);">🔗 複製接球信連結</button>' +
+              '<button type="button" class="letter-btn" data-copylink="' + r.id + '" style="background:#FFFFFF;border:1.5px solid var(--ra-ink-main);color:var(--ra-ink-main);">📋 複製整封接球信</button>' +
             '</div>';
           box.appendChild(div);
         });
@@ -1624,13 +1658,7 @@
             var id = btn.getAttribute('data-copylink');
             var target = list.find(function (x) { return x.id === id; });
             if (!target) return;
-            var link = buildSupervisorLetterLink(target);
-            var fullTxt = '📩【仁愛現場故事＆需求接球信】來自 ' + target.unit + ' ' + target.author + '（主角：' + target.who + '），請主管點開連結收信並接球回覆：\n' + link;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(fullTxt).then(function () {
-                showToast('✅ 已複製接球信與連結！可直接貼到 LINE 群組給主管點開收信');
-              });
-            }
+            copyTextSafe(buildFullLetterMessage(target), '✅ 已複製整封接球信與連結！請直接貼到 LINE 給主管點開收信');
           };
         });
       }

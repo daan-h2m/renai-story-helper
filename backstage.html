@@ -93,8 +93,8 @@
       min-width: 0;
     }
     .renai-emblem { width: 36px; height: 36px; flex-shrink: 0; }
-    .brand-org { display: block; font-size: 0.65rem; font-weight: 700; color: var(--ra-slate-strong); line-height: 1.15; }
-    .brand-name { display: block; font-size: 1.02rem; font-weight: 800; color: var(--ra-rose-primary); line-height: 1.2; }
+    .brand-org { display: block; font-size: 0.65rem; font-weight: 700; color: var(--ra-slate-strong); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-name { display: block; font-size: 1rem; font-weight: 800; color: var(--ra-rose-primary); line-height: 1.2; white-space: nowrap; }
 
     .font-switcher {
       display: inline-flex;
@@ -135,7 +135,7 @@
     /* Main Responsive Layout */
     .workspace {
       max-width: 1180px;
-      margin: 14px auto 44px;
+      margin: 14px auto 104px;
       padding: 0 15px;
       display: grid;
       grid-template-columns: 1fr;
@@ -725,31 +725,36 @@
         return { link: link, msg: msg, cur: cur };
       }
 
+      function copySafe(txt, okMsg) {
+        function fb() {
+          var ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(okMsg);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { toast(okMsg); }).catch(fb);
+        } else {
+          fb();
+        }
+      }
+
       $('btnSendReplyLine').onclick = function () {
         var res = buildTeacherReplyPacketAndSave();
         if (!res) return;
-        var lineUrl = 'https://line.me/R/share?text=' + encodeURIComponent(res.msg);
-        if (navigator.share) {
-          navigator.share({
-            title: '💌 仁愛後台已接球回信（致 ' + res.cur.author + '）',
-            text: '💌【仁愛後台已接球回信】' + res.cur.author + '辛苦了！' + res.cur.reply + '\n請點開連結收信更新進度：',
-            url: res.link
-          }).catch(function () {
-            window.open(lineUrl, '_blank');
-          });
-        } else {
-          window.open(lineUrl, '_blank');
-        }
+        window.location.href = 'https://line.me/R/share?text=' + encodeURIComponent(res.msg);
       };
 
       $('btnCopyReplyLink').onclick = function () {
         var res = buildTeacherReplyPacketAndSave();
         if (!res) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(res.msg).then(function () {
-            toast('✅ 已複製接球回信與連結！可直接貼回 LINE 群組讓老師點開收信');
-          });
-        }
+        copySafe(res.msg, '✅ 已複製接球回信與連結！請直接切到 LINE 貼上傳給老師');
       };
 
       document.querySelectorAll('[data-sticker]').forEach(function (btn) {

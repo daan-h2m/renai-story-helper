@@ -1,4 +1,4 @@
-const CACHE_NAME = 'renai-story-helper-v2';
+const CACHE_NAME = 'renai-story-helper-v3';
 const OFFLINE_ASSETS = [
   './',
   './index.html',
@@ -12,11 +12,10 @@ const OFFLINE_ASSETS = [
 ];
 
 self.addEventListener('install', function (event) {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
       return cache.addAll(OFFLINE_ASSETS);
-    }).then(function () {
-      return self.skipWaiting();
     })
   );
 });
@@ -34,11 +33,10 @@ self.addEventListener('activate', function (event) {
   );
 });
 
-// Network-First with Offline Cache Fallback so online users always see the latest version!
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request).then(function (networkResp) {
+    fetch(event.request, { cache: 'no-store' }).then(function (networkResp) {
       if (networkResp && networkResp.status === 200) {
         var copy = networkResp.clone();
         caches.open(CACHE_NAME).then(function (cache) {
