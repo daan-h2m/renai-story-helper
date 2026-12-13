@@ -46,11 +46,11 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--ra-border);
-      padding: 10px 16px;
+      padding: 10px 14px;
     }
     .topbar-inner {
       max-width: 780px;
@@ -58,21 +58,42 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       text-decoration: none;
       color: inherit;
+      min-width: 0;
+      flex: 1;
     }
-    .brand svg { width: 36px; height: 36px; flex-shrink: 0; }
-    .brand-org { display: block; font-size: 0.72rem; font-weight: 700; color: var(--ra-amber-text); }
-    .brand-title { display: block; font-size: 1rem; font-weight: 900; color: var(--ra-rose); }
+    .brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand-text { min-width: 0; }
+    .brand-org {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ra-amber-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-title {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--ra-rose);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .view-toggle {
       display: inline-flex;
+      flex-shrink: 0;
+      white-space: nowrap;
       background: var(--ra-blush);
       border: 1.5px solid var(--ra-border);
       border-radius: 999px;
@@ -84,10 +105,13 @@
       background: transparent;
       color: var(--ra-rose);
       font-weight: 800;
-      font-size: 0.8rem;
-      padding: 6px 11px;
+      font-size: 0.82rem;
+      padding: 7px 12px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
     .toggle-btn.active {
       background: var(--ra-rose);
@@ -97,14 +121,14 @@
     .container {
       max-width: 780px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px 16px;
     }
     .intro-banner {
       background: #FFFFFF;
       border: 2px solid var(--ra-border);
       border-radius: 20px;
       padding: 14px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 4px 14px rgba(166, 38, 72, 0.06);
     }
     .intro-tag {
@@ -119,13 +143,43 @@
     }
     .intro-banner h1 {
       margin: 0 0 6px;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--ra-ink);
     }
     .intro-banner p {
       margin: 0;
       font-size: 0.9rem;
       color: var(--ra-sub);
+    }
+
+    /* Prominent Full-Width Mode Switcher Bar */
+    .big-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 2px solid var(--ra-border);
+      border-radius: 16px;
+      padding: 6px;
+      margin-bottom: 12px;
+    }
+    .big-mode-btn {
+      border: none;
+      background: var(--ra-blush);
+      color: var(--ra-rose);
+      font-weight: 900;
+      font-size: 0.92rem;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .big-mode-btn.active {
+      background: var(--ra-rose);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(166, 38, 72, 0.22);
     }
 
     /* Swipe Mode */
@@ -149,17 +203,19 @@
       padding: 10px;
       box-shadow: 0 8px 22px rgba(166, 38, 72, 0.08);
     }
-    /* Vertical Stack Mode */
+    /* Vertical Full-Page Stack Mode */
     .carousel-track.vertical-mode {
+      display: flex;
       flex-direction: column;
       overflow-x: visible;
       scroll-snap-type: none;
       align-items: center;
+      gap: 18px;
     }
     .carousel-track.vertical-mode .slide-item {
       flex: none;
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
     }
 
     .slide-img {
@@ -191,18 +247,19 @@
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin: 8px 0 16px;
+      margin: 4px 0 14px;
     }
     .dot-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
       border: 1.5px solid var(--ra-border);
       background: #FFFFFF;
       color: var(--ra-rose);
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .dot-btn.active {
       background: var(--ra-rose);
@@ -218,7 +275,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 12px;
     }
     .btn {
       display: flex;
@@ -229,17 +286,19 @@
       min-height: 54px;
       padding: 12px 16px;
       border-radius: 14px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       text-decoration: none;
       cursor: pointer;
       border: 2px solid transparent;
       text-align: center;
+      touch-action: manipulation;
     }
     .btn-line { background: #06C755; color: #FFFFFF; }
     .btn-rose { background: var(--ra-rose); color: #FFFFFF; }
     .btn-white { background: #FFFFFF; color: var(--ra-ink); border-color: var(--ra-border); }
     .btn-green-soft { background: #EAF6F0; color: var(--ra-green); border-color: #7FC49F; }
+    .btn-navy-soft { background: #EDF3F8; color: #234E6B; border-color: #9CC0D8; }
 
     .figma-box {
       margin-top: 14px;
@@ -271,6 +330,40 @@
       text-decoration: none;
       text-align: center;
     }
+
+    .team-hub {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 2.5px solid #234E6B;
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .team-hub h2 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: #234E6B;
+    }
+    .team-link-list {
+      margin: 10px 0 14px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    .team-link-list li {
+      padding: 10px 12px;
+      background: #F6F9FC;
+      border: 1px solid #C5D9E8;
+      border-radius: 12px;
+    }
+    .team-link-list a {
+      color: var(--ra-rose);
+      font-weight: 800;
+      word-break: break-all;
+    }
+
     .toast {
       position: fixed;
       bottom: 22px;
@@ -284,27 +377,29 @@
       font-size: 0.9rem;
       z-index: 99;
       display: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./index.html?v=4">
+      <a class="brand" href="./index.html?v=5">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <rect x="16" y="3" width="16" height="42" rx="4" fill="#EA8928" />
           <rect x="3" y="16" width="42" height="16" rx="4" fill="#EA8928" />
           <rect x="13" y="13" width="22" height="22" rx="5" fill="#FFFFFF" />
           <path d="M24 32.5C24 32.5 15.5 26.8 15.5 21.2C15.5 18.4 17.7 16.5 20.2 16.5C21.9 16.5 23.3 17.4 24 18.7C24.7 17.4 26.1 16.5 27.8 16.5C30.3 16.5 32.5 18.4 32.5 21.2C32.5 26.8 24 32.5 24 32.5Z" fill="#C23E62" />
         </svg>
-        <div>
+        <div class="brand-text">
           <span class="brand-org">新竹市天主教仁愛社會福利基金會</span>
           <span class="brand-title">服務共創提案 5 張圖卡</span>
         </div>
       </a>
       <div class="view-toggle" role="group" aria-label="檢視模式切換">
-        <button type="button" class="toggle-btn active" id="btnModeSwipe">左右滑動</button>
-        <button type="button" class="toggle-btn" id="btnModeStack">整頁長圖</button>
+        <button type="button" class="toggle-btn active" id="btnModeSwipe" onclick="window.__setPitchMode && window.__setPitchMode('swipe')">左右滑動</button>
+        <button type="button" class="toggle-btn" id="btnModeStack" onclick="window.__setPitchMode && window.__setPitchMode('stack')">整頁長圖</button>
       </div>
     </div>
   </header>
@@ -313,7 +408,13 @@
     <div class="intro-banner">
       <span class="intro-tag">📱 手機好讀版（長按任一張圖片即可存相簿或傳 LINE）</span>
       <h1>仁愛故事好幫手｜服務設計共創交流懶人包</h1>
-      <p>左右滑動即可看完 5 張核心概念圖卡；我們不強推固定方案，誠摯邀請仁愛夥伴一起挑毛病、改出最順手省力的日常做法！</p>
+      <p>可切換「左右滑動」或「整頁長圖上下一次看完 5 張」；我們不強推固定方案，誠摯邀請仁愛夥伴一起挑毛病、改出最順手省力的日常做法！</p>
+    </div>
+
+    <!-- 大顆雙模式切換列：手機單手更好點 -->
+    <div class="big-mode-switch" role="group" aria-label="圖卡瀏覽模式大按鈕">
+      <button type="button" class="big-mode-btn active" id="btnBigSwipe" onclick="window.__setPitchMode && window.__setPitchMode('swipe')">↔️ 左右滑動（單張看）</button>
+      <button type="button" class="big-mode-btn" id="btnBigStack" onclick="window.__setPitchMode && window.__setPitchMode('stack')">↕️ 整頁長圖（一次看 5 張）</button>
     </div>
 
     <div class="dots-nav" id="dotsNav">
@@ -368,15 +469,15 @@
 
     <section class="action-panel" aria-label="分享與體驗操作區">
       <button type="button" class="btn btn-line" id="btnSharePitchLine">
-        💬 一鍵把這 5 張提案圖卡轉傳到 LINE
+        💬 一鍵把這 5 張提案圖卡轉傳到基金會 LINE
       </button>
       <button type="button" class="btn btn-white" id="btnCopyPitchMsg">
-        📋 複製「溫柔共創開場白＋圖卡網址」貼到群組
+        📋 複製「致基金會溫柔共創開場白＋圖卡網址」
       </button>
-      <a class="btn btn-rose" href="./index.html?v=4">
+      <a class="btn btn-rose" href="./index.html?v=5">
         ✍️ 實際打開《仁愛故事好幫手》試玩 2 分鐘生稿 →
       </a>
-      <a class="btn btn-green-soft" href="./backstage.html?v=4">
+      <a class="btn btn-green-soft" href="./backstage.html?v=5">
         📬 查看主管端《LINE 點開收信・後台接球信箱》→
       </a>
     </section>
@@ -397,9 +498,33 @@
         <a class="figma-link" href="./pitch/pitch_card_05.svg" download="Pitch_Card_05.svg">Frame 05 (.svg)</a>
       </div>
     </section>
+
+    <!-- 組員同學確認專區 -->
+    <section class="team-hub" id="teamChecklist" aria-label="給組員同學確認的重要連結與檔案總表">
+      <h2>👥 給同學組員確認：專案重要連結與檔案總清單</h2>
+      <div style="font-size:0.86rem;color:var(--ra-sub);">
+        點下方按鈕可一鍵把整份「組員檢查清單」傳到組內 LINE 群組，方便大家分工確認前場、後場、5 分頁資料庫與 Figma 原稿：
+      </div>
+      <ul class="team-link-list">
+        <li><strong>① 致基金會 5 張共創提案圖卡：</strong><br /><a href="https://daan-h2m.github.io/renai-story-helper/pitch.html?v=5">https://daan-h2m.github.io/renai-story-helper/pitch.html?v=5</a></li>
+        <li><strong>② 老師前場《仁愛故事好幫手》（含 Figma 6 畫面畫布切換）：</strong><br /><a href="https://daan-h2m.github.io/renai-story-helper/?v=5">https://daan-h2m.github.io/renai-story-helper/?v=5</a></li>
+        <li><strong>③ 主管後場《仁愛後台接球信箱》（LINE 點開收信＆回信）：</strong><br /><a href="https://daan-h2m.github.io/renai-story-helper/backstage.html?v=5">https://daan-h2m.github.io/renai-story-helper/backstage.html?v=5</a></li>
+        <li><strong>④ 後台 5 大分頁總資料庫（Excel 直接下載）：</strong><br /><a href="https://daan-h2m.github.io/renai-story-helper/renai_master_database.xlsx">renai_master_database.xlsx</a></li>
+        <li><strong>⑤ Google 雲端試算表直覽版（組員共用權限）：</strong><br /><a href="https://docs.google.com/spreadsheets/d/1OfV8EsgU71VjVhubadOkWmjXQWidOss6NNXfFAr7EBM/edit" target="_blank" rel="noopener">開啟 5 分頁雲端試算表總表</a></li>
+        <li><strong>⑥ Google Drive 專案二獨立沙盒根目錄（01～08 全套檔案）：</strong><br /><a href="https://drive.google.com/drive/folders/1aFapCJc2923CJsSS_U62e9Rozef_-hGH" target="_blank" rel="noopener">開啟雲端專案沙盒資料夾</a></li>
+      </ul>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn btn-line" id="btnShareTeamLine">
+          💬 一鍵把「組員確認連結總清單」傳到組內 LINE
+        </button>
+        <button type="button" class="btn btn-navy-soft" id="btnCopyTeamList">
+          📋 複製完整「組員確認連結＆雲端檔案清單」文字
+        </button>
+      </div>
+    </section>
   </main>
 
-  <div class="toast" id="toast">已複製到剪貼簿！</div>
+  <div class="toast" id="toast">已完成！</div>
 
   <script>
     (function () {
@@ -408,6 +533,8 @@
       var dots = document.querySelectorAll('.dot-btn');
       var btnSwipe = document.getElementById('btnModeSwipe');
       var btnStack = document.getElementById('btnModeStack');
+      var btnBigSwipe = document.getElementById('btnBigSwipe');
+      var btnBigStack = document.getElementById('btnBigStack');
       var dotsNav = document.getElementById('dotsNav');
       var toast = document.getElementById('toast');
 
@@ -415,8 +542,20 @@
         toast.textContent = txt;
         toast.style.display = 'block';
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(function () { toast.style.display = 'none'; }, 2600);
+        showToast._t = setTimeout(function () { toast.style.display = 'none'; }, 2400);
       }
+
+      function setPitchMode(mode) {
+        var isStack = (mode === 'stack');
+        track.classList.toggle('vertical-mode', isStack);
+        dotsNav.style.display = isStack ? 'none' : 'flex';
+        btnSwipe.classList.toggle('active', !isStack);
+        btnStack.classList.toggle('active', isStack);
+        if (btnBigSwipe) btnBigSwipe.classList.toggle('active', !isStack);
+        if (btnBigStack) btnBigStack.classList.toggle('active', isStack);
+        showToast(isStack ? '↕️ 已切換：整頁長圖（上下滑動一次看 5 張）' : '↔️ 已切換：左右滑動模式');
+      }
+      window.__setPitchMode = setPitchMode;
 
       dots.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -441,50 +580,83 @@
         dots.forEach(function (d, i) { d.classList.toggle('active', i === best); });
       }, { passive: true });
 
-      btnSwipe.addEventListener('click', function () {
-        track.classList.remove('vertical-mode');
-        dotsNav.style.display = 'flex';
-        btnSwipe.classList.add('active');
-        btnStack.classList.remove('active');
-      });
+      function copyTextWithFallback(txt, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast(okMsg);
+          }).catch(function () {
+            legacyCopy(txt, okMsg);
+          });
+        } else {
+          legacyCopy(txt, okMsg);
+        }
+      }
 
-      btnStack.addEventListener('click', function () {
-        track.classList.add('vertical-mode');
-        dotsNav.style.display = 'none';
-        btnStack.classList.add('active');
-        btnSwipe.classList.remove('active');
-      });
+      function legacyCopy(txt, okMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(okMsg);
+      }
 
-      var shareMessage =
-        '❤️ 仁愛的主任、組長與老師們好：
-' +
-        '我們整理了 5 張好讀圖卡，想跟大家分享「仁愛故事好幫手」如何先幫老師省下寫官網無障礙圖說與季刊稿的時間，並用熟悉的 LINE 串起跨部門資源接球！
-' +
-        '這只是對話的起點，誠摯想請教第 5 張圖卡的 3 個問題，聽聽大家怎麼改最順手：
-' +
-        '👉 點開左右滑動看 5 張圖卡：
-' +
-        'https://daan-h2m.github.io/renai-story-helper/pitch.html';
+      var shareMessage = [
+        '❤️ 仁愛的主任、組長與老師們好：',
+        '我們整理了 5 張好讀圖卡，想跟大家分享「仁愛故事好幫手」如何先幫老師省下寫官網無障礙圖說與季刊稿的時間，並用熟悉的 LINE 串起跨部門資源接球！',
+        '這只是對話的起點，誠摯想請教第 5 張圖卡的 3 個問題，聽聽大家怎麼改最順手：',
+        '👉 點開看 5 張圖卡（可切換左右滑動／整頁長圖）：',
+        'https://daan-h2m.github.io/renai-story-helper/pitch.html?v=5'
+      ].join('\n');
+
+      var teamChecklistMessage = [
+        '📌【服科導期末專案｜仁愛故事好幫手：組員確認連結與檔案總表】',
+        '',
+        '1️⃣ 致基金會 5 張服務共創提案圖卡（可切換左右滑動／整頁長圖＋下載 Figma 原稿）：',
+        'https://daan-h2m.github.io/renai-story-helper/pitch.html?v=5',
+        '',
+        '2️⃣ 第一線老師端《仁愛故事好幫手》（無障礙大字版＋語音生稿＋寄 LINE 接球信）：',
+        'https://daan-h2m.github.io/renai-story-helper/?v=5',
+        '',
+        '3️⃣ 主管／專資部／公事組端《仁愛後台接球信箱》（點開拆信＋轉 ESG 提案＋一鍵回信）：',
+        'https://daan-h2m.github.io/renai-story-helper/backstage.html?v=5',
+        '',
+        '4️⃣ 後台 5 大分頁總資料庫（Excel 直接下載 / Google 試算表直覽）：',
+        '• Excel 下載：https://daan-h2m.github.io/renai-story-helper/renai_master_database.xlsx',
+        '• 雲端試算表：https://docs.google.com/spreadsheets/d/1OfV8EsgU71VjVhubadOkWmjXQWidOss6NNXfFAr7EBM/edit',
+        '',
+        '5️⃣ Figma 100% 純向量可編輯設計原稿（.svg 拖入 Figma 直接改字）：',
+        '• 5 張提案圖卡總畫布：https://daan-h2m.github.io/renai-story-helper/pitch/pitch_figma_master.svg',
+        '• 工具 6 畫面設計規範：https://daan-h2m.github.io/renai-story-helper/figma.svg',
+        '',
+        '6️⃣ Google Drive 專案獨立沙盒總資料夾（01～08 完整報告與原稿）：',
+        'https://drive.google.com/drive/folders/1aFapCJc2923CJsSS_U62e9Rozef_-hGH'
+      ].join('\n');
 
       document.getElementById('btnSharePitchLine').addEventListener('click', function () {
         window.location.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareMessage);
       });
 
       document.getElementById('btnCopyPitchMsg').addEventListener('click', function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareMessage).then(function () {
-            showToast('✅ 已複製共創開場白與 5 張圖卡網址！');
-          });
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = shareMessage;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          showToast('✅ 已複製共創開場白與 5 張圖卡網址！');
-        }
+        copyTextWithFallback(shareMessage, '✅ 已複製致基金會開場白與圖卡網址！');
       });
+
+      document.getElementById('btnShareTeamLine').addEventListener('click', function () {
+        window.location.href = 'https://line.me/R/share?text=' + encodeURIComponent(teamChecklistMessage);
+      });
+
+      document.getElementById('btnCopyTeamList').addEventListener('click', function () {
+        copyTextWithFallback(teamChecklistMessage, '✅ 已複製「給組員確認的完整連結清單」！');
+      });
+
+      /* 允許網址帶 ?mode=stack 直接以整頁長圖開啟 */
+      if (window.location.search.indexOf('mode=stack') !== -1) {
+        setPitchMode('stack');
+      }
     })();
   </script>
 </body>
