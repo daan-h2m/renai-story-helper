@@ -896,6 +896,10 @@
             <span>📋 點一下複製這篇「基礎合規版」文章</span>
           </button>
 
+          <button type="button" class="big-action-btn" id="btnSavePolishedToCloud" style="justify-content:center;background:#ECFDF5;border:2.5px solid #059669;color:#065F46;min-height:56px;font-size:0.96rem;">
+            <span>☁️ 一鍵存回雲端試算表（寫入這張卡片那一列）</span>
+          </button>
+
           <button type="button" class="big-action-btn" id="btnCopyPersonalAiPrompt" style="justify-content:center;background:#EDF3F8;border:2px solid #234E6B;color:#234E6B;min-height:56px;font-size:0.95rem;">
             <span>✨ 想多輪微調語氣？複製「仁愛合規指令」去個人 Gemini / ChatGPT 繼續聊</span>
           </button>
@@ -2103,14 +2107,14 @@
 
       $('btnExportCsv').onclick = function () {
         var list = loadRecords();
-        var headers = ['紀錄ID', '填寫日期', '服務支柱中心', '組別據點', '填表人', '主角化名', '故事原文', '無障礙2.1照片圖說', '私下反映現場需求(不公開)', '對應仁愛SDGs指標', '分流郵局劃撥帳號', '接球狀態', '主責接球單位', '後台回饋紀錄'];
+        var headers = ['紀錄ID', '填寫日期', '服務支柱中心', '組別據點', '填表人', '主角化名', '故事原文', '無障礙2.1照片圖說', '私下反映現場需求(不公開)', '對應仁愛SDGs指標', '分流郵局劃撥帳號', '接球狀態', '主責接球單位', '後台回饋紀錄', '潤飾後文章'];
         function esc(v) {
           var s = String(v == null ? '' : v).replace(/"/g, '""');
           return '"' + s + '"';
         }
         var rows = [headers.map(esc).join(',')];
         list.forEach(function (r) {
-          rows.push([r.id, r.date, r.center, r.unit, r.author, r.who, r.story, r.altText, r.needs, r.sdgCode, r.accountCode, r.status, r.owner, r.reply].map(esc).join(','));
+          rows.push([r.id, r.date, r.center, r.unit, r.author, r.who, r.story, r.altText, r.needs, r.sdgCode, r.accountCode, r.status, r.owner, r.reply, r.polishedText || ''].map(esc).join(','));
         });
         var csvContent = '\uFEFF' + rows.join('\r\n');
         var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -2122,8 +2126,10 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('📥 已匯出 CSV 檔案，可直接匯入後台總資料庫 Excel 總表！');
+        showToast('📥 已匯出含「潤飾後文章」欄位的 CSV 檔案！');
       };
+
+      var mapCardCtx = { cardId: '', unitId: 'xida', syncUrl: '' };
 
       function checkIncomingMapCard() {
         try {
@@ -2131,14 +2137,18 @@
           var syncParam = params.get('sync') || localStorage.getItem('renai_pulse_sync_url') || '';
           if (syncParam && syncParam.indexOf('https://script.google.com/') === 0) {
             localStorage.setItem('renai_pulse_sync_url', syncParam);
+            mapCardCtx.syncUrl = syncParam;
             var qs = '?sync=' + encodeURIComponent(syncParam);
             if ($('btnBackToMap')) $('btnBackToMap').href = 'v3-map.html' + qs;
             if ($('btnGoBackstageFromFront')) $('btnGoBackstageFromFront').href = 'v2-backstage.html' + qs;
           }
           if (params.get('from') !== 'map') return;
-          var unitId = params.get('unit') || '';
+          var cardId = params.get('cardId') || '';
+          var unitId = params.get('unit') || 'xida';
           var status = params.get('status') || 'green';
           var msg = params.get('msg') || '';
+          mapCardCtx.cardId = cardId;
+          mapCardCtx.unitId = unitId;
           var mapToOrg = {
             chenxi: { center: 'chenxi', unit: '展藝組' },
             xida: { center: 'foundation', unit: '西大據點（社區日照／幸福手工蛋捲）' },
@@ -2165,6 +2175,58 @@
           goScreen('step2');
           showToast('✨ 已從溫度地圖帶入卡片內容，可直接延伸撰寫！');
         } catch (e) {}
+      }
+
+      if ($('btnSavePolishedToCloud')) {
+        $('btnSavePolishedToCloud').onclick = function () {
+          var polished = ($('outEditor') && $('outEditor').value) ? $('outEditor').value.trim() : '';
+          if (!polished) {
+            showToast('目前文章框是空的喔！');
+            return;
+          }
+          try {
+            var list = loadRecords();
+            if (list.length) {
+              list[0].polishedText = polished;
+              saveRecords(list);
+            }
+          } catch (e) {}
+          var syncUrl = mapCardCtx.syncUrl || (function () { try { return localStorage.getItem('renai_pulse_sync_url') || ''; } catch (e) { return ''; } })();
+          if (!syncUrl) {
+            showToast('💾 已存入本機（可匯出 CSV）！若要寫入雲端試算表，請先從已連線雲端的溫度地圖點進來。');
+            return;
+          }
+          var btn = $('btnSavePolishedToCloud');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<span>☁️ 正在寫入雲端試算表該筆卡片...</span>';
+          fetch(syncUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'saveDraft',
+              cardId: mapCardCtx.cardId || '',
+              unitId: mapCardCtx.unitId || 'xida',
+              message: ($('inpStory') && $('inpStory').value) ? $('inpStory').value.trim().slice(0, 120) : polished.slice(0, 80),
+              polishedText: polished
+            })
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              btn.disabled = false;
+              btn.innerHTML = origHtml;
+              if (data && data.ok) {
+                showToast('🎉 已寫入雲端試算表該張卡片的 I 欄（polishedText）！');
+              } else {
+                showToast('⚠️ 試算表腳本尚未更新至支援 saveDraft 版本，請先更新部署一次！');
+              }
+            })
+            .catch(function () {
+              btn.disabled = false;
+              btn.innerHTML = origHtml;
+              showToast('⚠️ 雲端寫入失敗，請確認 Apps Script 已更新部署為新版本。');
+            });
+        };
       }
 
       /* 初始化 */

@@ -1409,6 +1409,11 @@
             '</button>';
         }
 
+        const polishedHtml = (c.polishedText && c.polishedText.trim())
+          ? '<div class="section-label">📄 已存潤飾稿（同步於試算表）</div>' +
+            '<div style="background:#FFFDFD;border:1.5px solid #FED7AA;border-radius:14px;padding:12px;font-size:0.9rem;white-space:pre-wrap;color:#44403C;max-height:180px;overflow-y:auto;">' + escapeHtml(c.polishedText) + '</div>'
+          : '';
+
         sheet.innerHTML =
           '<div class="sheet-head">' +
             '<div class="sheet-title"><span>' + u.emoji + '</span><span>' + escapeHtml(u.name) + '</span></div>' +
@@ -1421,9 +1426,10 @@
             '</div>' +
             '<div class="detail-text">' + escapeHtml(c.message) + '</div>' +
           '</div>' +
+          polishedHtml +
           catchesHtml +
           bodyAction +
-          '<button type="button" id="extendWriteBtn" class="quiet-btn" style="width:100%;margin-top:10px;border-color:#EA8928;color:#C2410C;background:#FFF7ED;">✍️ 延伸撰寫完整故事稿</button>' +
+          '<button type="button" id="extendWriteBtn" class="quiet-btn" style="width:100%;margin-top:10px;border-color:#EA8928;color:#C2410C;background:#FFF7ED;">✍️ 延伸撰寫／修改完整故事稿</button>' +
           '<div class="card-tools">' +
             '<button type="button" id="shareLineBtn" class="quiet-btn">💬 傳到 LINE</button>' +
             '<button type="button" id="copyAiBtn" class="quiet-btn">✨ 複製給 AI 潤稿</button>' +
@@ -1486,6 +1492,7 @@
         document.getElementById('extendWriteBtn').addEventListener('click', function () {
           const qs = new URLSearchParams();
           qs.set('from', 'map');
+          qs.set('cardId', c.id);
           qs.set('unit', c.unitId);
           qs.set('status', c.status);
           qs.set('msg', c.message);
