@@ -690,12 +690,14 @@
             </div>
             <div>
               <label for="inpGeminiKey" style="display:block;font-weight:800;color:#234E6B;margin-bottom:4px;">模式二（個人／測試用）：Gemini API Key（僅存於本機）</label>
-              <input id="inpGeminiKey" type="password" class="a11y-input" style="min-height:46px;font-size:0.85rem;" placeholder="貼上 AIza... 免費金鑰（絕不上傳第三方）" />
+              <input id="inpGeminiKey" type="password" class="a11y-input" style="min-height:46px;font-size:0.85rem;" placeholder="貼上 AQ.... 或 AIza... 金鑰（僅存本機，絕不上傳 GitHub）" />
             </div>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="big-action-btn btn-rose" id="btnSaveAiConfig" style="min-height:44px;font-size:0.88rem;justify-content:center;flex:1;">💾 儲存 AI 設定</button>
-              <button type="button" class="big-action-btn btn-white" id="btnClearAiConfig" style="min-height:44px;font-size:0.88rem;justify-content:center;width:auto;padding:8px 14px;">清除</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="big-action-btn btn-rose" id="btnSaveAiConfig" style="min-height:44px;font-size:0.86rem;justify-content:center;flex:1;">💾 儲存設定</button>
+              <button type="button" class="big-action-btn btn-amber-soft" id="btnTestAiConfig" style="min-height:44px;font-size:0.86rem;justify-content:center;flex:1;">🧪 測試連線</button>
+              <button type="button" class="big-action-btn btn-white" id="btnClearAiConfig" style="min-height:44px;font-size:0.86rem;justify-content:center;width:auto;padding:8px 14px;">清除</button>
             </div>
+            <div id="aiTestResultBox" style="display:none;padding:9px 11px;border-radius:10px;font-size:0.82rem;font-weight:700;"></div>
           </div>
         </details>
       </section>
@@ -1763,6 +1765,65 @@
         return null;
       }
 
+      if ($('btnTestAiConfig')) {
+        $('btnTestAiConfig').onclick = function () {
+          var gasUrl = ($('inpGasProxy').value || '').trim();
+          var apiKey = ($('inpGeminiKey').value || '').trim();
+          var box = $('aiTestResultBox');
+          box.style.display = 'block';
+          box.style.background = '#EDF3F8';
+          box.style.color = '#234E6B';
+          if (!gasUrl && !apiKey) {
+            box.textContent = '⚠️ 請先貼入 Gemini API Key（AQ. 或 AIza 開頭）或機構 GAS 網址再測試。';
+            return;
+          }
+          box.textContent = '⏳ 正在測試 Gemini 2.5 Flash 連線…';
+          if (apiKey) {
+            fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-goog-api-key': apiKey
+              },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: '請只回覆「連線成功」四個字' }] }]
+              })
+            }).then(function (r) {
+              return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; });
+            }).then(function (res) {
+              if (res.ok) {
+                box.style.background = '#EAF6F0';
+                box.style.color = '#1B633E';
+                box.textContent = '✅ 連線成功！您的 Gemini 2.5 Flash 金鑰運作正常，請按「💾 儲存設定」即可開始深度改寫！';
+              } else {
+                var msg = (res.body && res.body.error && res.body.error.message) || ('HTTP ' + res.status);
+                box.style.background = '#FFF0F3';
+                box.style.color = '#A62648';
+                box.textContent = '❌ 連線失敗（' + res.status + '）：' + msg;
+              }
+            }).catch(function (err) {
+              box.style.background = '#FFF0F3';
+              box.style.color = '#A62648';
+              box.textContent = '❌ 無法連線至 Gemini API（請確認網路正常）：' + String(err);
+            });
+          } else if (gasUrl) {
+            fetch(gasUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'rewrite', prompt: '{"test": true}' })
+            }).then(function (r) { return r.json(); }).then(function (res) {
+              box.style.background = res && res.ok ? '#EAF6F0' : '#FFF0F3';
+              box.style.color = res && res.ok ? '#1B633E' : '#A62648';
+              box.textContent = res && res.ok ? '✅ 仁愛機構 GAS AI 代理連線成功！' : ('❌ 代理回傳錯誤：' + ((res && res.error) || '未知錯誤'));
+            }).catch(function (err) {
+              box.style.background = '#FFF0F3';
+              box.style.color = '#A62648';
+              box.textContent = '❌ GAS 代理無法連線：' + String(err);
+            });
+          }
+        };
+      }
+
       function runAiSemanticRewrite(aiCfg) {
         if ($('resultEngineBadge')) {
           $('resultEngineBadge').textContent = '⏳ 正在呼叫 Gemini 2.5 Flash 進行深度語意改寫，請稍候 3～5 秒…';
@@ -1786,10 +1847,13 @@
         }
 
         if (aiCfg.apiKey) {
-          var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(aiCfg.apiKey);
+          var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
           fetch(endpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': aiCfg.apiKey
+            },
             body: JSON.stringify({
               contents: [{ parts: [{ text: promptText }] }],
               generationConfig: { temperature: 0.65, responseMimeType: 'application/json' }
@@ -1801,9 +1865,9 @@
             var txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
             var parsed = extractJsonFromText(txt);
             if (!applyAiResultJson(parsed)) throw new Error('Invalid JSON');
-          }).catch(function () {
+          }).catch(function (err) {
             if ($('resultEngineBadge')) {
-              $('resultEngineBadge').textContent = '✓ 已使用本機強化版排好文稿（Gemini 金鑰無效或無網路，已自動降級）';
+              $('resultEngineBadge').textContent = '✓ 已使用本機強化版排好文稿（Gemini 回應：' + String(err.message || err) + '）';
             }
           });
         }
