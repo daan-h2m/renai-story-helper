@@ -1,10 +1,15 @@
-const CACHE_NAME = 'renai-story-helper-v7';
+const CACHE_NAME = 'renai-story-helper-v8';
 const OFFLINE_ASSETS = [
   './',
   './index.html',
   './backstage.html',
   './renai.html',
   './pitch.html',
+  './pitch/renai_coop_01.png',
+  './pitch/renai_coop_02.png',
+  './pitch/renai_coop_03.png',
+  './pitch/renai_coop_04.png',
+  './pitch/renai_coop_05.png',
   './pitch/pitch_card_01.png',
   './pitch/pitch_card_02.png',
   './pitch/pitch_card_03.png',

@@ -4,16 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#A62648" />
-  <title>致新竹市天主教仁愛社會福利基金會｜仁愛故事好幫手・服務共創交流專頁</title>
-  <meta name="description" content="秉持愛主愛人、尊重生命、誠信專業精神：不增加第一線新表單負擔，2分鐘語音排好官網無障礙圖說與《仁愛之聲》季刊稿，並以熟悉的 LINE 串聯職安護腰、5大SDGs與企業ESG共創資源。" />
+  <title>致新竹市天主教仁愛社會福利基金會｜仁愛故事好幫手・公益數位協力提案</title>
+  <meta name="description" content="秉持愛主愛人、尊重生命、誠信專業精神：以輕量無障礙網頁工具協助第一線省時整稿、沿用 LINE 安全銜接資源，並對齊仁愛 5 大 SDGs 與企業 ESG 合作。" />
 
-  <!-- LINE / FB OpenGraph Preview Card -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="致新竹市天主教仁愛社會福利基金會｜服務共創交流" />
-  <meta property="og:title" content="仁愛故事好幫手｜先幫第一線老師省下寫稿時間，再用 LINE 串起跨部門與 ESG 資源" />
-  <meta property="og:description" content="內含 5 張好讀共創圖卡、雙端省時工具說明，以及對接仁愛 5 大 SDGs 與竹科企業 ESG 的共創邀請。" />
+  <meta property="og:site_name" content="仁愛故事好幫手｜公益數位協力提案" />
+  <meta property="og:title" content="致新竹仁愛基金會｜仁愛故事好幫手・數位協力與 ESG 合作提案" />
+  <meta property="og:description" content="內含 5 張好讀合作圖卡、前後場省力工具說明，以及對接仁愛 5 大 SDGs 與企業 ESG 合作方式。" />
   <meta property="og:url" content="https://daan-h2m.github.io/renai-story-helper/renai.html" />
-  <meta property="og:image" content="https://daan-h2m.github.io/renai-story-helper/pitch/pitch_card_01.png" />
+  <meta property="og:image" content="https://daan-h2m.github.io/renai-story-helper/pitch/renai_coop_01.png" />
   <meta property="og:image:width" content="1620" />
   <meta property="og:image:height" content="2025" />
 
@@ -25,9 +24,7 @@
       --ra-bg: #FFF8F9;
       --ra-blush: #FCEEEF;
       --ra-rose: #A62648;
-      --ra-rose-dark: #851B37;
       --ra-border: #E598AC;
-      --ra-orange: #EA8928;
       --ra-amber-bg: #FFF8F0;
       --ra-amber-border: #EDA968;
       --ra-amber-text: #8F4700;
@@ -51,11 +48,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: var(--ra-bg);
       color: var(--ra-ink);
-      line-height: 1.7;
-      padding-bottom: 56px;
+      line-height: 1.68;
+      padding-bottom: 52px;
     }
 
-    /* Sticky Accessible Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -66,7 +62,7 @@
       padding: 10px 14px;
     }
     .topbar-inner {
-      max-width: 840px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -82,10 +78,10 @@
       min-width: 0;
       flex: 1;
     }
-    .brand svg { width: 36px; height: 36px; flex-shrink: 0; }
+    .brand svg { width: 34px; height: 34px; flex-shrink: 0; }
     .brand-org {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: var(--ra-amber-text);
       white-space: nowrap;
@@ -94,7 +90,7 @@
     }
     .brand-title {
       display: block;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--ra-rose);
       white-space: nowrap;
@@ -123,12 +119,8 @@
       white-space: nowrap;
       touch-action: manipulation;
     }
-    .font-btn.active {
-      background: var(--ra-rose);
-      color: #FFFFFF;
-    }
+    .font-btn.active { background: var(--ra-rose); color: #FFFFFF; }
 
-    /* Quick Section Anchor Bar */
     .quick-nav {
       background: #FFFFFF;
       border-bottom: 1.5px solid #F2D7DF;
@@ -139,12 +131,7 @@
       scrollbar-width: none;
     }
     .quick-nav::-webkit-scrollbar { display: none; }
-    .quick-nav-inner {
-      max-width: 840px;
-      margin: 0 auto;
-      display: flex;
-      gap: 8px;
-    }
+    .quick-nav-inner { max-width: 820px; margin: 0 auto; display: flex; gap: 8px; }
     .nav-chip {
       display: inline-block;
       padding: 6px 13px;
@@ -158,97 +145,47 @@
       flex-shrink: 0;
     }
 
-    .container {
-      max-width: 840px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .container { max-width: 820px; margin: 0 auto; padding: 16px; }
 
-    /* Hero Letter Card */
-    .hero-card {
+    .hero-card, .sec-card {
       background: #FFFFFF;
-      border: 2.5px solid var(--ra-border);
-      border-radius: 24px;
-      padding: 20px 18px;
+      border: 2px solid var(--ra-border);
+      border-radius: 22px;
+      padding: 18px 16px;
       margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(166, 38, 72, 0.07);
+      box-shadow: 0 6px 20px rgba(166, 38, 72, 0.05);
     }
     .badge-pill {
       display: inline-block;
       background: var(--ra-blush);
       color: var(--ra-rose);
       border: 1.5px solid var(--ra-border);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .hero-card h1 {
-      margin: 0 0 10px;
-      font-size: 1.38rem;
+      margin: 0 0 8px;
+      font-size: 1.32rem;
       line-height: 1.4;
       color: var(--ra-ink);
     }
     .hero-card h1 span { color: var(--ra-rose); }
-    .hero-lead {
-      margin: 0 0 14px;
-      font-size: 0.96rem;
-      color: var(--ra-sub);
-    }
+    .hero-lead { margin: 0 0 12px; font-size: 0.94rem; color: var(--ra-sub); }
     .mission-strip {
       background: var(--ra-amber-bg);
       border: 1.5px solid var(--ra-amber-border);
-      border-radius: 16px;
-      padding: 13px 15px;
+      border-radius: 14px;
+      padding: 12px 14px;
       font-size: 0.9rem;
-      color: var(--ra-ink);
     }
     .mission-strip strong { color: var(--ra-amber-text); }
 
-    .pillar-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 12px;
-    }
-    .p-tag {
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #FFFDFD;
-      border: 1.5px solid var(--ra-border);
-      color: var(--ra-rose);
-    }
-
-    /* Section Card Wrapper */
-    .sec-card {
-      background: #FFFFFF;
-      border: 2px solid var(--ra-border);
-      border-radius: 24px;
-      padding: 20px 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 20px rgba(166, 38, 72, 0.05);
-    }
-    .sec-kicker {
-      font-size: 0.8rem;
-      font-weight: 900;
-      color: var(--ra-rose);
-      letter-spacing: 0.03em;
-      margin-bottom: 4px;
-    }
-    .sec-title {
-      margin: 0 0 8px;
-      font-size: 1.24rem;
-      color: var(--ra-ink);
-      line-height: 1.38;
-    }
-    .sec-sub {
-      margin: 0 0 14px;
-      font-size: 0.92rem;
-      color: var(--ra-sub);
-    }
+    .sec-kicker { font-size: 0.78rem; font-weight: 900; color: var(--ra-rose); margin-bottom: 3px; }
+    .sec-title { margin: 0 0 6px; font-size: 1.2rem; color: var(--ra-ink); line-height: 1.38; }
+    .sec-sub { margin: 0 0 12px; font-size: 0.9rem; color: var(--ra-sub); }
 
     /* 5-Card Switcher & Carousel */
     .big-mode-switch {
@@ -257,50 +194,32 @@
       gap: 8px;
       background: var(--ra-blush);
       border: 1.5px solid var(--ra-border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 5px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .big-mode-btn {
       border: none;
       background: transparent;
       color: var(--ra-rose);
       font-weight: 900;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       min-height: 44px;
-      padding: 8px 10px;
-      border-radius: 12px;
+      padding: 8px;
+      border-radius: 10px;
       cursor: pointer;
       touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
     }
-    .big-mode-btn.active {
-      background: var(--ra-rose);
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(166, 38, 72, 0.2);
-    }
-    .dots-nav {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 4px 0 12px;
-    }
+    .big-mode-btn.active { background: var(--ra-rose); color: #FFFFFF; }
+
+    .dots-nav { display: flex; justify-content: center; gap: 8px; margin: 4px 0 10px; }
     .dot-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1.5px solid var(--ra-border);
-      background: #FFFFFF;
-      color: var(--ra-rose);
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
+      width: 34px; height: 34px; border-radius: 999px;
+      border: 1.5px solid var(--ra-border); background: #FFFFFF; color: var(--ra-rose);
+      font-weight: 800; font-size: 0.86rem; cursor: pointer;
     }
-    .dot-btn.active {
-      background: var(--ra-rose);
-      border-color: var(--ra-rose);
-      color: #FFFFFF;
-    }
+    .dot-btn.active { background: var(--ra-rose); border-color: var(--ra-rose); color: #FFFFFF; }
+
     .carousel-track {
       display: flex;
       overflow-x: auto;
@@ -317,7 +236,7 @@
       scroll-snap-align: center;
       background: #FFFDFD;
       border: 2px solid var(--ra-border);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 10px;
     }
     .carousel-track.vertical-mode {
@@ -325,221 +244,64 @@
       overflow-x: visible;
       scroll-snap-type: none;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
-    .carousel-track.vertical-mode .slide-item {
-      flex: none;
-      width: 100%;
-      max-width: 640px;
-    }
-    .slide-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 14px;
-    }
+    .carousel-track.vertical-mode .slide-item { flex: none; width: 100%; max-width: 640px; }
+    .slide-img { display: block; width: 100%; height: auto; border-radius: 12px; }
     .slide-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 6px 2px;
-      font-size: 0.82rem;
-      color: var(--ra-sub);
-      font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 6px 2px; font-size: 0.82rem; color: var(--ra-sub); font-weight: 700;
     }
     .dl-mini {
-      color: var(--ra-rose);
-      text-decoration: none;
-      font-weight: 800;
-      background: var(--ra-blush);
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--ra-border);
+      color: var(--ra-rose); text-decoration: none; font-weight: 800;
+      background: var(--ra-blush); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--ra-border);
     }
 
-    /* Tool Dual-End Walkthrough Grid */
-    .dual-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 12px;
-    }
-    @media (min-width: 680px) {
-      .dual-grid { grid-template-columns: 1fr 1fr; }
-    }
+    .dual-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
+    @media (min-width: 680px) { .dual-grid { grid-template-columns: 1fr 1fr; } }
     .tool-box {
-      border-radius: 18px;
-      padding: 16px;
-      border: 2px solid var(--ra-border);
-      background: #FFF9FA;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border-radius: 16px; padding: 15px; border: 2px solid var(--ra-border); background: #FFF9FA;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .tool-box.backstage {
-      background: var(--ra-green-bg);
-      border-color: var(--ra-green-border);
-    }
-    .tool-box h3 {
-      margin: 0 0 8px;
-      font-size: 1.08rem;
-      color: var(--ra-rose);
-    }
+    .tool-box.backstage { background: var(--ra-green-bg); border-color: var(--ra-green-border); }
+    .tool-box h3 { margin: 0 0 8px; font-size: 1.04rem; color: var(--ra-rose); }
     .tool-box.backstage h3 { color: var(--ra-green); }
-    .clean-list {
-      margin: 0 0 14px;
-      padding-left: 20px;
-      font-size: 0.92rem;
-    }
-    .clean-list li { margin-bottom: 6px; }
+    .clean-list { margin: 0 0 12px; padding-left: 18px; font-size: 0.9rem; }
+    .clean-list li { margin-bottom: 5px; }
 
-    .compliance-note {
-      margin-top: 14px;
-      background: var(--ra-navy-bg);
-      border: 2px solid #9CC0D8;
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 0.88rem;
-    }
-    .compliance-note strong { color: var(--ra-navy); }
+    .sdg-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    .sdg-item { border-radius: 14px; padding: 12px 14px; border: 1.5px solid #E5D4D8; background: #FFFDFD; }
+    .sdg-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+    .sdg-badge { padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 900; color: #FFFFFF; }
+    .sdg-title { font-size: 0.96rem; font-weight: 900; color: var(--ra-ink); }
+    .sdg-desc { margin: 0; font-size: 0.88rem; color: var(--ra-sub); }
 
-    /* SDGs & ESG Alignment Cards */
-    .sdg-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 12px;
+    .coop-note {
+      margin-top: 12px; background: var(--ra-navy-bg); border: 1.5px solid #9CC0D8;
+      border-radius: 14px; padding: 12px 14px; font-size: 0.88rem;
     }
-    .sdg-item {
-      border-radius: 18px;
-      padding: 15px 16px;
-      border: 2px solid #E5D4D8;
-      background: #FFFDFD;
-    }
-    .sdg-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-    .sdg-badge {
-      display: inline-block;
-      padding: 3px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      color: #FFFFFF;
-    }
-    .sdg-title {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: var(--ra-ink);
-    }
-    .sdg-desc {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--ra-sub);
-    }
-
-    /* 3 Safety Promises */
-    .promise-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (min-width: 680px) {
-      .promise-grid { grid-template-columns: 1fr 1fr 1fr; }
-    }
-    .promise-card {
-      background: #FFF9FA;
-      border: 1.5px solid var(--ra-border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .promise-card strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--ra-rose);
-      margin-bottom: 4px;
-    }
-    .promise-card p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--ra-sub);
-    }
-
-    /* Co-Creation Questions & Action Buttons */
-    .q-box {
-      background: var(--ra-amber-bg);
-      border: 2px solid var(--ra-amber-border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-    }
-    .q-box strong {
-      display: block;
-      color: var(--ra-amber-text);
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-    }
-    .q-box p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--ra-ink);
-    }
+    .coop-note strong { color: var(--ra-navy); }
 
     .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      min-height: 54px;
-      padding: 12px 16px;
-      border-radius: 15px;
-      font-size: 0.98rem;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      border: 2px solid transparent;
-      text-align: center;
-      touch-action: manipulation;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; min-height: 52px; padding: 11px 15px; border-radius: 14px;
+      font-size: 0.96rem; font-weight: 800; text-decoration: none; cursor: pointer;
+      border: 2px solid transparent; text-align: center; touch-action: manipulation;
     }
     .btn-rose { background: var(--ra-rose); color: #FFFFFF; }
     .btn-green { background: var(--ra-green); color: #FFFFFF; }
     .btn-line { background: var(--ra-line); color: #FFFFFF; }
     .btn-white { background: #FFFFFF; color: var(--ra-ink); border-color: var(--ra-border); }
 
-    .footer-note {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--ra-sub);
-      margin-top: 22px;
-      padding: 0 12px;
-    }
-
+    .footer-note { text-align: center; font-size: 0.8rem; color: var(--ra-sub); margin-top: 18px; }
     .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1F1719;
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      z-index: 99;
-      display: none;
-      white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: #1F1719; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+      font-weight: 800; font-size: 0.88rem; z-index: 99; display: none; white-space: nowrap;
     }
   </style>
 </head>
 <body>
-  <!-- 頂部無障礙導覽列：仁愛十字愛心徽章 ＋ 三段大字切換 -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
@@ -551,7 +313,7 @@
         </svg>
         <div style="min-width:0;overflow:hidden;">
           <span class="brand-org">致 新竹市天主教仁愛社會福利基金會</span>
-          <span class="brand-title">仁愛故事好幫手｜共創專頁</span>
+          <span class="brand-title">仁愛故事好幫手｜公益數位協力</span>
         </div>
       </a>
       <div class="font-switcher" role="group" aria-label="字體大小調整">
@@ -562,44 +324,35 @@
     </div>
   </header>
 
-  <!-- 快速跳轉列 -->
   <nav class="quick-nav" aria-label="本頁章節導覽">
     <div class="quick-nav-inner">
-      <a class="nav-chip" href="#sec-motivation">❤️ 理念與初心</a>
-      <a class="nav-chip" href="#sec-cards">🖼️ 5 張好讀圖卡</a>
-      <a class="nav-chip" href="#sec-tool">📱 工具省力說明＆試玩</a>
-      <a class="nav-chip" href="#sec-sdgs">🌱 仁愛 SDGs × 企業 ESG</a>
-      <a class="nav-chip" href="#sec-cocreate">🤝 共創交流邀請</a>
+      <a class="nav-chip" href="#sec-intro">❤️ 協力初心</a>
+      <a class="nav-chip" href="#sec-cards">🖼️ 5 張合作圖卡</a>
+      <a class="nav-chip" href="#sec-tool">📱 工具協力與試玩</a>
+      <a class="nav-chip" href="#sec-sdgs">🌱 SDGs × ESG 協力</a>
+      <a class="nav-chip" href="#sec-coop">🤝 彈性合作方式</a>
     </div>
   </nav>
 
   <main class="container" id="top">
-    <!-- 一、起心動念：向仁愛半世紀使命致敬 -->
-    <section class="hero-card" id="sec-motivation" aria-label="我們的理念與動機">
-      <span class="badge-pill">❤️ 獻給守護身心障礙朋友的第一線夥伴</span>
-      <h1>讓每天發生的溫暖故事，<br /><span>先幫老師省時減負，再串起支持現場的力量</span></h1>
+    <section class="hero-card" id="sec-intro">
+      <span class="badge-pill">❤️ 公益數位協力提案</span>
+      <h1>以輕量數位工具協力仁愛，<br /><span>讓第一線溫暖故事更輕鬆被整理與分享</span></h1>
       <p class="hero-lead">
-        仁愛的主任、組長、治療師、社工師與教保老師們好：<br />
-        細讀仁愛近一年的官網報導與第 144 期《仁愛之聲》季刊，我們深深感動於每個班級與據點裡「從我願意到我可以」、學員投票決定行程與菜單、以及長輩在仁啟安心老化的生命亮點。
+        仁愛的夥伴們好！深受葉由根神父半世紀「愛主愛人、尊重生命、誠信專業」精神與各服務據點陪伴日常的感動，我們準備了一款<strong>零月租費、免安裝 App 的無障礙網頁小幫手</strong>，期盼能成為仁愛團隊在日常文書整理與企業 ESG 合作上的輕量數位夥伴。
       </p>
       <div class="mission-strip">
-        <strong>🌱 承接葉由根神父半世紀「愛主愛人、尊重生命、誠信專業」精神：</strong><br />
-        我們看見老師平日彎腰扶握輪椅學員的辛勞，也心疼大家月底還要花 40 分鐘苦思排版與<strong>「無障礙 2.1 照片方位圖說」</strong>；同時，日常在 LINE 隨口反映的現場小卡點容易被訊息洗版，而公事組努力籌措千萬服務經費與推動竹科企業 ESG 合作時，正需要第一線最真實的故事素材。<br />
-        <strong>因此，我們設計了這套「不增加任何新表單作業、先幫老師 2 分鐘排好交差稿」的小幫手，想作為與仁愛夥伴交流共創的敲門磚！</strong>
-      </div>
-      <div class="pillar-tags" aria-label="涵蓋仁愛全生涯服務體系">
-        <span class="p-tag">🌅 附設晨曦發展中心（部分參與學習）</span>
-        <span class="p-tag">🏡 社區日照據點・小作所・社居組（CRPD 自我倡議）</span>
-        <span class="p-tag">🌱 早期療育／東區早療社資＆身障服務中心</span>
-        <span class="p-tag">🌙 仁啟小型住宿所（35歲+ 提早老化與成功老化）</span>
+        <strong>🤝 這項軟體服務可以如何與仁愛合作？</strong><br />
+        • <strong>省時整稿協力</strong>：用手機語音或簡短白話，快速整理出符合官網無障礙 2.1 圖說、《仁愛之聲》季刊與社群格式的正向草稿。<br />
+        • <strong>沿用 LINE 安全銜接</strong>：對外分享與內部協力訊息自動分流，不改變既有溝通習慣。<br />
+        • <strong>100% 機構自主</strong>：零月租費、資料主權完全歸屬仁愛，介面與字句皆可依現場習慣客製調整。
       </div>
     </section>
 
-    <!-- 二、5 張好讀提案圖卡（左右滑動／整頁長圖自由切換） -->
-    <section class="sec-card" id="sec-cards" aria-label="5 張服務共創圖卡">
-      <div class="sec-kicker">一分鐘看懂核心設計</div>
-      <h2 class="sec-title">🖼️ 5 張好讀圖卡（長按任一張圖片可存相簿或傳 LINE）</h2>
-      <p class="sec-sub">可點下方大按鈕切換「左右滑動單張看」或「整頁長圖上下一次看完 5 張」：</p>
+    <section class="sec-card" id="sec-cards">
+      <div class="sec-kicker">一分鐘看懂合作內容</div>
+      <h2 class="sec-title">🖼️ 5 張合作提案圖卡（長按圖片可存相簿）</h2>
+      <p class="sec-sub">可自由切換「左右滑動」或「整頁長圖上下一次看完 5 張」：</p>
 
       <div class="big-mode-switch" role="group" aria-label="圖卡檢視模式切換">
         <button type="button" class="big-mode-btn active" id="btnSwipeMode" onclick="window.__setRenaiCardMode && window.__setRenaiCardMode('swipe')">↔️ 左右滑動（單張看）</button>
@@ -616,193 +369,122 @@
 
       <div class="carousel-track" id="deckTrack">
         <article class="slide-item" data-slide="0">
-          <img class="slide-img" src="./pitch/pitch_card_01.png" alt="第1張：現場看見與同理—每天都在發生的溫暖故事，如何成為支撐第一線的力量？" />
+          <img class="slide-img" src="./pitch/renai_coop_01.png" alt="第1張：認識與協力初心" />
           <div class="slide-bar">
-            <span>第 1 / 5 張｜現場看見與同理</span>
-            <a class="dl-mini" href="./pitch/pitch_card_01.png" download="仁愛服務共創圖卡01_現場看見與同理.png">📥 儲存圖卡</a>
+            <span>第 1 / 5 張｜認識與協力初心</span>
+            <a class="dl-mini" href="./pitch/renai_coop_01.png" download="仁愛合作圖卡01_認識與協力初心.png">📥 儲存圖卡</a>
           </div>
         </article>
         <article class="slide-item" data-slide="1">
-          <img class="slide-img" src="./pitch/pitch_card_02.png" alt="第2張：第一線省時好幫手—不用電腦、不用煩惱文筆！2分鐘排好交差稿" />
+          <img class="slide-img" src="./pitch/renai_coop_02.png" alt="第2張：第一線省時協力" />
           <div class="slide-bar">
-            <span>第 2 / 5 張｜第一線省時好幫手</span>
-            <a class="dl-mini" href="./pitch/pitch_card_02.png" download="仁愛服務共創圖卡02_兩分鐘排好交差稿.png">📥 儲存圖卡</a>
+            <span>第 2 / 5 張｜第一線省時協力</span>
+            <a class="dl-mini" href="./pitch/renai_coop_02.png" download="仁愛合作圖卡02_第一線省時協力.png">📥 儲存圖卡</a>
           </div>
         </article>
         <article class="slide-item" data-slide="2">
-          <img class="slide-img" src="./pitch/pitch_card_03.png" alt="第3張：跨部門接球閉環—不離開熟悉的LINE！一封接球信串起職安、ESG與千萬經費" />
+          <img class="slide-img" src="./pitch/renai_coop_03.png" alt="第3張：LINE 安全銜接" />
           <div class="slide-bar">
-            <span>第 3 / 5 張｜LINE 跨部門接球閉環</span>
-            <a class="dl-mini" href="./pitch/pitch_card_03.png" download="仁愛服務共創圖卡03_跨部門接球閉環.png">📥 儲存圖卡</a>
+            <span>第 3 / 5 張｜LINE 安全銜接</span>
+            <a class="dl-mini" href="./pitch/renai_coop_03.png" download="仁愛合作圖卡03_LINE安全銜接.png">📥 儲存圖卡</a>
           </div>
         </article>
         <article class="slide-item" data-slide="3">
-          <img class="slide-img" src="./pitch/pitch_card_04.png" alt="第4張：安心承諾與資料主權—是省力的護腰帶，絕不變成強制填表的新工作！" />
+          <img class="slide-img" src="./pitch/renai_coop_04.png" alt="第4張：SDGs 與資料自主" />
           <div class="slide-bar">
-            <span>第 4 / 5 張｜三不安心承諾＆資料主權</span>
-            <a class="dl-mini" href="./pitch/pitch_card_04.png" download="仁愛服務共創圖卡04_三不安心承諾與資料主權.png">📥 儲存圖卡</a>
+            <span>第 4 / 5 張｜SDGs 與資料自主</span>
+            <a class="dl-mini" href="./pitch/renai_coop_04.png" download="仁愛合作圖卡04_SDGs與資料自主.png">📥 儲存圖卡</a>
           </div>
         </article>
         <article class="slide-item" data-slide="4">
-          <img class="slide-img" src="./pitch/pitch_card_05.png" alt="第5張：共創落地邀請—這不是定案，而是對話的起點：把筆交給您！" />
+          <img class="slide-img" src="./pitch/renai_coop_05.png" alt="第5張：彈性合作邀請" />
           <div class="slide-bar">
-            <span>第 5 / 5 張｜共創落地邀請（3 個請教）</span>
-            <a class="dl-mini" href="./pitch/pitch_card_05.png" download="仁愛服務共創圖卡05_共創落地邀請.png">📥 儲存圖卡</a>
+            <span>第 5 / 5 張｜彈性合作邀請</span>
+            <a class="dl-mini" href="./pitch/renai_coop_05.png" download="仁愛合作圖卡05_彈性合作邀請.png">📥 儲存圖卡</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 三、工具說明與實際點開體驗（雙端省力運作方式） -->
-    <section class="sec-card" id="sec-tool" aria-label="仁愛故事好幫手工具說明與體驗">
-      <div class="sec-kicker">免安裝 App・免開電腦・離線也能用</div>
-      <h2 class="sec-title">📱 工具怎麼幫大家省力？前後場雙端運作說明</h2>
-      <p class="sec-sub">採用仁愛官網熟悉的玫瑰粉色調與無障礙高對比大字設計，不改變大家平常使用 LINE 的習慣：</p>
+    <section class="sec-card" id="sec-tool">
+      <div class="sec-kicker">免安裝・大字無障礙・支援離線與 AI 雙模式</div>
+      <h2 class="sec-title">📱 軟體服務功能簡介與線上體驗</h2>
+      <p class="sec-sub">延續仁愛官網玫瑰粉色調，提供前後場兩項輕量體驗網頁：</p>
 
       <div class="dual-grid">
         <div class="tool-box">
           <div>
-            <h3>✍️ 第一線老師端：《仁愛故事好幫手》</h3>
+            <h3>✍️ 第一線省時整稿：《仁愛故事好幫手》</h3>
             <ul class="clean-list">
-              <li><strong>像聊天說兩句話就好：</strong>點選服務單位後，按一下麥克風語音口述（或打幾句白話），內建個資真名防呆提醒，保護服務對象隱私。</li>
-              <li><strong>2 分鐘排好三種正式文稿：</strong>自動產出 <strong>① 官網最新消息稿（附好無障礙 2.1 照片方位圖說）</strong>、<strong>②《仁愛之聲》季刊專欄署名稿</strong>、<strong>③ FB 正向短貼文（展現 CRPD 自主精神，絕不賣慘）</strong>。</li>
-              <li><strong>私下微需求安全分流（可略過）：</strong>若有「彎腰吃力想量桌高、缺圖卡畫具、想推廣據點手工蛋捲」等需求，系統自動拆離公開文章，只放進給主管的私密接球信。</li>
+              <li><strong>手機語音／白話輸入：</strong>支援三段字級放大與個資隱私提醒，自動清除雜訊並萃取出照片圖說。</li>
+              <li><strong>一鍵產出三種合規草稿：</strong>官網最新消息（含無障礙 2.1 方位圖說）、《仁愛之聲》季刊專欄格式、FB 溫暖正向短文。</li>
+              <li><strong>公開與私密自動分流：</strong>若有內部教材、輔具或推廣備註，系統自動抽離公開文稿，只裝進點對點 LINE 協力信。</li>
             </ul>
           </div>
-          <a class="btn btn-rose" href="./index.html?v=6">
-            ✍️ 點此實際試玩《老師端：2 分鐘語音生稿》→
-          </a>
+          <a class="btn btn-rose" href="./index.html?v=8">✍️ 體驗《第一線整稿小幫手》→</a>
         </div>
 
         <div class="tool-box backstage">
           <div>
-            <h3>📬 主管／專資部／公事組端：《接球信箱》</h3>
+            <h3>📬 窗口銜接與 ESG 整理：《協力信箱》</h3>
             <ul class="clean-list">
-              <li><strong>在 LINE 點開即拆信，不怕訊息洗版：</strong>老師點綠色按鈕寄出 LINE 接球信，組長、專資部或公事組（分機 1688）在手機點開就能看到整理好的故事與支援需求。</li>
-              <li><strong>跨部門免重寫企劃自動轉譯：</strong>職安與老化需求直通<strong>專業資源部（物理治療師／營養師）</strong>；外部資源需求自動轉成<strong>竹科企業 ESG 合作提案</strong>。</li>
-              <li><strong>回到人溫暖閉環：</strong>主管點一下回信貼紙傳回 LINE，老師點開就會跳出「接球回信禮盒」並亮綠燈，所有進度同步整理進《5 大分頁後台總表》。</li>
+              <li><strong>LINE 點開即檢視：</strong>沿用既有的 LINE 傳遞，點開即可查看整理好的故事摘要、永續標籤與協力備註。</li>
+              <li><strong>企業 ESG 合作提案輔助：</strong>協助連結據點手作禮盒、場地租借與公益邀演資訊，並內建仁愛 4 組郵局劃撥帳號防呆。</li>
+              <li><strong>資料完全自主管理：</strong>支援隨時匯出 CSV 留存 Excel，或連結仁愛官方 <code>@sjc.org.tw</code> Google 試算表自主管理。</li>
             </ul>
           </div>
-          <a class="btn btn-green" href="./backstage.html?v=6">
-            📬 點此查看《主管端：LINE 接球與 ESG 轉譯》→
-          </a>
+          <a class="btn btn-green" href="./backstage.html?v=8">📬 體驗《協力信箱與 ESG 整理》→</a>
         </div>
       </div>
 
-      <div class="compliance-note">
-        <strong>🏦 貼心內建仁愛「4 組郵局劃撥帳號」防呆分流（避免核銷混用）：</strong><br />
-        系統依單位與需求性質自動精準配對：一般捐款 <code>50037774</code>、年度專案勸募 <code>50108020</code>（自動提醒掛載當年度衛部救字勸募許可文號）、仁啟住宿所專屬 <code>10000745</code>、以及天使義賣／西大幸福蛋捲／竹香北愛飛羊餅乾專屬帳號 <code>50046446</code>。
+      <div class="coop-note">
+        <strong>🏦 內建 4 組郵局劃撥帳號防呆配對：</strong>
+        一般捐款 <code>50037774</code>、專案勸募 <code>50108020</code>（自動提醒掛載衛部救字文號）、仁啟住宿所專屬 <code>10000745</code>、天使義賣／西大幸福蛋捲／竹香北愛飛羊餅乾專屬 <code>50046446</code>。
       </div>
+    </section>
 
-      <div class="promise-grid">
-        <div class="promise-card">
-          <strong>🛡️ 承諾一：不催篇數</strong>
-          <p>只用來省時替代原本就要交的官網／季刊輪值稿，絕不規定每週必填，後台也不設個人填表排行榜。</p>
+    <section class="sec-card" id="sec-sdgs">
+      <div class="sec-kicker">呼應仁愛官網永續發展願景</div>
+      <h2 class="sec-title">🌱 協助對接仁愛 5 大 SDGs × 企業 ESG 合作</h2>
+      <p class="sec-sub">透過自動標記永續指標，讓第一線的服務亮點能更省力地成為對外 ESG 合作與倡議素材：</p>
+
+      <div class="sdg-grid">
+        <div class="sdg-item">
+          <div class="sdg-head"><span class="sdg-badge" style="background:#C23E62;">SDG 5</span><span class="sdg-title">AI 科技賦權員工與友善職場</span></div>
+          <p class="sdg-desc">呼應仁愛官網「鼓勵員工運用 AI 與 ICT 工具提升工作效能」願景，以低門檻介面協助減輕文書負擔。</p>
         </div>
-        <div class="promise-card">
-          <strong>🤝 承諾二：不丟行政</strong>
-          <p>需求包裹在學員亮點中（也可用「班級共同名義」提空間設備卡點），後續丈量、詢價與找企業由後台接手。</p>
+        <div class="sdg-item">
+          <div class="sdg-head"><span class="sdg-badge" style="background:#1B633E;">SDG 3</span><span class="sdg-title">健康福祉、職安照護與成功老化</span></div>
+          <p class="sdg-desc">銜接物理治療、省力輔具與仁啟 35 歲以上提早老化照護需求，支持員工與服務對象的身心福祉。</p>
         </div>
-        <div class="promise-card">
-          <strong>🔐 承諾三：資料仁愛自管</strong>
-          <p>零月租費！試用期不收存任何個資，正式移交附完整 5 分頁總表，資料主權 100% 歸仁愛 <code>@sjc.org.tw</code> 官方帳號。</p>
+        <div class="sdg-item">
+          <div class="sdg-head"><span class="sdg-badge" style="background:#D97706;">SDG 2</span><span class="sdg-title">永續採購手作茶點與營養支持</span></div>
+          <p class="sdg-desc">結合西大幸福手工蛋捲、竹香北愛飛羊餅乾故事，協助整理竹科企業下午茶採購與均衡營養品捐贈素材。</p>
+        </div>
+        <div class="sdg-item">
+          <div class="sdg-head"><span class="sdg-badge" style="background:#234E6B;">SDG 4</span><span class="sdg-title">易讀化無障礙學習與打擊樂團邀演</span></div>
+          <p class="sdg-desc">展現晨曦「部分參與原則」與易讀化教材專業，協助串聯教學耗材與天使打擊樂團公益邀演資訊。</p>
+        </div>
+        <div class="sdg-item">
+          <div class="sdg-head"><span class="sdg-badge" style="background:#6B46C1;">SDG 10</span><span class="sdg-title">CRPD 自主參與與 902 小舖循環共融</span></div>
+          <p class="sdg-desc">傳遞服務對象自主決策的生命故事，並連結聖母園 902 小舖二手物資再生與 80 人活動室企業共融租借。</p>
         </div>
       </div>
     </section>
 
-    <!-- 四、融合仁愛官方 5 大 SDGs 與竹科企業 ESG 共創藍圖 -->
-    <section class="sec-card" id="sec-sdgs" aria-label="仁愛五大 SDGs 與企業 ESG 價值共創">
-      <div class="sec-kicker">呼應仁愛官網永續發展策略 ＆ 友善就業菁采獎精神</div>
-      <h2 class="sec-title">🌱 串聯仁愛 5 大核心 SDGs × 竹科企業 ESG 共創資源</h2>
-      <p class="sec-sub">每一篇第一線的真實故事，都能透過後台自動對齊仁愛官方永續指標，成為公事組（分機 1688）與企業夥伴對話最有溫度的橋樑：</p>
-
-      <div class="sdg-list">
-        <div class="sdg-item" style="border-color:#F2B6C6;background:#FFF9FA;">
-          <div class="sdg-head">
-            <span class="sdg-badge" style="background:#C23E62;">SDG 5 性別平等</span>
-            <span class="sdg-title">AI 科技賦權員工 ＆ 友善職場實質減負</span>
-          </div>
-          <p class="sdg-desc">
-            直接落實仁愛官網明訂之<strong>「科技賦權：鼓勵員工運用 AI 與 ICT 工具，提升女性員工數位技能與工作效能」</strong>，將每篇 40 分鐘文書縮短為 2 分鐘，把心力留給溫暖陪伴。
-          </p>
-        </div>
-
-        <div class="sdg-item" style="border-color:#9ED4B7;background:#F5FBF8;">
-          <div class="sdg-head">
-            <span class="sdg-badge" style="background:#1B633E;">SDG 3 良好健康與福祉</span>
-            <span class="sdg-title">教保員護腰職安守護 ＆ 仁啟長輩成功老化</span>
-          </div>
-          <p class="sdg-desc">
-            將專資部官網<strong>「物理治療師×教保員省力站姿／搬重物衛教專欄」</strong>真正連上教室現場的桌高丈量與減壓輔具改善；同時支持仁啟 35 歲以上提早老化住民之律動復健與醫療巡診照護。
-          </p>
-        </div>
-
-        <div class="sdg-item" style="border-color:#F2C48D;background:#FFFDF9;">
-          <div class="sdg-head">
-            <span class="sdg-badge" style="background:#D97706;">SDG 2 終止飢餓</span>
-            <span class="sdg-title">竹科企業 ESG 永續採購手工茶點 ＆ 均衡營養支持</span>
-          </div>
-          <p class="sdg-desc">
-            把<strong>西大據點「幸福手工蛋捲／愛飛羊禮盒」</strong>與<strong>竹香北據點「愛飛羊綜合手工餅乾」</strong>的學員手作故事，一鍵轉為竹科企業下午茶與節慶禮盒 ESG 永續採購提案；並媒合老化服務對象所需之安素／補體素均衡營養品捐贈。
-          </p>
-        </div>
-
-        <div class="sdg-item" style="border-color:#B4CBE4;background:#F7FAFD;">
-          <div class="sdg-head">
-            <span class="sdg-badge" style="background:#234E6B;">SDG 4 優質教育</span>
-            <span class="sdg-title">易讀化無障礙學習耗材 ＆ 天使打擊樂團公益邀演</span>
-          </div>
-          <p class="sdg-desc">
-            讓外界看見教保員幕後製作<strong>「易讀化（Easy-Read）圖卡簡報」</strong>與實踐晨曦「部分參與原則」的專業投入，精準媒合教學圖卡木框耗材，以及<strong>天使打擊樂團企業／校園生命教育邀演（含 3.5 噸載樂器貨車交通協作）</strong>。
-          </p>
-        </div>
-
-        <div class="sdg-item" style="border-color:#D2C2F0;background:#FAF8FF;">
-          <div class="sdg-head">
-            <span class="sdg-badge" style="background:#6B46C1;">SDG 10 減少不平等</span>
-            <span class="sdg-title">落實 CRPD 自主決策倡議 ＆ 聖母園 902 小舖循環共融</span>
-          </div>
-          <p class="sdg-desc">
-            分享服務對象自己查平板、民主投票決定旅遊與菜單的自我倡議故事，媒合企業一日志工共融陪伴，以及<strong>聖母園 902 小舖（愛心物資整理再生義賣 ＆ 1 樓 80 人多功能活動室企業公益租借）</strong>。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 五、溫柔的敲門磚：把修改的筆交給仁愛 -->
-    <section class="sec-card" id="sec-cocreate" aria-label="共創交流邀請與三個請教">
-      <div class="sec-kicker">這不是寫死的定案，而是向現場請益的起點</div>
-      <h2 class="sec-title">🤝 把筆交給最懂仁愛現場的您：想請教 3 個問題</h2>
+    <section class="sec-card" id="sec-coop">
+      <div class="sec-kicker">零壓力・全彈性</div>
+      <h2 class="sec-title">🤝 誠摯邀請仁愛夥伴交流合作方式</h2>
       <p class="sec-sub">
-        我們深知唯有貼合第一線真實作息的工具才有生命力。團隊將延續至 2027 年外部督導持續陪伴微調，誠摯想聽聽主任、組長與老師們的想法：
+        本工具為完全開放的數位協力方案，我們很樂意配合仁愛最舒服的步調，提供<strong>小範圍自由試用</strong>、<strong>依現場習慣客製欄位與語氣</strong>，或協助<strong>將後台與免費 AI 代理完整移交至仁愛官方 Google 帳號自管</strong>。
       </p>
-
-      <div class="q-box">
-        <strong>請教 1｜放在哪個既有時機點試試看，最自然、最不打擾大家作息？</strong>
-        <p>例如：下期《仁愛之聲》季刊收稿週？每月輪值寫官網稿的下午？或是先挑單一據點／組別小規模自由試玩？</p>
-      </div>
-      <div class="q-box">
-        <strong>請教 2｜在仁愛現有的跨部門互動習慣裡，怎麼接球最沒壓力？</strong>
-        <p>LINE 接球信先傳給直屬組長、還是在雙週例會一起看總表最順暢？專業資源部與公事組（1688）怎麼接手最省力？</p>
-      </div>
-      <div class="q-box">
-        <strong>請教 3｜畫面上哪個步驟想刪掉、或哪句話改成仁愛平常的口語會更親切？</strong>
-        <p>任何覺得多餘的欄位都能隨時刪改！期待與您一起修出真正幫第一線省力又溫暖的做法。</p>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
-        <button type="button" class="btn btn-line" id="btnShareRenaiLine">
-          💬 將這份「仁愛服務共創交流專頁」轉傳到 LINE
-        </button>
-        <button type="button" class="btn btn-white" id="btnCopyRenaiMsg">
-          📋 複製「致仁愛夥伴問候語＋本頁專屬網址」
-        </button>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button type="button" class="btn btn-line" id="btnShareRenaiLine">💬 將這份「仁愛數位協力提案」轉傳到 LINE</button>
+        <button type="button" class="btn btn-white" id="btnCopyRenaiMsg">📋 複製合作問候語與本頁專屬網址</button>
       </div>
     </section>
 
-    <footer class="footer-note">
-      財團法人新竹市天主教仁愛社會福利基金會 × 國立清華大學服務科學研究所 服務設計共創團隊 敬呈
-    </footer>
+    <footer class="footer-note">仁愛故事好幫手｜公益數位協力與服務共創提案</footer>
   </main>
 
   <div class="toast" id="toast">已完成！</div>
@@ -832,7 +514,7 @@
         toast.textContent = txt;
         toast.style.display = 'block';
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(function () { toast.style.display = 'none'; }, 2500);
+        showToast._t = setTimeout(function () { toast.style.display = 'none'; }, 2400);
       }
 
       function setRenaiCardMode(mode) {
@@ -841,16 +523,14 @@
         dotsNav.style.display = isStack ? 'none' : 'flex';
         btnSwipe.classList.toggle('active', !isStack);
         btnStack.classList.toggle('active', isStack);
-        showToast(isStack ? '↕️ 已切換：整頁長圖（上下滑動一次看完 5 張）' : '↔️ 已切換：左右滑動單張模式');
+        showToast(isStack ? '↕️ 已切換：整頁長圖（上下滑動一次看 5 張）' : '↔️ 已切換：左右滑動模式');
       }
       window.__setRenaiCardMode = setRenaiCardMode;
 
       dots.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var idx = Number(btn.getAttribute('data-idx') || 0);
-          if (slides[idx]) {
-            slides[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          }
+          if (slides[idx]) slides[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
           dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
         });
       });
@@ -858,11 +538,9 @@
       track.addEventListener('scroll', function () {
         if (track.classList.contains('vertical-mode')) return;
         var center = track.scrollLeft + track.clientWidth / 2;
-        var best = 0;
-        var bestDist = Infinity;
+        var best = 0, bestDist = Infinity;
         slides.forEach(function (s, i) {
-          var mid = s.offsetLeft + s.offsetWidth / 2;
-          var dist = Math.abs(center - mid);
+          var dist = Math.abs(center - (s.offsetLeft + s.offsetWidth / 2));
           if (dist < bestDist) { bestDist = dist; best = i; }
         });
         dots.forEach(function (d, i) { d.classList.toggle('active', i === best); });
@@ -870,47 +548,37 @@
 
       function copySafe(txt, okMsg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () {
-            showToast(okMsg);
-          }).catch(function () { fallbackCopy(txt, okMsg); });
+          navigator.clipboard.writeText(txt).then(function () { showToast(okMsg); })
+            .catch(function () { fallbackCopy(txt, okMsg); });
         } else {
           fallbackCopy(txt, okMsg);
         }
       }
-
       function fallbackCopy(txt, okMsg) {
         var ta = document.createElement('textarea');
-        ta.value = txt;
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+        document.body.appendChild(ta); ta.focus(); ta.select();
         try { document.execCommand('copy'); } catch (e) {}
         document.body.removeChild(ta);
         showToast(okMsg);
       }
 
-      var foundationGreeting = [
-        '❤️ 仁愛的主任、組長與老師們好：',
-        '很感動於仁愛第一線每天都在發生的溫暖故事！我們整理了一份結合仁愛服務理念、5 大 SDGs 與企業 ESG 共創的「仁愛故事好幫手」5 張圖卡與小工具說明，希望能先幫老師省下寫官網無障礙圖說與季刊稿的時間，並用熟悉的 LINE 串起跨部門資源接球。',
+      var shareMsg = [
+        '❤️ 仁愛的夥伴們好：',
+        '我們準備了一份「仁愛故事好幫手」公益數位協力提案，希望能以零月租費的輕量無障礙工具，協助第一線更輕鬆整理官網無障礙圖說與《仁愛之聲》文稿，並對齊仁愛 5 大 SDGs 與企業 ESG 合作素材。',
         '',
-        '這只是對話的起點，誠摯想向最懂現場的各位請教頁面底部的 3 個共創問題，聽聽大家覺得怎麼調整最順手：',
-        '👉 點開查看 5 張圖卡與工具體驗專頁：',
-        'https://daan-h2m.github.io/renai-story-helper/renai.html'
+        '誠摯邀請您點開瀏覽 5 張好讀圖卡與工具說明，期待有機會一起討論最合適的合作方式：',
+        '👉 https://daan-h2m.github.io/renai-story-helper/renai.html'
       ].join('\n');
 
       document.getElementById('btnShareRenaiLine').addEventListener('click', function () {
-        window.location.href = 'https://line.me/R/share?text=' + encodeURIComponent(foundationGreeting);
+        window.location.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareMsg);
       });
-
       document.getElementById('btnCopyRenaiMsg').addEventListener('click', function () {
-        copySafe(foundationGreeting, '✅ 已複製致仁愛基金會問候語與專屬網址！');
+        copySafe(shareMsg, '✅ 已複製合作問候語與仁愛專屬網址！');
       });
 
-      if (window.location.search.indexOf('mode=stack') !== -1) {
-        setRenaiCardMode('stack');
-      }
+      if (window.location.search.indexOf('mode=stack') !== -1) setRenaiCardMode('stack');
     })();
   </script>
 </body>
