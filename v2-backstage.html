@@ -326,6 +326,18 @@
     </div>
   </header>
 
+  <div style="max-width:1040px;margin:10px auto 0;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <a id="btnBackstageToMap" href="v3-map.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#FFF3E6;border:1.5px solid #EA8928;color:#C2410C;font-weight:800;font-size:0.88rem;padding:7px 14px;border-radius:999px;">
+      ← 回到仁愛服務溫度地圖
+    </a>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="cloudSyncBadge" style="font-size:0.8rem;font-weight:800;color:#57534E;background:#FFFFFF;border:1px solid #E7E5E4;padding:6px 12px;border-radius:999px;">☁️ 本機模式</span>
+      <button type="button" id="btnSyncCloudInbox" style="display:inline-flex;align-items:center;gap:5px;background:#ECFDF5;border:1.5px solid #34D399;color:#059669;font-weight:800;font-size:0.84rem;padding:7px 13px;border-radius:999px;cursor:pointer;">
+        🔄 同步地圖雲端卡片
+      </button>
+    </div>
+  </div>
+
   <!-- 當主管從 LINE 點開老師寄來的 ?ball=... 連結時，最上方自動亮起拆信通知！ -->
   <section class="incoming-alert hidden" id="incomingBanner" aria-live="polite">
     <div class="incoming-box">
@@ -898,8 +910,113 @@
         };
       }
 
+      var PULSE_SYNC_KEY = 'renai_pulse_sync_url';
+      var PULSE_UNIT_MAP = {
+        chenxi: { unit: '晨曦展藝組', center: '附設晨曦發展中心', acc: '50037774' },
+        xida: { unit: '西大據點', center: '仁愛社會福利基金會', acc: '50046446' },
+        early: { unit: '早療中心', center: '仁愛社會福利基金會', acc: '50037774' },
+        home: { unit: '愛心家園', center: '仁愛啟智中心／愛心家園', acc: '10000745' },
+        public: { unit: '公事組', center: '公共事務組', acc: '50037774' },
+        resource: { unit: '專資部', center: '專業資源部', acc: '50037774' }
+      };
+
+      function getPulseSyncUrl() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromParam = params.get('sync');
+          if (fromParam && fromParam.indexOf('https://script.google.com/') === 0) {
+            localStorage.setItem(PULSE_SYNC_KEY, fromParam);
+            return fromParam;
+          }
+          return localStorage.getItem(PULSE_SYNC_KEY) || '';
+        } catch (e) { return ''; }
+      }
+
+      function syncFromPulseCloud(silent) {
+        var syncUrl = getPulseSyncUrl();
+        if (syncUrl && $('btnBackstageToMap')) {
+          $('btnBackstageToMap').href = 'v3-map.html?sync=' + encodeURIComponent(syncUrl);
+        }
+        if (!syncUrl) {
+          if ($('cloudSyncBadge')) $('cloudSyncBadge').textContent = '☁️ 尚未連結雲端（先顯示本機紀錄）';
+          if (!silent) toast('請先從已連線雲端的「仁愛服務溫度地圖」點 📊 進來喔！');
+          return;
+        }
+        if ($('cloudSyncBadge')) $('cloudSyncBadge').textContent = '☁️ 同步中...';
+        fetch(syncUrl + (syncUrl.indexOf('?') === -1 ? '?t=' : '&t=') + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.ok || !Array.isArray(data.cards)) {
+              if ($('cloudSyncBadge')) $('cloudSyncBadge').textContent = '⚠️ 雲端同步異常';
+              return;
+            }
+            var mapped = data.cards.map(function (c) {
+              var u = PULSE_UNIT_MAP[c.unitId] || { unit: c.unitId || '現場單位', center: '仁愛社會福利基金會', acc: '50037774' };
+              var latestCatch = (c.catches && c.catches.length) ? c.catches[0] : null;
+              var statusLabel = c.status === 'red'
+                ? (latestCatch ? '🤝 馳援處理中' : '🔴 緊急待支援')
+                : (c.status === 'yellow'
+                  ? (latestCatch ? '🤝 跨組接球中' : '🟡 找神隊友待接球')
+                  : '🟢 亮點星光（❤️ ' + (c.claps || 0) + '）');
+              var ownerLabel = latestCatch
+                ? latestCatch.who
+                : (c.status === 'red'
+                  ? '專業資源部（物理／職能治療師・營養師）'
+                  : (c.status === 'yellow' ? '公共事務組（分機 1688 企業 ESG／捐物媒合）' : '組長／單位督導'));
+              return {
+                id: String(c.id),
+                date: String(c.updatedAt || '即時'),
+                center: u.center,
+                unit: u.unit,
+                author: '溫度地圖現場回報',
+                who: u.unit + '夥伴',
+                story: c.status === 'green' ? String(c.message || '') : ('【' + (c.status === 'red' ? '緊急支援' : '跨組討論') + '】' + String(c.message || '')),
+                needs: c.status === 'green' ? '正向服務亮點（適合官網／ESG 故事素材）' : String(c.message || ''),
+                sdgCode: c.status === 'red' ? 'SDG3_安全照護環境; SDG10_無障礙支持' : 'SDG10_CRPD平等參與; SDG17_跨部門夥伴協力',
+                accountCode: u.acc,
+                status: statusLabel,
+                owner: ownerLabel,
+                reply: latestCatch ? ('🤝 ' + latestCatch.who + '：' + latestCatch.note) : '尚未接球回覆，可於地圖或此處指派接球！'
+              };
+            });
+            var weight = function (s) {
+              if (s.indexOf('🔴') !== -1) return 3;
+              if (s.indexOf('🟡') !== -1 || s.indexOf('🤝') !== -1) return 2;
+              return 1;
+            };
+            mapped.sort(function (a, b) { return weight(b.status) - weight(a.status); });
+            if (mapped.length) {
+              saveInbox(mapped);
+              state.selectedId = mapped[0].id;
+              state.scope = 'all';
+              if ($('btnScopeAll') && $('btnScopeSingle')) {
+                $('btnScopeSingle').style.background = 'transparent';
+                $('btnScopeSingle').style.color = '#234E6B';
+                $('btnScopeAll').style.background = '#234E6B';
+                $('btnScopeAll').style.color = '#FFFFFF';
+              }
+              renderAll();
+            }
+            if ($('cloudSyncBadge')) {
+              $('cloudSyncBadge').textContent = '☁️ 已同步地圖 ' + mapped.length + ' 筆雲端卡片';
+              $('cloudSyncBadge').style.color = '#059669';
+              $('cloudSyncBadge').style.borderColor = '#6EE7B7';
+              $('cloudSyncBadge').style.background = '#ECFDF5';
+            }
+            if (!silent) toast('☁️ 已同步地圖最新 ' + mapped.length + ' 筆雲端卡片，並切換為「全部案件彙整」！');
+          })
+          .catch(function () {
+            if ($('cloudSyncBadge')) $('cloudSyncBadge').textContent = '⚠️ 同步失敗，顯示本機紀錄';
+          });
+      }
+
+      if ($('btnSyncCloudInbox')) {
+        $('btnSyncCloudInbox').onclick = function () { syncFromPulseCloud(false); };
+      }
+
       checkIncomingBall();
       renderAll();
+      syncFromPulseCloud(true);
     })();
   </script>
 </body>

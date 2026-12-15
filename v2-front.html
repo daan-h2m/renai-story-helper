@@ -622,6 +622,15 @@
     </div>
   </header>
 
+  <div style="max-width:1040px;margin:10px auto 0;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <a id="btnBackToMap" href="v3-map.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#FFF3E6;border:1.5px solid #EA8928;color:#C2410C;font-weight:800;font-size:0.88rem;padding:7px 14px;border-radius:999px;">
+      ← 回到仁愛服務溫度地圖
+    </a>
+    <a id="btnGoBackstageFromFront" href="v2-backstage.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#FFFFFF;border:1.5px solid #D6D3D1;color:#57534E;font-weight:800;font-size:0.85rem;padding:7px 14px;border-radius:999px;">
+      📊 部門彙整後台
+    </a>
+  </div>
+
   <!-- ================= 模式一：手機／平板實際操作介面 ================= -->
   <main class="app-stage tablet-split" id="interactiveStage">
     <div id="wizardColumn">
@@ -2116,11 +2125,54 @@
         showToast('📥 已匯出 CSV 檔案，可直接匯入後台總資料庫 Excel 總表！');
       };
 
+      function checkIncomingMapCard() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var syncParam = params.get('sync') || localStorage.getItem('renai_pulse_sync_url') || '';
+          if (syncParam && syncParam.indexOf('https://script.google.com/') === 0) {
+            localStorage.setItem('renai_pulse_sync_url', syncParam);
+            var qs = '?sync=' + encodeURIComponent(syncParam);
+            if ($('btnBackToMap')) $('btnBackToMap').href = 'v3-map.html' + qs;
+            if ($('btnGoBackstageFromFront')) $('btnGoBackstageFromFront').href = 'v2-backstage.html' + qs;
+          }
+          if (params.get('from') !== 'map') return;
+          var unitId = params.get('unit') || '';
+          var status = params.get('status') || 'green';
+          var msg = params.get('msg') || '';
+          var mapToOrg = {
+            chenxi: { center: 'chenxi', unit: '展藝組' },
+            xida: { center: 'foundation', unit: '西大據點（社區日照／幸福手工蛋捲）' },
+            early: { center: 'foundation', unit: '東區早療社資中心' },
+            home: { center: 'renqi', unit: '仁啟夜間住宿組' },
+            public: { center: 'foundation', unit: '光復據點（聖母園 902 小舖／仁愛共好）' },
+            resource: { center: 'foundation', unit: '東區身障者服務中心' }
+          };
+          var mapped = mapToOrg[unitId];
+          if (mapped && typeof appState !== 'undefined') {
+            appState.centerKey = mapped.center;
+            document.querySelectorAll('[data-center]').forEach(function (btn) {
+              btn.classList.toggle('selected', btn.getAttribute('data-center') === mapped.center);
+            });
+            populateUnits(mapped.unit);
+          }
+          if (msg && $('inpStory')) {
+            $('inpStory').value = msg;
+            if ((status === 'yellow' || status === 'red') && $('inpCustomNeed')) {
+              $('inpCustomNeed').value = msg;
+            }
+          }
+          if (typeof updateTabletSummary === 'function') updateTabletSummary();
+          goScreen('step2');
+          showToast('✨ 已從溫度地圖帶入卡片內容，可直接延伸撰寫！');
+        } catch (e) {}
+      }
+
       /* 初始化 */
       loadSavedProfile();
       refreshAiConfigUI();
       $('homeRecordCount').textContent = String(loadRecords().length);
       checkIncomingSupervisorReply();
+      checkIncomingMapCard();
     })();
   </script>
 </body>
