@@ -671,10 +671,31 @@
         </div>
         <details style="margin-top:12px;background:#FFFFFF;border:1.5px solid var(--ra-line-card);border-radius:16px;padding:12px 15px;font-size:0.86rem;color:var(--ra-ink-sub);">
           <summary style="cursor:pointer;font-weight:800;color:var(--ra-ink-main);">📂 服務共創理念與 5 張圖卡／主管接球信箱／後台總表</summary>
-          <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
             <a href="./renai.html" style="display:block;padding:10px 12px;background:#FFF0F3;border:2px solid var(--ra-rose-primary);border-radius:10px;color:var(--ra-rose-primary);font-weight:800;text-decoration:none;">❤️ 查看《致仁愛基金會：服務理念、5 張圖卡與 SDGs 共創專頁》→</a>
-            <a href="./backstage.html?v=6" style="display:block;padding:10px 12px;background:var(--ra-bg-blush);border:1.5px solid var(--ra-rose-border);border-radius:10px;color:var(--ra-rose-primary);font-weight:800;text-decoration:none;">📬 開啟主管＆公事組《仁愛後台接球信箱》→</a>
+            <a href="./backstage.html?v=7" style="display:block;padding:10px 12px;background:var(--ra-bg-blush);border:1.5px solid var(--ra-rose-border);border-radius:10px;color:var(--ra-rose-primary);font-weight:800;text-decoration:none;">📬 開啟主管＆公事組《仁愛後台接球信箱》→</a>
             <a href="./renai_master_database.xlsx" download style="display:block;padding:10px 12px;background:var(--ra-bg-amber);border:1.5px solid var(--ra-amber-border);border-radius:10px;color:var(--ra-amber-strong);font-weight:800;text-decoration:none;">📊 下載《後台總資料庫與系統嫁接總表.xlsx》（5 大分頁 Excel）</a>
+          </div>
+        </details>
+
+        <details style="margin-top:10px;background:#FFFFFF;border:1.5px solid #9CC0D8;border-radius:16px;padding:12px 15px;font-size:0.86rem;color:var(--ra-ink-sub);">
+          <summary style="cursor:pointer;font-weight:800;color:#234E6B;">🤖 AI 語意改寫引擎設定（<span id="aiModeStatusTag">目前：本機強化離線版</span>）</summary>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+            <div style="background:#EDF3F8;padding:10px 12px;border-radius:10px;font-size:0.82rem;color:#1F1719;line-height:1.55;">
+              <strong>雙軌智慧引擎：</strong>未設定金鑰時自動使用「本機語意清洗＋子句防洩漏＋長文摘要」；填入下方任一項即可啟用 <strong>Gemini 2.5 Flash 真實 AI 深度改寫</strong>（官網／季刊／FB 截然不同文體＋ESG 專業提案）。
+            </div>
+            <div>
+              <label for="inpGasProxy" style="display:block;font-weight:800;color:#234E6B;margin-bottom:4px;">模式一（仁愛全院推薦）：機構 Apps Script 代理網址</label>
+              <input id="inpGasProxy" type="url" class="a11y-input" style="min-height:46px;font-size:0.85rem;" placeholder="https://script.google.com/macros/s/.../exec（資訊組設定一次，老師免填金鑰）" />
+            </div>
+            <div>
+              <label for="inpGeminiKey" style="display:block;font-weight:800;color:#234E6B;margin-bottom:4px;">模式二（個人／測試用）：Gemini API Key（僅存於本機）</label>
+              <input id="inpGeminiKey" type="password" class="a11y-input" style="min-height:46px;font-size:0.85rem;" placeholder="貼上 AIza... 免費金鑰（絕不上傳第三方）" />
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="big-action-btn btn-rose" id="btnSaveAiConfig" style="min-height:44px;font-size:0.88rem;justify-content:center;flex:1;">💾 儲存 AI 設定</button>
+              <button type="button" class="big-action-btn btn-white" id="btnClearAiConfig" style="min-height:44px;font-size:0.88rem;justify-content:center;width:auto;padding:8px 14px;">清除</button>
+            </div>
           </div>
         </details>
       </section>
@@ -848,7 +869,7 @@
 
       <!-- 【畫面 4：完成領稿 ＆ 一鍵寄出 LINE 接球信給主管】 -->
       <section id="screenResult" class="screen-card hidden">
-        <div class="offline-badge">🎉 完成！已照仁愛官網與季刊格式排好</div>
+        <div class="offline-badge" id="resultEngineBadge">🎉 完成！已照仁愛官網與季刊格式排好</div>
         <h2 class="screen-title">1. 先複製您的公開交稿文章（框內文字可直接修改）：</h2>
 
         <div class="result-tabs" role="tablist">
@@ -1394,13 +1415,13 @@
       if ('caches' in window) {
         caches.keys().then(function (keys) {
           keys.forEach(function (k) {
-            if (k !== 'renai-story-helper-v3') caches.delete(k);
+            if (k !== 'renai-story-helper-v7') caches.delete(k);
           });
         });
       }
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=3').then(function (reg) {
+          navigator.serviceWorker.register('./sw.js?v=7').then(function (reg) {
             reg.update();
           }).catch(function () {});
         });
@@ -1432,11 +1453,156 @@
       });
       $('inpCustomNeed').oninput = updateTabletSummary;
 
+            var AI_CFG_KEY = 'RENAI_AI_ENGINE_CONFIG_V1';
+
+      function loadAiConfig() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlGas = params.get('gas');
+          var cfg = JSON.parse(localStorage.getItem(AI_CFG_KEY) || '{}');
+          if (urlGas && urlGas.indexOf('https://script.google.com/') === 0) {
+            cfg.gasUrl = urlGas.trim();
+            localStorage.setItem(AI_CFG_KEY, JSON.stringify(cfg));
+          }
+          return cfg;
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function refreshAiConfigUI() {
+        var cfg = loadAiConfig();
+        if ($('inpGasProxy')) $('inpGasProxy').value = cfg.gasUrl || '';
+        if ($('inpGeminiKey')) $('inpGeminiKey').value = cfg.apiKey || '';
+        var tag = $('aiModeStatusTag');
+        if (!tag) return;
+        if (cfg.gasUrl) {
+          tag.textContent = '已啟用：仁愛機構託管 AI（老師免金鑰）';
+          tag.style.color = '#1B633E';
+        } else if (cfg.apiKey) {
+          tag.textContent = '已啟用：Gemini 2.5 Flash 真實 AI 改寫';
+          tag.style.color = '#1B633E';
+        } else {
+          tag.textContent = '目前：本機強化離線版（可選填 AI）';
+          tag.style.color = '#234E6B';
+        }
+      }
+
+      if ($('btnSaveAiConfig')) {
+        $('btnSaveAiConfig').onclick = function () {
+          var cfg = {
+            gasUrl: ($('inpGasProxy').value || '').trim(),
+            apiKey: ($('inpGeminiKey').value || '').trim()
+          };
+          try { localStorage.setItem(AI_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+          refreshAiConfigUI();
+          showToast(cfg.gasUrl || cfg.apiKey ? '🤖 已啟用 Gemini AI 深度語意改寫！' : '✅ 已切換回本機強化離線引擎');
+        };
+      }
+      if ($('btnClearAiConfig')) {
+        $('btnClearAiConfig').onclick = function () {
+          try { localStorage.removeItem(AI_CFG_KEY); } catch (e) {}
+          refreshAiConfigUI();
+          showToast('已清除 AI 金鑰，切換回本機離線版');
+        };
+      }
+
+      /* 升級版文本前處理器：清網頁雜訊、抽既有無障礙圖說、嚴格拆解「，但…」子句防私密需求外洩！ */
+      function preprocessStoryInput(rawText, selectedNeedsSet, customNeedText) {
+        var lines = String(rawText || '').replace(/\r/g, '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+        var extractedCaptions = [];
+        var extractedTitle = '';
+        var bodyLines = [];
+
+        lines.forEach(function (line, idx) {
+          if (/^[:：·\-─═_=]{2,}$/.test(line)) return;
+          if (/^(最新消息|活動花絮|愛的服務|新聞稿|首頁)$/.test(line)) return;
+          if (/^作者[：:]/.test(line)) return;
+          if (/^(仁愛|晨曦|西大|光復|竹香北|仁啟).{0,12}\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(line)) return;
+          if (/^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(line)) return;
+          if (/^圖[0-9一二三四五六七八九十]+(說明)?[：:]/.test(line)) {
+            extractedCaptions.push(line.replace(/。+$/, '') + '。');
+            return;
+          }
+          if (idx <= 2 && !extractedTitle && line.length >= 6 && line.length <= 26 && !/[。！？，]/.test(line)) {
+            extractedTitle = line;
+            return;
+          }
+          bodyLines.push(line);
+        });
+
+        var bodyText = bodyLines.join('\n').trim();
+        var sents = (bodyText.match(/[^。！？!?\n]+[。！？!?\n]*/g) || (bodyText ? [bodyText] : [])).map(function (s) { return s.trim(); }).filter(Boolean);
+
+        var publicSents = [];
+        var autoNeeds = Array.from(selectedNeedsSet || []);
+        if (customNeedText && customNeedText.trim()) autoNeeds.push(customNeedText.trim());
+
+        var needKw = /(缺少|缺|不夠|不足|經費|預算|老舊|壞了|損壞|故障|濕滑|吃力|痠痛|酸痛|傷腰|彎腰|亟需|希望能補充|希望專資部|需要補助|需要贊助|需要支援|太低|太高|印刷費|列印費)/;
+        var contrastClauseRe = /^(.*?)([，、；]\s*)(不過|但是|但|然而|只是|可惜|唯獨)(.+)$/;
+
+        sents.forEach(function (s) {
+          var cleanS = s.replace(/\s+/g, '');
+          var m = cleanS.match(contrastClauseRe);
+          if (m && needKw.test(m[4])) {
+            var leftPublic = m[1].replace(/[，、；]+$/, '').trim();
+            var rightNeed = m[4].replace(/[。！？!?\n]+$/, '').trim();
+            if (leftPublic) publicSents.push(leftPublic + '。');
+            if (rightNeed) autoNeeds.push(rightNeed);
+          } else if (needKw.test(cleanS)) {
+            autoNeeds.push(cleanS.replace(/^(不過|但是|但|然而|只是|可惜)[，、\s]*/, '').replace(/[。！？!?\n]+$/, ''));
+          } else {
+            publicSents.push(s.match(/[。！？!?]$/) ? s : (s + '。'));
+          }
+        });
+
+        /* 過濾重複需求 */
+        var uniqNeeds = [];
+        autoNeeds.forEach(function (n) {
+          var t = String(n || '').trim();
+          if (t && uniqNeeds.indexOf(t) === -1) uniqNeeds.push(t);
+        });
+
+        return {
+          extractedTitle: extractedTitle,
+          extractedCaptions: extractedCaptions,
+          publicSents: publicSents,
+          cleanStory: publicSents.join(''),
+          autoNeeds: uniqNeeds
+        };
+      }
+
+      /* 本機抽取式重點摘要：長文自動精簡成適合 FB 閱讀的 2~3 句核心亮點 */
+      function buildExtractiveSocialSummary(publicSents, unitShort, who) {
+        if (!publicSents.length) return '今天在' + unitShort + '看見' + who + '認真投入與自信的笑容！';
+        var full = publicSents.join('');
+        if (full.length <= 130) return full;
+
+        var picked = [publicSents[0]];
+        var highlightKw = /(笑|主動|勇敢|成長|信任|尊嚴|溫暖|安心|進步|開心|感動|嘗試|肯定)/;
+        for (var i = 1; i < publicSents.length - 1; i++) {
+          if (highlightKw.test(publicSents[i]) && picked.join('').length < 105) {
+            picked.push(publicSents[i]);
+            break;
+          }
+        }
+        var last = publicSents[publicSents.length - 1];
+        if (last && picked.indexOf(last) === -1 && picked.join('').length + last.length <= 175) {
+          picked.push(last);
+        }
+        return picked.join('\n');
+      }
+
       $('btnS3Prev').onclick = function () { goScreen('step2'); };
       $('btnS3Generate').onclick = function () {
         buildArticles();
         goScreen('result');
-        showToast('✨ 文章排好囉！下方可直接寄接球信給主管');
+        var aiCfg = loadAiConfig();
+        if (aiCfg.gasUrl || aiCfg.apiKey) {
+          runAiSemanticRewrite(aiCfg);
+        } else {
+          showToast('✨ 文章已清洗分流排好！（首頁設定填入 Gemini 金鑰可啟用 AI 深度改寫）');
+        }
       };
 
       function buildArticles() {
@@ -1447,68 +1613,73 @@
         var rawStory = ($('inpStory').value || '').trim() || ('在' + unitShort + '的日常活動裡，服務對象展現了認真投入與自信的笑容。');
         var who = ($('inpWho').value || '').trim();
 
-        var sents = (rawStory.match(/[^。！？!?\n]+[。！？!?\n]*/g) || [rawStory]).map(function (s) { return s.trim(); }).filter(Boolean);
-        var publicSents = [];
-        var autoNeeds = Array.from(appState.selectedNeeds);
-        if ($('inpCustomNeed').value.trim()) autoNeeds.push($('inpCustomNeed').value.trim());
+        var pre = preprocessStoryInput(rawStory, appState.selectedNeeds, $('inpCustomNeed').value);
+        var publicSents = pre.publicSents.length ? pre.publicSents : [('在' + unitShort + '的陪伴時刻裡，服務對象展現了溫暖笑容與勇敢嘗試。')];
+        var cleanStory = pre.cleanStory || publicSents.join('');
 
-        var needKw = /(不過|但是|然而|只是|目前缺|缺少|不夠|老舊|壞了|濕滑|吃力|痠痛|酸痛|傷腰|彎腰|亟需|希望能補充|希望專資部)/;
-        sents.forEach(function (s) {
-          if (needKw.test(s) && sents.length > 1) {
-            autoNeeds.push(s.replace(/^(不過|但是|然而|只是)[，、\s]*/, '').replace(/[。！？!?\n]+$/, ''));
-          } else {
-            publicSents.push(s);
-          }
-        });
-        if (!publicSents.length) publicSents.push(rawStory);
-
-        var cleanStory = publicSents.join('');
         if (!who) {
-          var m = cleanStory.match(/(小[\u4e00-\u9fa5]|阿[\u4e00-\u9fa5]|[\u4e00-\u9fa5]{1,2}哥|[\u4e00-\u9fa5]{1,2}姊)/);
+          var m = (cleanStory + pre.extractedCaptions.join('')).match(/(小[\u4e00-\u9fa5]|阿[\u4e00-\u9fa5]|[\u4e00-\u9fa5]{1,2}哥|[\u4e00-\u9fa5]{1,2}姊)/);
           who = m ? m[1] : (unitShort + '服務對象夥伴');
         }
 
         var firstClause = publicSents[0].replace(/[。！？!?\n「」『』]/g, '');
-        var shortHook = firstClause.length > 15 ? firstClause.slice(0, 15) + '…' : firstClause;
-        var title = '看見' + who + '的閃亮時刻──' + unitShort + '溫馨日常紀實';
+        var shortHook = firstClause.length > 16 ? firstClause.slice(0, 16) + '…' : firstClause;
+        var title = pre.extractedTitle
+          ? (pre.extractedTitle + '──' + unitShort + '陪伴紀實')
+          : ('看見' + who + '的閃亮時刻──' + unitShort + '溫馨日常紀實');
 
         var customPhoto = ($('inpPhotoDesc').value || '').trim();
-        var altLine = customPhoto
-          ? ('圖一說明：' + customPhoto.replace(/^圖一(說明)?[：:]/, '') + '。')
-          : ('圖一說明：教保員(右)陪伴服務對象' + who + '(左)參與' + unitShort + '日常活動（' + shortHook + '），展現自信與溫暖互動。');
+        var altLines = [];
+        if (customPhoto) {
+          var pClean = customPhoto.replace(/^圖[一1](說明)?[：:]/, '').replace(/。+$/, '');
+          altLines.push('圖一說明：' + (/[左右中前後]/.test(pClean) ? pClean : ('教保員(右)與服務對象' + who + '(左)互動——' + pClean)) + '。');
+        }
+        pre.extractedCaptions.forEach(function (c) { altLines.push(c); });
+        if (!altLines.length) {
+          altLines.push('圖一說明：教保員(右)陪伴服務對象' + who + '(左)參與' + unitShort + '日常活動（' + shortHook + '），展現自信與溫暖互動。');
+        }
+        var altTextBlock = altLines.join('\n');
 
-        var allNeedStr = autoNeeds.join('；');
+        var allNeedStr = pre.autoNeeds.join('；');
         var accCode = cfg.accountCode;
         if (unit.indexOf('西大') !== -1 || unit.indexOf('竹香北') !== -1 || /蛋捲|餅乾|義賣|愛飛羊/.test(cleanStory + allNeedStr)) {
           accCode = '50046446';
         }
 
         var sdgs = ['SDG10_CRPD平等參與'];
-        if (/蛋捲|餅乾|營養|安素|補體素|餐|切菜/.test(cleanStory + allNeedStr)) sdgs.push('SDG2_營養與永續採購');
-        if (/律動|復健|健康|情緒|彎腰|輔具|老化/.test(cleanStory + allNeedStr)) sdgs.push('SDG3_健康福祉與職安');
-        if (/學習|圖卡|簡報|打擊樂|手作|早療|蠟筆|畫/.test(cleanStory + allNeedStr)) sdgs.push('SDG4_優質教育與技藝');
+        if (/蛋捲|餅乾|營養|安素|補體素|餐|切菜|食材/.test(cleanStory + allNeedStr)) sdgs.push('SDG2_營養與永續採購');
+        if (/律動|復健|健康|情緒|彎腰|輔具|老化|懷舊|相簿|相片/.test(cleanStory + allNeedStr)) sdgs.push('SDG3_健康福祉與職安');
+        if (/學習|圖卡|簡報|打擊樂|手作|早療|蠟筆|畫|溝通輔具/.test(cleanStory + allNeedStr)) sdgs.push('SDG4_優質教育與技藝');
         sdgs.push('SDG5_友善職場AI賦權');
+
+        var isLongArticle = cleanStory.length >= 220;
+        var webBody = isLongArticle
+          ? publicSents.map(function (s, i) { return (i > 0 && i % 3 === 0 ? '\n\n' : '') + s; }).join('')
+          : ('在' + cfg.centerName + unitShort + '的日常陪伴裡，每一個微小的進步都值得被看見與喝采。' + cleanStory + '\n\n仁愛團隊始終秉持「愛主愛人、尊重生命、誠信專業」與《身心障礙者權利公約（CRPD）》自主參與精神，陪伴每位服務對象按著自己的步調探索生活、累積自信，活出有尊嚴與品質的每一天。');
 
         var webDraft =
           '【' + unitShort + '最新消息】' + title + '\n\n' +
-          '在' + cfg.centerName + unitShort + '的日常陪伴裡，每一個微小的進步都值得被看見與喝采。' + cleanStory + '\n\n' +
-          '仁愛團隊始終秉持「愛主愛人、尊重生命、誠信專業」與《身心障礙者權利公約（CRPD）》自主參與精神，陪伴每位服務對象按著自己的步調探索生活、累積自信，活出有尊嚴與品質的每一天。\n\n' +
+          webBody + '\n\n' +
           '────────────────────\n' +
-          '【官網無障礙 2.1 照片圖說】\n' + altLine + '\n\n' +
+          '【官網無障礙 2.1 照片圖說】\n' + altTextBlock + '\n\n' +
           '【愛心支持資訊】\n' + cfg.accountText;
 
         var quarterlyCol = /樂團|音樂|蛋捲|餅乾|手作/.test(cleanStory) ? '【愛的樂章】' : (/投票|旅遊|共好|大家/.test(cleanStory) ? '【活動分享】' : '【愛的服務】');
+        var quarterlyBody = isLongArticle
+          ? webBody
+          : ('陪伴是一段彼此溫暖的旅程。近期在' + unitShort + '，' + cleanStory + '\n\n只要給予適切的支持與耐心等待，每位身心障礙朋友都能在熟悉的生活場域裡，綻放屬於自己的生命光芒。');
+
         var quarterlyDraft =
           quarterlyCol + title + '\n\n' +
-          '陪伴是一段彼此溫暖的旅程。近期在' + unitShort + '，' + cleanStory + '\n\n' +
-          '只要給予適切的支持與耐心等待，每位身心障礙朋友都能在熟悉的生活場域裡，綻放屬於自己的生命光芒。\n\n' +
+          quarterlyBody + '\n\n' +
           '——' + cfg.centerName + unitShort + ' ' + author;
 
+        var socialCore = buildExtractiveSocialSummary(publicSents, unitShort, who);
         var socialDraft =
           '❤️ ' + title + '\n\n' +
-          '今天在' + unitShort + '有個讓人嘴角上揚的溫暖瞬間✨\n' +
-          cleanStory + '\n\n' +
-          '一起為認真生活的' + who + '與幕後神隊友按個讚打氣吧👏\n' +
+          '✨ 今日現場溫暖亮點：\n' +
+          socialCore + '\n\n' +
+          '一起為認真生活的' + who + '與幕後陪伴團隊按個讚打氣吧👏\n' +
           '#新竹天主教仁愛社會福利基金會 #' + unitShort + ' #用心陪伴用愛服務 #CRPD';
 
         appState.drafts = {
@@ -1517,21 +1688,125 @@
           center: cfg.centerName,
           author: author,
           who: who,
+          rawInput: rawStory,
           cleanStory: cleanStory,
           web: webDraft,
           quarterly: quarterlyDraft,
           social: socialDraft,
-          altText: altLine,
+          altText: altTextBlock,
           needsJoined: allNeedStr || '無額外器材需求（推薦收錄季度亮點故事）',
           sdgCode: sdgs.join('; '),
-          accountCode: accCode
+          accountCode: accCode,
+          engineUsed: 'offline_v2'
         };
 
+        if ($('resultEngineBadge')) {
+          $('resultEngineBadge').textContent = '✓ 完成！已自動清除雜訊、分離私密需求並排好三種文稿（本機強化版）';
+        }
         appState.activeResultTab = 'web';
         document.querySelectorAll('[data-rtab]').forEach(function (t) {
           t.classList.toggle('active', t.getAttribute('data-rtab') === 'web');
         });
         $('outEditor').value = appState.drafts.web;
+      }
+
+      /* 方案 A：真實 Gemini 2.5 Flash 語意改寫（支援機構 GAS 代理或個人 API Key） */
+      function buildGeminiPromptPayload() {
+        var d = appState.drafts;
+        var cfg = ORG_UNITS[appState.pillar];
+        return [
+          '你是新竹市天主教仁愛社會福利基金會的專業敘事與服務設計編輯，請嚴格遵守 CRPD 尊嚴敘事（不賣慘、不悲情、保護隱私）與政府無障礙 2.1 規範。',
+          '請將以下老師的原始輸入（可能是 2 句口語，或一篇 600 字長文）進行「真正的語意理解、去雜訊與分眾改寫」，並嚴格回傳 JSON 格式（不要加 markdown 圍欄）：',
+          '{',
+          '  "title": "溫暖吸睛、具生命力的文章標題（14~22字）",',
+          '  "web": "① 官網最新消息正式報導（220~350字，語句流暢有溫度；絕對不可出現缺經費/設備老舊/抱怨等內部私密需求；文末保留分隔線與無障礙2.1照片方位圖說及正確郵局劃撥帳號：' + cfg.accountText + '）",',
+          '  "quarterly": "② 《仁愛之聲》季刊專欄散文（250~380字，第一人稱陪伴者溫暖敘事視角，冠上【愛的服務】或【活動分享】或【愛的樂章】，文末署名：——' + d.center + d.unit + ' ' + d.author + '）",',
+          '  "social": "③ FB 臉書暖心短貼文（100~150字以內！精煉出 1~2 句感動金句與正向呼喚，附 3~4 個仁愛 Hashtag，絕不整篇照貼）",',
+          '  "altText": "符合無障礙 2.1 的方位化照片圖說（例如：圖一說明：教保員(左)陪伴服務對象(右)...；若原文已有圖1/圖2請保留精修）",',
+          '  "internalNeedSummary": "給內部主管／專資部／公事組的私密需求與 ESG 合作切入建議（把老師提到的缺經費／缺器材／桌高吃力／懷舊相片等需求，轉譯成具體可接球的行動或竹科企業 ESG 提案方向；若無需求請寫：無額外器材需求）"',
+          '}',
+          '',
+          '【單位】' + d.center + ' - ' + d.unit,
+          '【撰稿人】' + d.author + '｜【主角化名】' + d.who,
+          '【老師原始輸入故事】\n' + d.rawInput,
+          '【老師額外勾選或輸入的私下需求】\n' + d.needsJoined,
+          '【老師補充照片說明】\n' + (($('inpPhotoDesc').value || '').trim() || d.altText)
+        ].join('\n');
+      }
+
+      function applyAiResultJson(parsed) {
+        if (!parsed || !parsed.web) return false;
+        if (parsed.title) appState.drafts.title = parsed.title;
+        if (parsed.web) appState.drafts.web = parsed.web;
+        if (parsed.quarterly) appState.drafts.quarterly = parsed.quarterly;
+        if (parsed.social) appState.drafts.social = parsed.social;
+        if (parsed.altText) appState.drafts.altText = parsed.altText;
+        if (parsed.internalNeedSummary) appState.drafts.needsJoined = parsed.internalNeedSummary;
+        appState.drafts.engineUsed = 'gemini_2_5_flash';
+
+        $('outEditor').value = appState.drafts[appState.activeResultTab] || appState.drafts.web;
+        if ($('resultEngineBadge')) {
+          $('resultEngineBadge').textContent = '🤖 已由 Gemini 2.5 Flash AI 完成深度語意改寫（三版皆為獨立撰寫文體）';
+        }
+        showToast('✨ Gemini AI 深度語意改寫完成！可切換三個頁籤看看不同文體');
+        return true;
+      }
+
+      function extractJsonFromText(raw) {
+        var cleaned = String(raw || '').replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/, '').trim();
+        try { return JSON.parse(cleaned); } catch (e) {}
+        var s = cleaned.indexOf('{');
+        var eIdx = cleaned.lastIndexOf('}');
+        if (s !== -1 && eIdx > s) {
+          try { return JSON.parse(cleaned.slice(s, eIdx + 1)); } catch (e2) {}
+        }
+        return null;
+      }
+
+      function runAiSemanticRewrite(aiCfg) {
+        if ($('resultEngineBadge')) {
+          $('resultEngineBadge').textContent = '⏳ 正在呼叫 Gemini 2.5 Flash 進行深度語意改寫，請稍候 3～5 秒…';
+        }
+        var promptText = buildGeminiPromptPayload();
+
+        if (aiCfg.gasUrl) {
+          fetch(aiCfg.gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'rewrite', prompt: promptText })
+          }).then(function (r) { return r.json(); }).then(function (res) {
+            if (res && res.ok && res.result && applyAiResultJson(res.result)) return;
+            throw new Error((res && res.error) || 'GAS rewrite returned empty');
+          }).catch(function () {
+            if ($('resultEngineBadge')) {
+              $('resultEngineBadge').textContent = '✓ 已使用本機強化版排好文稿（機構 AI 代理目前離線或未回應）';
+            }
+          });
+          return;
+        }
+
+        if (aiCfg.apiKey) {
+          var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(aiCfg.apiKey);
+          fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: { temperature: 0.65, responseMimeType: 'application/json' }
+            })
+          }).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          }).then(function (data) {
+            var txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+            var parsed = extractJsonFromText(txt);
+            if (!applyAiResultJson(parsed)) throw new Error('Invalid JSON');
+          }).catch(function () {
+            if ($('resultEngineBadge')) {
+              $('resultEngineBadge').textContent = '✓ 已使用本機強化版排好文稿（Gemini 金鑰無效或無網路，已自動降級）';
+            }
+          });
+        }
       }
 
       document.querySelectorAll('[data-rtab]').forEach(function (tab) {
@@ -1747,6 +2022,7 @@
 
       /* 初始化 */
       loadSavedProfile();
+      refreshAiConfigUI();
       $('homeRecordCount').textContent = String(loadRecords().length);
       checkIncomingSupervisorReply();
     })();
