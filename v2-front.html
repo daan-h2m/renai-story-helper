@@ -897,7 +897,7 @@
           </button>
 
           <button type="button" class="big-action-btn" id="btnSavePolishedToCloud" style="justify-content:center;background:#ECFDF5;border:2.5px solid #059669;color:#065F46;min-height:56px;font-size:0.96rem;">
-            <span>☁️ 一鍵存回雲端試算表（寫入這張卡片那一列）</span>
+            <span>☁️ 另存潤飾故事回雲端（自動保留舊版・絕不覆寫）</span>
           </button>
 
           <button type="button" class="big-action-btn" id="btnCopyPersonalAiPrompt" style="justify-content:center;background:#EDF3F8;border:2px solid #234E6B;color:#234E6B;min-height:56px;font-size:0.95rem;">
@@ -2159,16 +2159,14 @@
           };
           var mapped = mapToOrg[unitId];
           if (mapped && typeof appState !== 'undefined') {
-            appState.centerKey = mapped.center;
-            document.querySelectorAll('[data-center]').forEach(function (btn) {
-              btn.classList.toggle('selected', btn.getAttribute('data-center') === mapped.center);
-            });
+            appState.pillar = mapped.center;
             populateUnits(mapped.unit);
           }
-          if (msg && $('inpStory')) {
-            $('inpStory').value = msg;
+          var cleanMsg = String(msg || '').replace(/^(✨\s*與「[^」]+」攜手完成！原事項：\s*)+/, '').trim();
+          if (cleanMsg && $('inpStory')) {
+            $('inpStory').value = cleanMsg;
             if ((status === 'yellow' || status === 'red') && $('inpCustomNeed')) {
-              $('inpCustomNeed').value = msg;
+              $('inpCustomNeed').value = cleanMsg;
             }
           }
           if (typeof updateTabletSummary === 'function') updateTabletSummary();
@@ -2199,7 +2197,8 @@
           var btn = $('btnSavePolishedToCloud');
           var origHtml = btn.innerHTML;
           btn.disabled = true;
-          btn.innerHTML = '<span>☁️ 正在寫入雲端試算表該筆卡片...</span>';
+          btn.innerHTML = '<span>☁️ 正在另存新版本至雲端（不覆寫舊版）...</span>';
+          var authorName = ($('inpAuthor') && $('inpAuthor').value.trim()) ? $('inpAuthor').value.trim() : '現場夥伴';
           fetch(syncUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2207,6 +2206,7 @@
               action: 'saveDraft',
               cardId: mapCardCtx.cardId || '',
               unitId: mapCardCtx.unitId || 'xida',
+              author: authorName,
               message: ($('inpStory') && $('inpStory').value) ? $('inpStory').value.trim().slice(0, 120) : polished.slice(0, 80),
               polishedText: polished
             })
@@ -2216,9 +2216,9 @@
               btn.disabled = false;
               btn.innerHTML = origHtml;
               if (data && data.ok) {
-                showToast('🎉 已寫入雲端試算表該張卡片的 I 欄（polishedText）！');
+                showToast('🎉 已自動另存新版本至雲端卡片與《故事版本庫》（舊版完整保留）！');
               } else {
-                showToast('⚠️ 試算表腳本尚未更新至支援 saveDraft 版本，請先更新部署一次！');
+                showToast('⚠️ 試算表腳本尚未更新至最新版本，請先更新部署一次！');
               }
             })
             .catch(function () {

@@ -1259,6 +1259,13 @@
             ? '<div class="catcher-chip">🤝 <span>' + escapeHtml(latestCatch.who) + ' 接球中</span></div>'
             : '';
 
+          const storyCount = (c.polishedText && c.polishedText.trim())
+            ? c.polishedText.trim().split('──────────').length
+            : 0;
+          const storyChipHtml = storyCount > 0
+            ? '<div class="catcher-chip" style="color:#C2410C;border-color:#FED7AA;background:#FFF7ED;">📄 <span>已存 ' + storyCount + ' 版故事</span></div>'
+            : '';
+
           return '<article class="pulse-card status-' + c.status + (updatedCardId === c.id ? ' just-updated' : '') + '" data-card-id="' + c.id + '">' +
             '<div>' +
               '<div class="card-top">' +
@@ -1270,7 +1277,7 @@
               '</div>' +
               '<p class="card-msg">' + escapeHtml(c.message) + '</p>' +
               '<div class="card-meta-row">' +
-                catcherHtml +
+                '<div style="display:flex;gap:5px;flex-wrap:wrap;min-width:0;">' + catcherHtml + storyChipHtml + '</div>' +
                 '<span class="card-time">' + escapeHtml(c.updatedAt || '') + '</span>' +
               '</div>' +
             '</div>' +
@@ -1319,7 +1326,7 @@
         const c = cards.find(function (item) { return item.id === cardId; });
         if (!c) return;
         const helper = c.catches && c.catches.length ? c.catches[0].who : '團隊夥伴';
-        const origMsg = c.message;
+        const origMsg = String(c.message || '').replace(/^(✨\s*與「[^」]+」攜手完成！原事項：\s*)+/, '').trim();
         c.status = 'green';
         c.message = '✨ 與「' + helper + '」攜手完成！原事項：' + origMsg;
         c.updatedAt = '剛剛';
@@ -1410,8 +1417,11 @@
         }
 
         const polishedHtml = (c.polishedText && c.polishedText.trim())
-          ? '<div class="section-label">📄 已存潤飾稿（同步於試算表）</div>' +
-            '<div style="background:#FFFDFD;border:1.5px solid #FED7AA;border-radius:14px;padding:12px;font-size:0.9rem;white-space:pre-wrap;color:#44403C;max-height:180px;overflow-y:auto;">' + escapeHtml(c.polishedText) + '</div>'
+          ? '<div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;">' +
+              '<div class="section-label" style="margin:0;">📄 已存潤飾故事（自動保留各版本）</div>' +
+              '<button type="button" id="copyPolishedBtn" class="qr-chip" style="font-size:12px;padding:4px 10px;">📋 複製故事</button>' +
+            '</div>' +
+            '<div style="background:#FFFDFD;border:1.5px solid #FED7AA;border-radius:14px;padding:12px;font-size:0.9rem;white-space:pre-wrap;color:#44403C;max-height:220px;overflow-y:auto;">' + escapeHtml(c.polishedText) + '</div>'
           : '';
 
         sheet.innerHTML =
@@ -1429,13 +1439,20 @@
           polishedHtml +
           catchesHtml +
           bodyAction +
-          '<button type="button" id="extendWriteBtn" class="quiet-btn" style="width:100%;margin-top:10px;border-color:#EA8928;color:#C2410C;background:#FFF7ED;">✍️ 延伸撰寫／修改完整故事稿</button>' +
+          '<button type="button" id="extendWriteBtn" class="quiet-btn" style="width:100%;margin-top:10px;border-color:#EA8928;color:#C2410C;background:#FFF7ED;">✍️ 新增一版完整故事稿（不覆蓋舊版）</button>' +
           '<div class="card-tools">' +
             '<button type="button" id="shareLineBtn" class="quiet-btn">💬 傳到 LINE</button>' +
             '<button type="button" id="copyAiBtn" class="quiet-btn">✨ 複製給 AI 潤稿</button>' +
           '</div>';
 
         document.getElementById('closeDetailBtn').addEventListener('click', closeDetail);
+
+        const copyPolishedBtn = document.getElementById('copyPolishedBtn');
+        if (copyPolishedBtn) {
+          copyPolishedBtn.addEventListener('click', function () {
+            copyText(c.polishedText, '已複製已存潤飾故事 📋');
+          });
+        }
 
         const clapBtn = document.getElementById('sheetClapBtn');
         if (clapBtn) clapBtn.addEventListener('click', function (e) { handleClap(c.id, e.clientX, e.clientY); });
