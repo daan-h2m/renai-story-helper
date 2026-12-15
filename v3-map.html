@@ -50,7 +50,7 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100dvh;
-      padding-bottom: 108px;
+      padding-bottom: 112px;
       font-size: calc(16px * var(--font-scale));
       line-height: 1.45;
     }
@@ -73,7 +73,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
@@ -98,7 +98,7 @@
 
     .brand-title {
       margin: 0;
-      font-size: calc(19px * var(--font-scale));
+      font-size: calc(18.5px * var(--font-scale));
       font-weight: 800;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -109,17 +109,18 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .icon-btn {
+      position: relative;
       border: 1px solid rgba(41, 37, 36, 0.12);
       background: var(--surface);
       color: var(--ink);
       height: 36px;
       min-width: 36px;
-      padding: 0 11px;
+      padding: 0 10px;
       border-radius: 999px;
       font-size: 14px;
       font-weight: 700;
@@ -127,6 +128,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
@@ -138,6 +140,20 @@
       background: var(--brand);
       color: #fff;
       border-color: var(--brand);
+    }
+
+    .icon-btn.synced {
+      background: #ECFDF5;
+      border-color: #34D399;
+      color: #059669;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #10B981;
+      display: inline-block;
     }
 
     /* Filter Pills */
@@ -215,7 +231,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 218px;
+      min-height: 226px;
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.35s ease, border-color 0.35s ease;
       overflow: hidden;
@@ -261,7 +277,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .unit-identity {
@@ -278,7 +294,7 @@
     }
 
     .unit-name {
-      font-size: calc(16px * var(--font-scale));
+      font-size: calc(15.5px * var(--font-scale));
       font-weight: 800;
       color: var(--ink);
       line-height: 1.2;
@@ -295,23 +311,40 @@
       gap: 4px;
     }
 
-    .status-green .light-badge {
+    .status-green .light-badge, .light-badge.green {
       background: var(--green-pill);
       color: var(--green-accent);
     }
-    .status-yellow .light-badge {
+    .status-yellow .light-badge, .light-badge.yellow {
       background: var(--yellow-pill);
       color: var(--yellow-accent);
     }
-    .status-red .light-badge {
+    .status-red .light-badge, .light-badge.red {
       background: var(--red-pill);
       color: var(--red-accent);
+    }
+
+    .mini-stack {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .mini-pill {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #57534E;
     }
 
     .card-msg {
       font-size: calc(14.5px * var(--font-scale));
       color: #44403C;
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -324,7 +357,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(41, 37, 36, 0.1);
       border-radius: 10px;
       padding: 5px 9px;
@@ -367,7 +400,7 @@
     }
 
     .btn-clap {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--green-accent);
       border: 1.5px solid rgba(5, 150, 105, 0.25);
     }
@@ -449,7 +482,7 @@
 
     .sheet {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 88dvh;
       overflow-y: auto;
       background: var(--surface);
@@ -500,24 +533,36 @@
       justify-content: center;
     }
 
+    .story-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .detail-box {
       border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 14px;
     }
     .detail-box.green { background: var(--green-bg); border: 1.5px solid var(--green-border); }
     .detail-box.yellow { background: var(--yellow-bg); border: 1.5px solid var(--yellow-border); }
     .detail-box.red { background: var(--red-bg); border: 1.5px solid var(--red-border); }
 
+    .detail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .detail-text {
-      font-size: calc(16.5px * var(--font-scale));
+      font-size: calc(15.5px * var(--font-scale));
       font-weight: 600;
       color: var(--ink);
-      margin: 8px 0 6px;
+      margin: 8px 0 8px;
     }
 
     .detail-time {
-      font-size: calc(12.5px * var(--font-scale));
+      font-size: calc(12px * var(--font-scale));
       color: var(--muted);
     }
 
@@ -607,7 +652,7 @@
       border: 1.5px solid #D6D3D1;
       border-radius: 14px;
       padding: 12px 14px;
-      font-size: calc(15.5px * var(--font-scale));
+      font-size: calc(15px * var(--font-scale));
       font-family: inherit;
       color: var(--ink);
       background: #fff;
@@ -619,17 +664,31 @@
       border-color: var(--brand);
     }
 
+    .privacy-note {
+      margin-top: 8px;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      color: #9A3412;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .primary-btn {
       width: 100%;
       border: none;
-      border-radius: 16px;
-      padding: 14px;
-      font-size: calc(16px * var(--font-scale));
+      border-radius: 15px;
+      padding: 13px;
+      font-size: calc(15.5px * var(--font-scale));
       font-weight: 800;
       color: #fff;
       background: var(--brand);
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -644,15 +703,15 @@
     .log-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 6px;
+      margin: 8px 0 10px;
     }
 
     .log-item {
-      background: #FAFAF9;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: calc(13.5px * var(--font-scale));
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: calc(13px * var(--font-scale));
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -664,28 +723,30 @@
       color: #0F766E;
     }
 
-    .quiet-tools {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed #E7E5E4;
+    .card-tools {
+      margin-top: 10px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
     .quiet-btn {
       flex: 1;
-      border: 1px solid #E7E5E4;
-      background: #FAFAF9;
+      border: 1px solid rgba(41, 37, 36, 0.12);
+      background: rgba(255, 255, 255, 0.85);
       color: #57534E;
-      border-radius: 12px;
-      padding: 10px 8px;
-      font-size: calc(13.5px * var(--font-scale));
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: calc(13px * var(--font-scale));
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
+    }
+
+    .sheet-footer-add {
+      margin-top: 14px;
     }
 
     /* Toast */
@@ -705,6 +766,9 @@
       transition: all 0.22s ease;
       z-index: 90;
       white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -735,8 +799,9 @@
         <h1 class="brand-title">仁愛服務溫度地圖</h1>
       </div>
       <div class="top-actions">
+        <button id="cloudBtn" class="icon-btn" type="button" aria-label="雲端共用">☁️</button>
         <button id="fontToggleBtn" class="icon-btn" type="button" aria-label="切換大字體">字+</button>
-        <button id="resetBtn" class="icon-btn" type="button" aria-label="重置示範">↺</button>
+        <button id="resetBtn" class="icon-btn" type="button" aria-label="重置">↺</button>
       </div>
     </div>
     <div id="filterBar" class="filter-bar" role="tablist" aria-label="燈號篩選"></div>
@@ -753,7 +818,7 @@
     </button>
   </div>
 
-  <!-- Detail & Catch Modal -->
+  <!-- Unit Cards & Catch Modal -->
   <div id="detailBackdrop" class="backdrop" role="dialog" aria-modal="true">
     <div id="detailSheet" class="sheet"></div>
   </div>
@@ -763,16 +828,32 @@
     <div id="addSheet" class="sheet"></div>
   </div>
 
+  <!-- Cloud Sync Modal -->
+  <div id="cloudBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div id="cloudSheet" class="sheet"></div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'renai_pulse_map_state_v1';
+      const CARDS_KEY = 'renai_pulse_cards_v2';
+      const SYNC_URL_KEY = 'renai_pulse_sync_url';
+      const STATUS_WEIGHT = { red: 3, yellow: 2, green: 1 };
+
+      const UNITS = [
+        { id: 'chenxi', name: '晨曦展藝組', emoji: '☀️' },
+        { id: 'xida', name: '西大據點', emoji: '🥚' },
+        { id: 'early', name: '早療中心', emoji: '🌱' },
+        { id: 'home', name: '愛心家園', emoji: '🏡' },
+        { id: 'public', name: '公事組', emoji: '📣' },
+        { id: 'resource', name: '專資部', emoji: '🛠️' }
+      ];
 
       const LIGHT_META = {
-        green: { dot: '🟢', label: '星光', pill: '🟢 星光', btnText: '亮點星光' },
-        yellow: { dot: '🟡', label: '找隊友', pill: '🟡 找隊友', btnText: '找神隊友' },
-        red: { dot: '🔴', label: '需支援', pill: '🔴 需支援', btnText: '現場需支援' }
+        green: { dot: '🟢', label: '星光', pill: '🟢 星光' },
+        yellow: { dot: '🟡', label: '找隊友', pill: '🟡 找隊友' },
+        red: { dot: '🔴', label: '需支援', pill: '🔴 需支援' }
       };
 
       const QUICK_CATCH_REPLIES = {
@@ -798,11 +879,10 @@
         ]
       };
 
-      const DEFAULT_UNITS = [
+      const DEFAULT_CARDS = [
         {
-          id: 'chenxi',
-          name: '晨曦展藝組',
-          emoji: '☀️',
+          id: 'seed_1',
+          unitId: 'chenxi',
           status: 'green',
           message: '阿傑今天主動舉手，帶大家完成了第一幅春天拼貼畫！',
           updatedAt: '剛剛',
@@ -810,9 +890,8 @@
           catches: []
         },
         {
-          id: 'xida',
-          name: '西大據點',
-          emoji: '🥚',
+          id: 'seed_2',
+          unitId: 'xida',
           status: 'yellow',
           message: '幸福手工蛋捲禮盒想串聯企業義賣，找神隊友一起聊聊！',
           updatedAt: '10 分鐘前',
@@ -820,9 +899,8 @@
           catches: []
         },
         {
-          id: 'early',
-          name: '早療中心',
-          emoji: '🌱',
+          id: 'seed_3',
+          unitId: 'early',
           status: 'green',
           message: '小宇第一次自己握緊湯匙吃完午飯，還對老師比了大拇指！',
           updatedAt: '25 分鐘前',
@@ -830,9 +908,8 @@
           catches: []
         },
         {
-          id: 'home',
-          name: '愛心家園',
-          emoji: '🏡',
+          id: 'seed_4',
+          unitId: 'home',
           status: 'red',
           message: '二樓無障礙斜坡止滑條翹起，需要儘快協助檢修！',
           updatedAt: '15 分鐘前',
@@ -840,9 +917,8 @@
           catches: []
         },
         {
-          id: 'public',
-          name: '公事組',
-          emoji: '📣',
+          id: 'seed_5',
+          unitId: 'public',
           status: 'yellow',
           message: '正在收集本週暖心花絮，歡迎各據點丟一句亮點給我們！',
           updatedAt: '40 分鐘前',
@@ -850,9 +926,8 @@
           catches: []
         },
         {
-          id: 'resource',
-          name: '專資部',
-          emoji: '🛠️',
+          id: 'seed_6',
+          unitId: 'resource',
           status: 'green',
           message: '新一批圖卡溝通輔具已整理好，各據點隨時可以來領用！',
           updatedAt: '1 小時前',
@@ -861,28 +936,64 @@
         }
       ];
 
-      let units = loadState();
+      let cards = loadLocalCards();
+      let syncUrl = initSyncUrl();
       let activeFilter = 'all';
       let openUnitId = null;
-      let catchMode = false;
+      let catchingCardId = null;
       let selectedCatcherUnit = '公事組';
       let addState = { unitId: 'xida', status: 'green', message: '' };
+      let syncTimer = null;
 
-      function loadState() {
+      function initSyncUrl() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length === 6) return parsed;
+          const params = new URLSearchParams(window.location.search);
+          const fromParam = params.get('sync');
+          if (fromParam && fromParam.indexOf('https://script.google.com/') === 0) {
+            localStorage.setItem(SYNC_URL_KEY, fromParam);
+            return fromParam;
           }
-        } catch (e) {}
-        return JSON.parse(JSON.stringify(DEFAULT_UNITS));
+          return localStorage.getItem(SYNC_URL_KEY) || '';
+        } catch (e) {
+          return '';
+        }
       }
 
-      function saveState() {
+      function loadLocalCards() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(units));
+          const raw = localStorage.getItem(CARDS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
         } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      }
+
+      function saveLocalCards() {
+        try {
+          localStorage.setItem(CARDS_KEY, JSON.stringify(cards));
+        } catch (e) {}
+      }
+
+      function getUnitById(id) {
+        return UNITS.find(function (u) { return u.id === id; }) || UNITS[0];
+      }
+
+      function getUnitCards(unitId) {
+        return cards
+          .filter(function (c) { return c.unitId === unitId; })
+          .sort(function (a, b) {
+            const diff = (STATUS_WEIGHT[b.status] || 0) - (STATUS_WEIGHT[a.status] || 0);
+            if (diff !== 0) return diff;
+            return String(b.id).localeCompare(String(a.id));
+          });
+      }
+
+      function getUnitStatus(unitId) {
+        const list = getUnitCards(unitId);
+        if (!list.length) return 'green';
+        return list[0].status;
       }
 
       function escapeHtml(str) {
@@ -900,7 +1011,7 @@
         clearTimeout(showToast._t);
         showToast._t = setTimeout(function () {
           el.classList.remove('show');
-        }, 2000);
+        }, 2200);
       }
 
       function burstParticles(emoji, x, y, count) {
@@ -921,12 +1032,83 @@
         }
       }
 
+      function updateCloudBtnUI() {
+        const btn = document.getElementById('cloudBtn');
+        if (syncUrl) {
+          btn.classList.add('synced');
+          btn.innerHTML = '☁️<span class="sync-dot"></span>';
+        } else {
+          btn.classList.remove('synced');
+          btn.textContent = '☁️';
+        }
+      }
+
+      function fetchCloudCards(silent) {
+        if (!syncUrl) return;
+        fetch(syncUrl + (syncUrl.indexOf('?') === -1 ? '?t=' : '&t=') + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data && data.ok && Array.isArray(data.cards)) {
+              if (data.cards.length > 0) {
+                cards = data.cards;
+                saveLocalCards();
+              }
+              renderAll();
+              if (!silent) showToast('☁️ 已同步最新雲端卡片');
+            }
+          })
+          .catch(function () {
+            if (!silent) showToast('雲端同步暫時失敗，先顯示本機畫面');
+          });
+      }
+
+      function postCloudAction(payload, onDone) {
+        if (!syncUrl) {
+          if (onDone) onDone();
+          return;
+        }
+        fetch(syncUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data && data.ok && Array.isArray(data.cards) && data.cards.length) {
+              cards = data.cards;
+              saveLocalCards();
+              renderAll();
+            }
+            if (onDone) onDone();
+          })
+          .catch(function () {
+            if (onDone) onDone();
+          });
+      }
+
+      function startAutoSync() {
+        if (syncTimer) clearInterval(syncTimer);
+        if (syncUrl) {
+          fetchCloudCards(true);
+          syncTimer = setInterval(function () {
+            fetchCloudCards(true);
+          }, 15000);
+        }
+      }
+
+      function renderAll(updatedUnitId) {
+        updateCloudBtnUI();
+        renderFilters();
+        renderGrid(updatedUnitId);
+        if (openUnitId) renderDetailSheet();
+      }
+
       function renderFilters() {
         const counts = {
-          all: units.length,
-          green: units.filter(function (u) { return u.status === 'green'; }).length,
-          yellow: units.filter(function (u) { return u.status === 'yellow'; }).length,
-          red: units.filter(function (u) { return u.status === 'red'; }).length
+          all: cards.length,
+          green: cards.filter(function (c) { return c.status === 'green'; }).length,
+          yellow: cards.filter(function (c) { return c.status === 'yellow'; }).length,
+          red: cards.filter(function (c) { return c.status === 'red'; }).length
         };
 
         const items = [
@@ -953,111 +1135,138 @@
         });
       }
 
-      function renderGrid(updatedId) {
+      function renderGrid(updatedUnitId) {
         const grid = document.getElementById('blockGrid');
-        const list = activeFilter === 'all'
-          ? units
-          : units.filter(function (u) { return u.status === activeFilter; });
+        const visibleUnits = UNITS.filter(function (u) {
+          if (activeFilter === 'all') return true;
+          return getUnitCards(u.id).some(function (c) { return c.status === activeFilter; });
+        });
 
-        grid.innerHTML = list.map(function (u) {
-          const meta = LIGHT_META[u.status];
-          const latestCatch = u.catches && u.catches.length ? u.catches[0] : null;
-          let actionHtml = '';
+        grid.innerHTML = visibleUnits.map(function (u) {
+          const unitCards = getUnitCards(u.id);
+          const filteredCards = activeFilter === 'all'
+            ? unitCards
+            : unitCards.filter(function (c) { return c.status === activeFilter; });
+          const topCard = filteredCards[0] || unitCards[0];
+          const blockStatus = topCard ? topCard.status : 'green';
+          const meta = LIGHT_META[blockStatus];
 
-          if (u.status === 'green') {
-            actionHtml = '<button type="button" class="btn-card btn-clap" data-action="clap" data-id="' + u.id + '">❤️ 拍拍手 <span>' + u.claps + '</span></button>';
-          } else if (latestCatch) {
-            actionHtml = '<button type="button" class="btn-card btn-flip-green" data-action="flip" data-id="' + u.id + '">✨ 轉回綠燈</button>';
-          } else if (u.status === 'yellow') {
-            actionHtml = '<button type="button" class="btn-card btn-catch-yellow" data-action="catch" data-id="' + u.id + '">🙋 我來接球</button>';
-          } else {
-            actionHtml = '<button type="button" class="btn-card btn-catch-red" data-action="catch" data-id="' + u.id + '">🙋 我來馳援</button>';
-          }
+          const rCnt = unitCards.filter(function (c) { return c.status === 'red'; }).length;
+          const yCnt = unitCards.filter(function (c) { return c.status === 'yellow'; }).length;
+          const gCnt = unitCards.filter(function (c) { return c.status === 'green'; }).length;
 
-          const catcherHtml = latestCatch
-            ? '<div class="catcher-chip">🤝 <span>' + escapeHtml(latestCatch.who) + ' 接球中</span></div>'
+          const miniStackHtml = unitCards.length > 1
+            ? '<div class="mini-stack">' +
+                (rCnt ? '<span class="mini-pill">🔴 ' + rCnt + '</span>' : '') +
+                (yCnt ? '<span class="mini-pill">🟡 ' + yCnt + '</span>' : '') +
+                (gCnt ? '<span class="mini-pill">🟢 ' + gCnt + '</span>' : '') +
+              '</div>'
             : '';
 
-          return '<article class="unit-card status-' + u.status + (updatedId === u.id ? ' just-updated' : '') + '" data-unit-id="' + u.id + '">' +
+          let catcherHtml = '';
+          let actionHtml = '';
+          let msgHtml = '<p class="card-msg">目前平穩順利，點一下可幫這裡點亮新星光！</p>';
+
+          if (topCard) {
+            msgHtml = '<p class="card-msg">' + escapeHtml(topCard.message) + '</p>';
+            const latestCatch = topCard.catches && topCard.catches.length ? topCard.catches[0] : null;
+            if (latestCatch) {
+              catcherHtml = '<div class="catcher-chip">🤝 <span>' + escapeHtml(latestCatch.who) + ' 接球中</span></div>';
+            }
+
+            if (topCard.status === 'green') {
+              actionHtml = '<button type="button" class="btn-card btn-clap" data-action="clap" data-card-id="' + topCard.id + '">❤️ 拍拍手 <span>' + topCard.claps + '</span></button>';
+            } else if (latestCatch) {
+              actionHtml = '<button type="button" class="btn-card btn-flip-green" data-action="flip" data-card-id="' + topCard.id + '">✨ 轉回綠燈</button>';
+            } else if (topCard.status === 'yellow') {
+              actionHtml = '<button type="button" class="btn-card btn-catch-yellow" data-action="catch" data-unit-id="' + u.id + '" data-card-id="' + topCard.id + '">🙋 我來接球</button>';
+            } else {
+              actionHtml = '<button type="button" class="btn-card btn-catch-red" data-action="catch" data-unit-id="' + u.id + '" data-card-id="' + topCard.id + '">🙋 我來馳援</button>';
+            }
+          }
+
+          const badgeText = unitCards.length > 1 ? (meta.dot + ' ' + unitCards.length + ' 則') : meta.pill;
+
+          return '<article class="unit-card status-' + blockStatus + (updatedUnitId === u.id ? ' just-updated' : '') + '" data-unit-id="' + u.id + '">' +
             '<div>' +
               '<div class="card-top">' +
                 '<div class="unit-identity">' +
                   '<span class="unit-emoji" aria-hidden="true">' + u.emoji + '</span>' +
                   '<div class="unit-name">' + escapeHtml(u.name) + '</div>' +
                 '</div>' +
-                '<span class="light-badge">' + meta.pill + '</span>' +
+                '<span class="light-badge">' + badgeText + '</span>' +
               '</div>' +
-              '<p class="card-msg">' + escapeHtml(u.message) + '</p>' +
+              miniStackHtml +
+              msgHtml +
               catcherHtml +
             '</div>' +
             '<div class="card-action-row">' + actionHtml + '</div>' +
           '</article>';
         }).join('');
 
-        grid.querySelectorAll('.unit-card').forEach(function (card) {
-          card.addEventListener('click', function () {
-            openDetail(card.getAttribute('data-unit-id'), false);
+        grid.querySelectorAll('.unit-card').forEach(function (cardEl) {
+          cardEl.addEventListener('click', function () {
+            openDetail(cardEl.getAttribute('data-unit-id'), null);
           });
         });
 
         grid.querySelectorAll('[data-action]').forEach(function (btn) {
           btn.addEventListener('click', function (e) {
             e.stopPropagation();
-            const id = btn.getAttribute('data-id');
             const act = btn.getAttribute('data-action');
+            const cid = btn.getAttribute('data-card-id');
+            const uid = btn.getAttribute('data-unit-id');
             const rect = btn.getBoundingClientRect();
             const cx = rect.left + rect.width / 2;
             const cy = rect.top;
 
             if (act === 'clap') {
-              handleClap(id, cx, cy);
+              handleClap(cid, cx, cy);
             } else if (act === 'catch') {
-              openDetail(id, true);
+              openDetail(uid, cid);
             } else if (act === 'flip') {
-              handleFlipToGreen(id, cx, cy);
+              handleFlipToGreen(cid, cx, cy);
             }
           });
         });
       }
 
-      function handleClap(unitId, x, y) {
-        const u = units.find(function (item) { return item.id === unitId; });
-        if (!u) return;
-        u.claps += 1;
-        saveState();
+      function handleClap(cardId, x, y) {
+        const c = cards.find(function (item) { return item.id === cardId; });
+        if (!c) return;
+        c.claps += 1;
+        saveLocalCards();
         burstParticles('❤️', x, y, 4);
-        renderGrid();
-        if (openUnitId === unitId) renderDetailSheet();
-        showToast('已送出拍拍手給 ' + u.name + ' ❤️');
+        renderAll();
+        showToast('已送出拍拍手 ❤️');
+        postCloudAction({ action: 'clap', cardId: cardId });
       }
 
-      function handleFlipToGreen(unitId, x, y) {
-        const u = units.find(function (item) { return item.id === unitId; });
-        if (!u) return;
-        const helper = u.catches && u.catches.length ? u.catches[0].who : '團隊夥伴';
-        u.status = 'green';
-        u.message = '✨ 與「' + helper + '」攜手完成！原事項已順利解決。';
-        u.updatedAt = '剛剛';
-        u.claps += 1;
-        u.catches = [];
-        saveState();
+      function handleFlipToGreen(cardId, x, y) {
+        const c = cards.find(function (item) { return item.id === cardId; });
+        if (!c) return;
+        const helper = c.catches && c.catches.length ? c.catches[0].who : '團隊夥伴';
+        const origMsg = c.message;
+        c.status = 'green';
+        c.message = '✨ 與「' + helper + '」攜手完成！原事項：' + origMsg;
+        c.updatedAt = '剛剛';
+        c.claps += 1;
+        c.catches = [];
+        saveLocalCards();
         burstParticles('🎉', x, y, 7);
         burstParticles('✨', x, y, 5);
-        renderFilters();
-        renderGrid(unitId);
-        closeDetail();
-        showToast(u.name + ' 已點亮綠燈 ✨');
+        renderAll(c.unitId);
+        showToast(getUnitById(c.unitId).name + ' 已翻回綠燈 ✨');
+        postCloudAction({ action: 'flip', cardId: cardId, helper: helper });
       }
 
-      function openDetail(unitId, startCatch) {
+      function openDetail(unitId, catchCardId) {
         openUnitId = unitId;
-        catchMode = !!startCatch;
-        const u = units.find(function (item) { return item.id === unitId; });
-        if (u) {
-          const otherUnit = units.find(function (item) { return item.id !== unitId; });
-          if (selectedCatcherUnit === u.name && otherUnit) {
-            selectedCatcherUnit = otherUnit.name;
-          }
+        catchingCardId = catchCardId || null;
+        const unit = getUnitById(unitId);
+        const other = UNITS.find(function (u) { return u.id !== unitId; });
+        if (selectedCatcherUnit === unit.name && other) {
+          selectedCatcherUnit = other.name;
         }
         renderDetailSheet();
         document.getElementById('detailBackdrop').classList.add('open');
@@ -1065,118 +1274,110 @@
 
       function closeDetail() {
         openUnitId = null;
-        catchMode = false;
+        catchingCardId = null;
         document.getElementById('detailBackdrop').classList.remove('open');
       }
 
       function renderDetailSheet() {
-        const u = units.find(function (item) { return item.id === openUnitId; });
-        if (!u) return;
-        const meta = LIGHT_META[u.status];
+        const u = getUnitById(openUnitId);
+        const list = getUnitCards(openUnitId);
         const sheet = document.getElementById('detailSheet');
-        const hasCatch = u.catches && u.catches.length > 0;
 
-        let mainActionHtml = '';
+        const cardsHtml = list.map(function (c) {
+          const meta = LIGHT_META[c.status];
+          const hasCatch = c.catches && c.catches.length > 0;
+          const isCatching = catchingCardId === c.id;
 
-        if (u.status === 'green') {
-          mainActionHtml =
-            '<button type="button" id="sheetClapBtn" class="primary-btn green">❤️ 送出拍拍手（' + u.claps + '）</button>' +
-            '<button type="button" id="sheetUpdateBtn" class="quiet-btn" style="width:100%;margin-top:8px;">🔄 幫 ' + escapeHtml(u.name) + ' 換一盞燈</button>';
-        } else if (catchMode) {
-          const unitChips = units.map(function (item) {
-            return '<button type="button" class="pick-chip ' + (selectedCatcherUnit === item.name ? 'selected' : '') + '" data-catcher="' + escapeHtml(item.name) + '">' +
-              item.emoji + ' ' + escapeHtml(item.name) +
-            '</button>';
-          }).join('');
+          const catchesHtml = hasCatch
+            ? '<div class="log-list">' +
+                c.catches.map(function (k) {
+                  return '<div class="log-item"><div><span class="log-who">🤝 ' + escapeHtml(k.who) + '</span>：' + escapeHtml(k.note) + '</div><span class="detail-time">' + escapeHtml(k.time) + '</span></div>';
+                }).join('') +
+              '</div>'
+            : '';
 
-          const qrs = (QUICK_CATCH_REPLIES[u.status] || QUICK_CATCH_REPLIES.yellow).map(function (txt) {
-            return '<button type="button" class="qr-chip" data-qr="' + escapeHtml(txt) + '">' + escapeHtml(txt) + '</button>';
-          }).join('');
+          let bodyAction = '';
+          if (c.status === 'green') {
+            bodyAction = '<button type="button" class="primary-btn green" data-sheet-clap="' + c.id + '">❤️ 送出拍拍手（' + c.claps + '）</button>';
+          } else if (isCatching) {
+            const unitChips = UNITS.map(function (item) {
+              return '<button type="button" class="pick-chip ' + (selectedCatcherUnit === item.name ? 'selected' : '') + '" data-catcher="' + escapeHtml(item.name) + '">' +
+                item.emoji + ' ' + escapeHtml(item.name) +
+              '</button>';
+            }).join('');
 
-          mainActionHtml =
-            '<div class="section-label">你是哪一個單位？</div>' +
-            '<div class="chip-grid">' + unitChips + '</div>' +
-            '<div class="section-label">留一句接球回應</div>' +
-            '<div class="quick-replies">' + qrs + '</div>' +
-            '<textarea id="catchNoteInput" class="text-input" rows="2" placeholder="寫一句暖心回應（可留白直接接球）"></textarea>' +
-            '<button type="button" id="confirmCatchBtn" class="primary-btn ' + (u.status === 'red' ? 'red' : 'amber') + '">🤝 確認接球！</button>';
-        } else {
-          if (hasCatch) {
-            mainActionHtml =
-              '<button type="button" id="sheetFlipBtn" class="primary-btn green">✨ 處理好了，翻回綠燈！</button>' +
-              '<button type="button" id="sheetMoreCatchBtn" class="quiet-btn" style="width:100%;margin-top:8px;">🙋 再加一位神隊友接球</button>';
+            const qrs = (QUICK_CATCH_REPLIES[c.status] || QUICK_CATCH_REPLIES.yellow).map(function (txt) {
+              return '<button type="button" class="qr-chip" data-qr="' + escapeHtml(txt) + '">' + escapeHtml(txt) + '</button>';
+            }).join('');
+
+            bodyAction =
+              '<div class="section-label">你是哪一個單位？</div>' +
+              '<div class="chip-grid">' + unitChips + '</div>' +
+              '<div class="section-label">留一句接球回應</div>' +
+              '<div class="quick-replies">' + qrs + '</div>' +
+              '<textarea id="catchNoteInput" class="text-input" rows="2" placeholder="寫一句暖心回應（可留白直接接球）"></textarea>' +
+              '<div class="privacy-note">🔒 請勿輸入個人敏感訊息與資訊</div>' +
+              '<button type="button" class="primary-btn ' + (c.status === 'red' ? 'red' : 'amber') + '" data-confirm-catch="' + c.id + '">🤝 確認接球！</button>';
+          } else if (hasCatch) {
+            bodyAction =
+              '<button type="button" class="primary-btn green" data-sheet-flip="' + c.id + '">✨ 處理好了，翻回綠燈！</button>' +
+              '<button type="button" class="quiet-btn" style="width:100%;margin-top:8px;" data-open-catch="' + c.id + '">🙋 再加一位神隊友接球</button>';
           } else {
-            mainActionHtml =
-              '<button type="button" id="sheetStartCatchBtn" class="primary-btn ' + (u.status === 'red' ? 'red' : 'amber') + '">' +
-              (u.status === 'red' ? '🙋 我來馳援接球' : '🙋 我來接球') +
+            bodyAction = '<button type="button" class="primary-btn ' + (c.status === 'red' ? 'red' : 'amber') + '" data-open-catch="' + c.id + '">' +
+              (c.status === 'red' ? '🙋 我來馳援接球' : '🙋 我來接球') +
               '</button>';
           }
-        }
 
-        const catchesHtml = hasCatch
-          ? '<div class="section-label">🤝 接球動態</div><div class="log-list">' +
-            u.catches.map(function (c) {
-              return '<div class="log-item"><div><span class="log-who">' + escapeHtml(c.who) + '</span>：' + escapeHtml(c.note) + '</div><span class="detail-time">' + escapeHtml(c.time) + '</span></div>';
-            }).join('') +
-            '</div>'
-          : '';
+          return '<div class="detail-box ' + c.status + '">' +
+            '<div class="detail-top">' +
+              '<span class="light-badge ' + c.status + '">' + meta.pill + '</span>' +
+              '<span class="detail-time">' + escapeHtml(c.updatedAt) + ' · ❤️ ' + c.claps + '</span>' +
+            '</div>' +
+            '<div class="detail-text">' + escapeHtml(c.message) + '</div>' +
+            catchesHtml +
+            bodyAction +
+            '<div class="card-tools">' +
+              '<button type="button" class="quiet-btn" data-line="' + c.id + '">💬 傳到 LINE</button>' +
+              '<button type="button" class="quiet-btn" data-ai="' + c.id + '">✨ 複製給 AI 潤稿</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
 
         sheet.innerHTML =
           '<div class="sheet-head">' +
-            '<div class="sheet-title"><span>' + u.emoji + '</span><span>' + escapeHtml(u.name) + '</span></div>' +
+            '<div class="sheet-title"><span>' + u.emoji + '</span><span>' + escapeHtml(u.name) + '（' + list.length + ' 則）</span></div>' +
             '<button type="button" id="closeDetailBtn" class="close-btn" aria-label="關閉">✕</button>' +
           '</div>' +
-          '<div class="detail-box ' + u.status + '">' +
-            '<span class="light-badge">' + meta.pill + '</span>' +
-            '<div class="detail-text">' + escapeHtml(u.message) + '</div>' +
-            '<div class="detail-time">更新於 ' + escapeHtml(u.updatedAt) + ' · ❤️ ' + u.claps + '</div>' +
-          '</div>' +
-          catchesHtml +
-          mainActionHtml +
-          '<div class="quiet-tools">' +
-            '<button type="button" id="shareLineBtn" class="quiet-btn">💬 傳到 LINE</button>' +
-            '<button type="button" id="copyAiBtn" class="quiet-btn">✨ 複製給 AI 潤稿</button>' +
+          '<div class="story-stack">' + cardsHtml + '</div>' +
+          '<div class="sheet-footer-add">' +
+            '<button type="button" id="addForUnitBtn" class="primary-btn">＋ 幫 ' + escapeHtml(u.name) + ' 再點一盞燈</button>' +
           '</div>';
 
         document.getElementById('closeDetailBtn').addEventListener('click', closeDetail);
+        document.getElementById('addForUnitBtn').addEventListener('click', function () {
+          const uid = openUnitId;
+          closeDetail();
+          openAddModal(uid);
+        });
 
-        const clapBtn = document.getElementById('sheetClapBtn');
-        if (clapBtn) {
-          clapBtn.addEventListener('click', function (e) {
-            handleClap(u.id, e.clientX, e.clientY);
+        sheet.querySelectorAll('[data-sheet-clap]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            handleClap(btn.getAttribute('data-sheet-clap'), e.clientX, e.clientY);
           });
-        }
+        });
 
-        const updateBtn = document.getElementById('sheetUpdateBtn');
-        if (updateBtn) {
-          updateBtn.addEventListener('click', function () {
-            closeDetail();
-            openAddModal(u.id);
-          });
-        }
-
-        const startCatchBtn = document.getElementById('sheetStartCatchBtn');
-        if (startCatchBtn) {
-          startCatchBtn.addEventListener('click', function () {
-            catchMode = true;
+        sheet.querySelectorAll('[data-open-catch]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            catchingCardId = btn.getAttribute('data-open-catch');
             renderDetailSheet();
           });
-        }
+        });
 
-        const moreCatchBtn = document.getElementById('sheetMoreCatchBtn');
-        if (moreCatchBtn) {
-          moreCatchBtn.addEventListener('click', function () {
-            catchMode = true;
-            renderDetailSheet();
+        sheet.querySelectorAll('[data-sheet-flip]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            handleFlipToGreen(btn.getAttribute('data-sheet-flip'), e.clientX, e.clientY);
           });
-        }
-
-        const flipBtn = document.getElementById('sheetFlipBtn');
-        if (flipBtn) {
-          flipBtn.addEventListener('click', function (e) {
-            handleFlipToGreen(u.id, e.clientX, e.clientY);
-          });
-        }
+        });
 
         sheet.querySelectorAll('[data-catcher]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -1194,43 +1395,56 @@
           });
         });
 
-        const confirmBtn = document.getElementById('confirmCatchBtn');
-        if (confirmBtn) {
-          confirmBtn.addEventListener('click', function (e) {
+        sheet.querySelectorAll('[data-confirm-catch]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            const cid = btn.getAttribute('data-confirm-catch');
+            const c = cards.find(function (item) { return item.id === cid; });
+            if (!c) return;
             const inp = document.getElementById('catchNoteInput');
             const note = (inp && inp.value.trim()) ? inp.value.trim() : '這球我來接，馬上協助！';
-            u.catches.unshift({
+            c.catches.unshift({
               who: selectedCatcherUnit,
               note: note,
               time: '剛剛'
             });
-            saveState();
+            saveLocalCards();
             burstParticles('🤝', e.clientX, e.clientY, 6);
-            catchMode = false;
-            renderGrid(u.id);
-            renderDetailSheet();
+            catchingCardId = null;
+            renderAll(c.unitId);
             showToast(selectedCatcherUnit + ' 已接球 🤝');
+            postCloudAction({ action: 'catch', cardId: cid, who: selectedCatcherUnit, note: note });
           });
-        }
-
-        document.getElementById('shareLineBtn').addEventListener('click', function () {
-          const catchLine = u.catches && u.catches.length
-            ? '\n🤝 接球夥伴：' + u.catches[0].who + '（' + u.catches[0].note + '）'
-            : '';
-          const text = '【仁愛服務溫度地圖】\n' +
-            u.emoji + ' ' + u.name + '｜' + meta.pill + '\n' +
-            u.message + catchLine;
-          window.open('https://line.me/R/msg/text/?' + encodeURIComponent(text), '_blank');
         });
 
-        document.getElementById('copyAiBtn').addEventListener('click', function () {
-          const prompt = [
-            '請以財團法人新竹市天主教仁愛社會福利基金會的溫暖、尊重生命與 CRPD 自主精神，幫我把以下現場紀錄潤飾成一篇適合官網或粉專的簡短溫暖貼文（約 150 字，並附上 1 句照片圖說）：',
-            '',
-            '單位：' + u.name,
-            '內容：' + u.message
-          ].join('\n');
-          copyText(prompt, '已複製！直接貼給你的 AI 即可 ✨');
+        sheet.querySelectorAll('[data-line]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const c = cards.find(function (item) { return item.id === btn.getAttribute('data-line'); });
+            if (!c) return;
+            const unit = getUnitById(c.unitId);
+            const meta = LIGHT_META[c.status];
+            const catchLine = c.catches && c.catches.length
+              ? '\n🤝 接球夥伴：' + c.catches[0].who + '（' + c.catches[0].note + '）'
+              : '';
+            const text = '【仁愛服務溫度地圖】\n' +
+              unit.emoji + ' ' + unit.name + '｜' + meta.pill + '\n' +
+              c.message + catchLine;
+            window.open('https://line.me/R/msg/text/?' + encodeURIComponent(text), '_blank');
+          });
+        });
+
+        sheet.querySelectorAll('[data-ai]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const c = cards.find(function (item) { return item.id === btn.getAttribute('data-ai'); });
+            if (!c) return;
+            const unit = getUnitById(c.unitId);
+            const prompt = [
+              '請以財團法人新竹市天主教仁愛社會福利基金會的溫暖、尊重生命與 CRPD 自主精神，幫我把以下現場紀錄潤飾成一篇適合官網或粉專的簡短溫暖貼文（約 150 字，並附上 1 句照片圖說）：',
+              '',
+              '單位：' + unit.name,
+              '內容：' + c.message
+            ].join('\n');
+            copyText(prompt, '已複製！直接貼給你的 AI 即可 ✨');
+          });
         });
       }
 
@@ -1250,7 +1464,7 @@
 
       function renderAddSheet() {
         const sheet = document.getElementById('addSheet');
-        const unitChips = units.map(function (u) {
+        const unitChips = UNITS.map(function (u) {
           return '<button type="button" class="pick-chip ' + (addState.unitId === u.id ? 'selected' : '') + '" data-add-unit="' + u.id + '">' +
             u.emoji + ' ' + escapeHtml(u.name) +
           '</button>';
@@ -1262,7 +1476,7 @@
 
         sheet.innerHTML =
           '<div class="sheet-head">' +
-            '<div class="sheet-title">✨ 點亮一盞燈</div>' +
+            '<div class="sheet-title">✨ 點亮一盞新燈</div>' +
             '<button type="button" id="closeAddBtn" class="close-btn" aria-label="關閉">✕</button>' +
           '</div>' +
           '<div class="section-label">1. 哪一個據點／組別？</div>' +
@@ -1276,6 +1490,7 @@
           '<div class="section-label">3. 寫一句話</div>' +
           '<div class="quick-replies">' + ideas + '</div>' +
           '<textarea id="addMsgInput" class="text-input" rows="3" placeholder="用一句話分享今天發生的小事或需求...">' + escapeHtml(addState.message) + '</textarea>' +
+          '<div class="privacy-note">🔒 請勿輸入個人敏感訊息與資訊（真實姓名、病歷、電話等）</div>' +
           '<button type="button" id="submitAddBtn" class="primary-btn">點亮地圖 ✨</button>';
 
         document.getElementById('closeAddBtn').addEventListener('click', closeAddModal);
@@ -1315,21 +1530,102 @@
             if (inp) inp.focus();
             return;
           }
-          const u = units.find(function (item) { return item.id === addState.unitId; });
-          if (!u) return;
-          u.status = addState.status;
-          u.message = msg;
-          u.updatedAt = '剛剛';
-          u.catches = [];
-          if (addState.status === 'green') u.claps = Math.max(u.claps, 1);
-          saveState();
+          const newCard = {
+            id: 'card_' + Date.now(),
+            unitId: addState.unitId,
+            status: addState.status,
+            message: msg,
+            updatedAt: '剛剛',
+            claps: addState.status === 'green' ? 1 : 0,
+            catches: []
+          };
+          cards.unshift(newCard);
+          saveLocalCards();
           activeFilter = 'all';
-          renderFilters();
-          renderGrid(u.id);
+          renderAll(addState.unitId);
           closeAddModal();
           burstParticles(LIGHT_META[addState.status].dot, e.clientX, e.clientY, 6);
-          showToast(u.name + ' 已亮起 ' + LIGHT_META[addState.status].pill);
+          showToast(getUnitById(addState.unitId).name + ' 新增一盞 ' + LIGHT_META[addState.status].pill);
+          postCloudAction({
+            action: 'add',
+            unitId: addState.unitId,
+            status: addState.status,
+            message: msg
+          });
         });
+      }
+
+      function openCloudModal() {
+        const sheet = document.getElementById('cloudSheet');
+        const shareLink = syncUrl
+          ? window.location.origin + window.location.pathname + '?sync=' + encodeURIComponent(syncUrl)
+          : '';
+
+        sheet.innerHTML =
+          '<div class="sheet-head">' +
+            '<div class="sheet-title">☁️ 雲端多裝置共用</div>' +
+            '<button type="button" id="closeCloudBtn" class="close-btn" aria-label="關閉">✕</button>' +
+          '</div>' +
+          '<div class="privacy-note">🔒 共用資料表存於你的 Google 雲端硬碟，請勿輸入個人敏感訊息與資訊</div>' +
+          '<div class="section-label">Google Apps Script 同步網址</div>' +
+          '<input id="syncUrlInput" type="url" class="text-input" value="' + escapeHtml(syncUrl) + '" placeholder="https://script.google.com/macros/s/.../exec" />' +
+          '<button type="button" id="saveSyncBtn" class="primary-btn green">☁️ 儲存並立即同步</button>' +
+          (syncUrl
+            ? '<button type="button" id="copyShareLinkBtn" class="primary-btn">🔗 複製多裝置共用網址（傳到 LINE）</button>' +
+              '<div class="card-tools" style="margin-top:10px;">' +
+                '<button type="button" id="manualRefreshBtn" class="quiet-btn">🔄 立即更新</button>' +
+                '<button type="button" id="clearSyncBtn" class="quiet-btn">中斷連線</button>' +
+              '</div>'
+            : '');
+
+        document.getElementById('closeCloudBtn').addEventListener('click', closeCloudModal);
+
+        document.getElementById('saveSyncBtn').addEventListener('click', function () {
+          const val = (document.getElementById('syncUrlInput').value || '').trim();
+          if (!val || val.indexOf('https://script.google.com/') !== 0) {
+            showToast('請貼上正確的 https://script.google.com/... 網址');
+            return;
+          }
+          syncUrl = val;
+          try { localStorage.setItem(SYNC_URL_KEY, syncUrl); } catch (e) {}
+          updateCloudBtnUI();
+          startAutoSync();
+          fetchCloudCards(false);
+          openCloudModal();
+        });
+
+        const copyBtn = document.getElementById('copyShareLinkBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            copyText(shareLink, '已複製共用網址！貼到 LINE 即可多裝置同步 🔗');
+          });
+        }
+
+        const refreshBtn = document.getElementById('manualRefreshBtn');
+        if (refreshBtn) {
+          refreshBtn.addEventListener('click', function () {
+            fetchCloudCards(false);
+            closeCloudModal();
+          });
+        }
+
+        const clearBtn = document.getElementById('clearSyncBtn');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            syncUrl = '';
+            try { localStorage.removeItem(SYNC_URL_KEY); } catch (e) {}
+            if (syncTimer) clearInterval(syncTimer);
+            updateCloudBtnUI();
+            closeCloudModal();
+            showToast('已切回單機模式');
+          });
+        }
+
+        document.getElementById('cloudBackdrop').classList.add('open');
+      }
+
+      function closeCloudModal() {
+        document.getElementById('cloudBackdrop').classList.remove('open');
       }
 
       function copyText(text, successMsg) {
@@ -1365,6 +1661,10 @@
         openAddModal();
       });
 
+      document.getElementById('cloudBtn').addEventListener('click', function () {
+        openCloudModal();
+      });
+
       document.getElementById('fontToggleBtn').addEventListener('click', function () {
         const isLarge = document.body.classList.toggle('large-text');
         this.classList.toggle('active', isLarge);
@@ -1372,12 +1672,15 @@
       });
 
       document.getElementById('resetBtn').addEventListener('click', function () {
-        if (confirm('要恢復初始示範燈號嗎？')) {
-          units = JSON.parse(JSON.stringify(DEFAULT_UNITS));
-          saveState();
+        if (syncUrl) {
+          fetchCloudCards(false);
+          return;
+        }
+        if (confirm('要恢復初始示範卡片嗎？')) {
+          cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+          saveLocalCards();
           activeFilter = 'all';
-          renderFilters();
-          renderGrid();
+          renderAll();
           showToast('已恢復初始示範地圖');
         }
       });
@@ -1390,9 +1693,13 @@
         if (e.target === this) closeAddModal();
       });
 
+      document.getElementById('cloudBackdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeCloudModal();
+      });
+
       // Init
-      renderFilters();
-      renderGrid();
+      renderAll();
+      startAutoSync();
     })();
   </script>
 </body>
