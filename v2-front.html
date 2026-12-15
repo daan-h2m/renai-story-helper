@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>仁愛故事好幫手｜手機平板無障礙離線版（支援 LINE 點開收信接球）</title>
+  <meta name="description" content="財團法人新竹市天主教仁愛社會福利基金會：一頁一步驟大字無障礙故事與現場需求好幫手，支援 LINE 跨手機點開收信接球與離線存檔。" />
+  <style>
+    :root {
+      --ra-bg-page: #FDF6F7;
+      --ra-bg-card: #FFFFFF;
+      --ra-bg-blush: #FCEEEF;
+      --ra-bg-amber: #FFF5EA;
+      --ra-bg-green: #EAF6F0;
+
+      --ra-rose-primary: #A62648;
+      --ra-rose-hover: #8A1D3B;
+      --ra-rose-border: #E598AC;
+      --ra-rose-soft: #F9DFE5;
+
+      --ra-amber-strong: #8F4700;
+      --ra-amber-accent: #E07A16;
+      --ra-amber-border: #EDA968;
+
+      --ra-green-strong: #1B633E;
+      --ra-green-border: #7FC49F;
+      --line-green: #06C755;
+      --line-green-dark: #05A847;
+
+      --ra-ink-main: #1F1719;
+      --ra-ink-sub: #4A3B3E;
+      --ra-line-input: #7A666B;
+      --ra-line-card: #E6CDD3;
+
+      --base-size: 18px;
+      --font-ui: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 20px;
+      --radius-btn: 14px;
+      --radius-input: 12px;
+      --shadow-soft: 0 4px 18px rgba(138, 29, 59, 0.07);
+    }
+
+    html[data-font="normal"] { --base-size: 18px; }
+    html[data-font="large"]  { --base-size: 20.5px; }
+    html[data-font="xlarge"] { --base-size: 23px; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--ra-bg-page);
+      color: var(--ra-ink-main);
+      font-family: var(--font-ui);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 1rem;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid var(--ra-amber-accent);
+      outline-offset: 3px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* 精簡版手機頂部列 (解決小螢幕佔高度問題，保持大按鈕好按) */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--ra-rose-border);
+      padding: 8px 12px;
+      box-shadow: 0 2px 10px rgba(166, 38, 72, 0.06);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .renai-emblem {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .brand-org {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ra-amber-strong);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ra-rose-primary);
+      line-height: 1.2;
+    }
+
+    .font-switcher {
+      display: inline-flex;
+      background: var(--ra-bg-blush);
+      border: 1.5px solid var(--ra-rose-border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .font-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ra-ink-sub);
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .font-btn.active {
+      background: var(--ra-rose-primary);
+      color: #FFFFFF;
+    }
+
+    .mode-pill {
+      border: 1.5px solid var(--ra-line-input);
+      background: #FFFFFF;
+      color: var(--ra-ink-main);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .mode-pill.active {
+      background: var(--ra-ink-main);
+      border-color: var(--ra-ink-main);
+      color: #FFFFFF;
+    }
+
+    .app-stage {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px 15px 104px;
+    }
+
+    @media (min-width: 920px) {
+      .app-stage.tablet-split {
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+        align-items: start;
+      }
+    }
+
+    .progress-bar-wrap {
+      background: #FFFFFF;
+      border: 2px solid var(--ra-line-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ra-rose-primary);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .progress-seg {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--ra-rose-soft);
+    }
+
+    .progress-seg.filled {
+      background: var(--ra-rose-primary);
+    }
+
+    .screen-card {
+      background: var(--ra-bg-card);
+      border: 2px solid var(--ra-rose-border);
+      border-radius: var(--radius-card);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .screen-title {
+      margin: 0 0 8px;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--ra-ink-main);
+      line-height: 1.38;
+    }
+
+    .screen-lead {
+      margin: 0 0 16px;
+      font-size: 0.95rem;
+      color: var(--ra-ink-sub);
+      line-height: 1.6;
+    }
+
+    .welcome-hero {
+      background: linear-gradient(180deg, #FFF7F8 0%, #FCEEEF 100%);
+      border: 2px solid var(--ra-rose-border);
+      border-radius: var(--radius-card);
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .offline-badge {
+      display: inline-block;
+      background: var(--ra-bg-green);
+      color: var(--ra-green-strong);
+      border: 1.5px solid var(--ra-green-border);
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .big-action-btn {
+      width: 100%;
+      min-height: 60px;
+      border-radius: var(--radius-btn);
+      border: 2px solid transparent;
+      padding: 13px 16px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: left;
+      transition: transform 120ms ease, background 150ms ease;
+    }
+
+    .big-action-btn:active { transform: scale(0.985); }
+
+    .btn-rose {
+      background: var(--ra-rose-primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(166, 38, 72, 0.22);
+    }
+    .btn-rose:hover { background: var(--ra-rose-hover); }
+
+    .btn-line {
+      background: var(--line-green);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(6, 199, 85, 0.24);
+      justify-content: center;
+      text-align: center;
+    }
+    .btn-line:hover { background: var(--line-green-dark); }
+
+    .btn-white {
+      background: #FFFFFF;
+      border-color: var(--ra-ink-main);
+      color: var(--ra-ink-main);
+      justify-content: center;
+      text-align: center;
+    }
+
+    .btn-green {
+      background: var(--ra-green-strong);
+      color: #FFFFFF;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .btn-amber-soft {
+      background: var(--ra-bg-amber);
+      border-color: var(--ra-amber-border);
+      color: var(--ra-amber-strong);
+      justify-content: center;
+      text-align: center;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 58px;
+      border: 2px solid var(--ra-line-input);
+      background: #FFFFFF;
+      border-radius: var(--radius-btn);
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .choice-btn strong { display: block; font-size: 1rem; color: var(--ra-ink-main); }
+    .choice-btn span { display: block; font-size: 0.83rem; color: var(--ra-ink-sub); margin-top: 2px; }
+
+    .choice-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--ra-line-input);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+      color: transparent;
+    }
+
+    .choice-btn.selected {
+      background: var(--ra-bg-blush);
+      border-color: var(--ra-rose-primary);
+      border-width: 2.5px;
+    }
+    .choice-btn.selected strong { color: var(--ra-rose-primary); }
+    .choice-btn.selected .choice-check {
+      background: var(--ra-rose-primary);
+      border-color: var(--ra-rose-primary);
+      color: #FFFFFF;
+    }
+
+    .form-block { margin-bottom: 15px; }
+    .form-label { display: block; font-size: 0.96rem; font-weight: 800; color: var(--ra-ink-main); margin-bottom: 6px; }
+    .form-help { display: block; font-size: 0.83rem; color: var(--ra-ink-sub); margin-bottom: 8px; }
+
+    .a11y-input, .a11y-select, .a11y-textarea {
+      width: 100%;
+      border: 2px solid var(--ra-line-input);
+      background: #FFFFFF;
+      border-radius: var(--radius-input);
+      padding: 12px 14px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ra-ink-main);
+    }
+
+    .a11y-select { min-height: 54px; font-weight: 700; }
+    .a11y-textarea { min-height: 145px; resize: vertical; }
+
+    .a11y-input:focus, .a11y-select:focus, .a11y-textarea:focus {
+      border-color: var(--ra-rose-primary);
+      background: #FFFCFD;
+    }
+
+    .voice-big-btn {
+      width: 100%;
+      min-height: 52px;
+      border: 2px dashed var(--ra-rose-primary);
+      background: var(--ra-bg-blush);
+      color: var(--ra-rose-primary);
+      border-radius: var(--radius-btn);
+      padding: 10px 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .voice-big-btn.recording {
+      background: #B81D13;
+      border-style: solid;
+      border-color: #B81D13;
+      color: #FFFFFF;
+    }
+
+    .helper-prompts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .prompt-pill {
+      border: 1.5px solid var(--ra-rose-border);
+      background: var(--ra-bg-blush);
+      color: var(--ra-ink-main);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .wizard-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 2px solid var(--ra-bg-blush);
+    }
+
+    .result-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 460px) {
+      .result-tabs { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .res-tab {
+      min-height: 48px;
+      border: 2px solid var(--ra-line-input);
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 7px 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .res-tab.active {
+      background: var(--ra-rose-primary);
+      border-color: var(--ra-rose-primary);
+      color: #FFFFFF;
+    }
+
+    .tablet-preview-pane { display: none; }
+    @media (min-width: 920px) {
+      .app-stage.tablet-split .tablet-preview-pane {
+        display: block;
+        position: sticky;
+        top: 76px;
+      }
+    }
+
+    .reply-card {
+      background: #FFFFFF;
+      border: 2px solid var(--ra-line-card);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .status-banner {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .status-ok { background: var(--ra-bg-green); color: var(--ra-green-strong); border: 1.5px solid var(--ra-green-border); }
+    .status-wait { background: var(--ra-bg-amber); color: var(--ra-amber-strong); border: 1.5px solid var(--ra-amber-border); }
+
+    .letter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--ra-line-card);
+    }
+
+    .letter-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* 💌 點開收信禮盒彈跳視窗 (Incoming Supervisor Reply Envelope Modal) */
+    .envelope-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 23, 25, 0.58);
+      z-index: 85;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .envelope-modal {
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      border: 3.5px solid var(--ra-rose-primary);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Figma 畫布總覽 */
+    .figma-canvas-view {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 50px;
+    }
+    .figma-board { background: #E5E0E2; border: 2px solid #C8BFC2; border-radius: 20px; padding: 18px; overflow-x: auto; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .swatch-box { background: #FFFFFF; border-radius: 12px; padding: 10px; border: 1px solid rgba(0,0,0,0.1); font-size: 0.8rem; }
+    .swatch-color { height: 42px; border-radius: 8px; margin-bottom: 6px; border: 1px solid rgba(0,0,0,0.08); }
+    .frames-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .mini-frame { background: #FDF6F7; border: 3px solid #2C2225; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 7px; cursor: pointer; }
+    .mini-frame-tag { font-size: 0.74rem; font-weight: 800; color: var(--ra-rose-primary); background: var(--ra-bg-blush); padding: 3px 9px; border-radius: 999px; align-self: flex-start; }
+
+    .a11y-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ra-ink-main);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      z-index: 95;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+      text-align: center;
+      max-width: 92vw;
+    }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="仁愛故事好幫手｜手機・平板無障礙離線版（支援LINE點開收信接球）" />
+  <meta property="og:description" content="老師辛苦了！3步驟用說的或打字排好官網稿與季刊稿，還能一鍵寄出接球信給主管點開收信回覆！" />
+  <meta property="og:url" content="https://daan-h2m.github.io/renai-story-helper/" />
+  <meta property="og:image" content="https://daan-h2m.github.io/renai-story-helper/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#A62648" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="仁愛故事好幫手" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body>
+  <!-- 精簡高對比頂部列：左 Logo、右三段字級放大 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <button type="button" class="brand-lockup" id="btnHomeLogo" aria-label="回到首頁">
+        <svg class="renai-emblem" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="16" y="3" width="16" height="42" rx="4" fill="#EA8928" />
+          <rect x="3" y="16" width="42" height="16" rx="4" fill="#EA8928" />
+          <rect x="13" y="13" width="22" height="22" rx="5" fill="#FFFFFF" />
+          <path d="M24 32.5C24 32.5 15.5 26.8 15.5 21.2C15.5 18.4 17.7 16.5 20.2 16.5C21.9 16.5 23.3 17.4 24 18.7C24.7 17.4 26.1 16.5 27.8 16.5C30.3 16.5 32.5 18.4 32.5 21.2C32.5 26.8 24 32.5 24 32.5Z" fill="#C23E62" />
+        </svg>
+        <div style="min-width:0;">
+          <span class="brand-org">新竹市天主教仁愛社會福利基金會</span>
+          <span class="brand-name">仁愛故事好幫手 <small style="font-size:0.68em;background:#FCEEEF;border:1px solid #E598AC;padding:1px 7px;border-radius:999px;vertical-align:middle;">V2 測試</small></span>
+        </div>
+      </button>
+
+      <div class="font-switcher" role="group" aria-label="調整字體大小">
+        <button type="button" class="font-btn active" data-fsize="normal">標準</button>
+        <button type="button" class="font-btn" data-fsize="large">大字</button>
+        <button type="button" class="font-btn" data-fsize="xlarge">特大</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 模式一：手機／平板實際操作介面 ================= -->
+  <main class="app-stage tablet-split" id="interactiveStage">
+    <div id="wizardColumn">
+
+      <!-- 【畫面 0：溫暖首頁】 -->
+      <section id="screenHome">
+        <div class="welcome-hero">
+          <span class="offline-badge">✨ V2 升級測試：基礎整稿 ＋ 一鍵帶去個人 Gemini/ChatGPT ＋ LINE 丟球</span>
+          <h1 class="screen-title" style="margin-bottom:8px;">老師、夥伴辛苦了 ❤️</h1>
+          <p class="screen-lead" style="margin-bottom:0;color:var(--ra-ink-main);">
+            像平常聊天一樣<strong>打幾句話（或按麥克風用說的）</strong>，自動幫您排好<strong>「官網最新消息稿」</strong>與<strong>「仁愛之聲季刊稿」</strong>，還能一鍵寄出<strong>「接球信」</strong>給主管！
+          </p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <button type="button" class="big-action-btn btn-rose" id="btnStartNew">
+            <span style="font-size:1.5rem;">✍️</span>
+            <div>
+              <div>開始記下今天的故事</div>
+              <div style="font-size:0.8rem;font-weight:500;opacity:0.92;">只要 3 個簡單步驟，隨時可修改</div>
+            </div>
+          </button>
+
+          <button type="button" class="big-action-btn btn-white" id="btnOpenReplies" style="justify-content:flex-start;text-align:left;">
+            <span style="font-size:1.5rem;">📬</span>
+            <div style="flex:1;">
+              <div>查看紀錄簿 ＆ 寄接球信／看回覆</div>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--ra-green-strong);">目前有 <span id="homeRecordCount">3</span> 筆紀錄（可寄信給主管接球）</div>
+            </div>
+          </button>
+        </div>
+
+        <div style="margin-top:16px;padding:13px 15px;background:#FFFFFF;border:1.5px solid var(--ra-line-card);border-radius:16px;font-size:0.86rem;color:var(--ra-ink-sub);">
+          <strong style="color:var(--ra-rose-primary);display:block;margin-bottom:4px;">📨 全新體驗：「LINE 點開收信」跨手機接球！</strong>
+          1. <strong>老師填完故事與私下需求</strong> ➔ 點「用 LINE 寄接球信給主管」。<br />
+          2. <strong>主管在自己手機點開連結收信</strong> ➔ 看到需求、按一下回信傳回群組。<br />
+          3. <strong>老師點開主管回信連結</strong> ➔ 紀錄簿自動亮綠燈更新進度！
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="mode-pill" id="btnToggleFigmaView" style="flex:1;">🗺️ 查看 6 步操作畫面總覽</button>
+        </div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+          <button type="button" class="big-action-btn btn-line" id="btnShareToLine" style="min-height:54px;font-size:0.98rem;">
+            <span>💬 點一下把這個小工具轉傳到 LINE 群組</span>
+          </button>
+        </div>
+        <details style="margin-top:12px;background:#FFFFFF;border:1.5px solid var(--ra-line-card);border-radius:16px;padding:12px 15px;font-size:0.86rem;color:var(--ra-ink-sub);">
+          <summary style="cursor:pointer;font-weight:800;color:var(--ra-ink-main);">📂 服務共創理念與 5 張圖卡／主管接球信箱／後台總表</summary>
+                    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <a href="./renai.html" style="display:block;padding:10px 12px;background:#FFF0F3;border:2px solid var(--ra-rose-primary);border-radius:10px;color:var(--ra-rose-primary);font-weight:800;text-decoration:none;">❤️ 查看《致仁愛基金會：服務理念、5 張圖卡與 SDGs 共創專頁》→</a>
+            <a href="./v2-backstage.html" style="display:block;padding:10px 12px;background:var(--ra-bg-blush);border:1.5px solid var(--ra-rose-border);border-radius:10px;color:var(--ra-rose-primary);font-weight:800;text-decoration:none;">📬 開啟 V2 後場《定位 3：跨部門接球彙整管理台》→</a>
+            <a href="./renai_master_database.xlsx" download style="display:block;padding:10px 12px;background:var(--ra-bg-amber);border:1.5px solid var(--ra-amber-border);border-radius:10px;color:var(--ra-amber-strong);font-weight:800;text-decoration:none;">📊 下載《後台總資料庫與系統嫁接總表.xlsx》（5 大分頁 Excel）</a>
+          </div>
+        </details>
+
+        <details style="margin-top:10px;background:#FFFFFF;border:1.5px solid #9CC0D8;border-radius:16px;padding:12px 15px;font-size:0.86rem;color:var(--ra-ink-sub);">
+          <summary style="cursor:pointer;font-weight:800;color:#234E6B;">🤖 AI 語意改寫引擎設定（<span id="aiModeStatusTag">目前：本機強化離線版</span>）</summary>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+            <div style="background:#EDF3F8;padding:10px 12px;border-radius:10px;font-size:0.82rem;color:#1F1719;line-height:1.55;">
+              <strong>雙軌智慧引擎：</strong>未設定金鑰時自動使用「本機語意清洗＋子句防洩漏＋長文摘要」；填入下方任一項即可啟用 <strong>Gemini 3.5 Flash Lite 真實 AI 深度改寫</strong>（官網／季刊／FB 截然不同文體＋ESG 專業提案）。
+            </div>
+            <div>
+              <label for="inpGasProxy" style="display:block;font-weight:800;color:#234E6B;margin-bottom:4px;">模式一（仁愛全院推薦）：機構 Apps Script 代理網址</label>
+              <input id="inpGasProxy" type="url" class="a11y-input" style="min-height:46px;font-size:0.85rem;" placeholder="https://script.google.com/macros/s/.../exec（資訊組設定一次，老師免填金鑰）" />
+            </div>
+            <div>
+              <label for="inpGeminiKey" style="display:block;font-weight:800;color:#234E6B;margin-bottom:4px;">模式二（個人／測試用）：Gemini API Key（僅存於本機）</label>
+              <input id="inpGeminiKey" type="password" class="a11y-input" style="min-height:46px;font-size:0.85rem;" placeholder="貼上 AQ.... 或 AIza... 金鑰（僅存本機，絕不上傳 GitHub）" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="big-action-btn btn-rose" id="btnSaveAiConfig" style="min-height:44px;font-size:0.86rem;justify-content:center;flex:1;">💾 儲存設定</button>
+              <button type="button" class="big-action-btn btn-amber-soft" id="btnTestAiConfig" style="min-height:44px;font-size:0.86rem;justify-content:center;flex:1;">🧪 測試連線</button>
+              <button type="button" class="big-action-btn btn-white" id="btnClearAiConfig" style="min-height:44px;font-size:0.86rem;justify-content:center;width:auto;padding:8px 14px;">清除</button>
+            </div>
+            <div id="aiTestResultBox" style="display:none;padding:9px 11px;border-radius:10px;font-size:0.82rem;font-weight:700;"></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 步驟進度條 -->
+      <div id="stepProgressBox" class="progress-bar-wrap hidden" aria-live="polite">
+        <div class="progress-top">
+          <span id="stepProgressText">第 1 步，共 3 步：選擇您的服務單位</span>
+          <button type="button" id="btnBackHomeTop" style="border:none;background:none;color:var(--ra-ink-sub);font-weight:800;font-size:0.85rem;cursor:pointer;text-decoration:underline;">回首頁</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-seg filled" id="seg1"></div>
+          <div class="progress-seg" id="seg2"></div>
+          <div class="progress-seg" id="seg3"></div>
+        </div>
+      </div>
+
+      <!-- 【畫面 1：第 1 步 — 選單位與署名】 -->
+      <section id="screenStep1" class="screen-card hidden">
+        <h2 class="screen-title">請問您在哪個單位服務？</h2>
+        <p class="screen-lead">選一次就會自動記住，並幫您帶入該單位專屬的官網格式與郵局劃撥帳號。</p>
+
+        <div class="form-block">
+          <span class="form-label">1. 點選服務中心／園區：</span>
+          <div class="choice-grid">
+            <button type="button" class="choice-btn selected" data-pillar="chenxi">
+              <div>
+                <strong>🌅 附設晨曦發展中心</strong>
+                <span>展能組、展藝組、技發組(樂活坊)、技陶組(打擊樂團)</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-pillar="foundation">
+              <div>
+                <strong>🌱 仁愛基金會（據點／社居／早療）</strong>
+                <span>西大據點、光復(902小舖)、竹香北據點、社居組、早療中心</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-pillar="renqi">
+              <div>
+                <strong>🏡 仁愛啟智中心（仁啟小型住宿所）</strong>
+                <span>慈祥路99號夜間住宿照顧、35歲以上成功老化支持</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <label class="form-label" for="inpUnit">2. 選擇組別或據點：</label>
+          <select id="inpUnit" class="a11y-select"></select>
+        </div>
+
+        <div class="form-block" style="margin-bottom:0;">
+          <label class="form-label" for="inpAuthor">3. 您的稱呼（印在季刊署名與給主管的接球信上）：</label>
+          <input id="inpAuthor" type="text" class="a11y-input" placeholder="例如：教保員 陳老師、社工師 黃老師" />
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="big-action-btn btn-white" id="btnS1Prev">← 回首頁</button>
+          <button type="button" class="big-action-btn btn-rose" id="btnS1Next" style="justify-content:center;">下一步：說故事 →</button>
+        </div>
+      </section>
+
+      <!-- 【畫面 2：第 2 步 — 自由輸入或語音說出今天的新故事】 -->
+      <section id="screenStep2" class="screen-card hidden">
+        <h2 class="screen-title">今天班上發生了什麼溫暖或得意的事？</h2>
+        <p class="screen-lead">不用管文筆！像平常聊天一樣寫幾句話（或按粉紅按鈕直接用講的）就可以。</p>
+
+        <div class="form-block">
+          <label class="form-label" for="inpWho">主角的小名或班級稱呼（請用化名保護隱私）：</label>
+          <input id="inpWho" type="text" class="a11y-input" placeholder="例如：小沛、阿哲、西大據點同學們" />
+          <div id="privacyWarn" class="hidden" style="margin-top:8px;padding:10px 12px;background:#FDECE9;border:2px solid #C93829;border-radius:10px;color:#9E2215;font-weight:800;font-size:0.86rem;">
+            ⚠️ 貼心提醒：看起來像三個字真名或電話號碼，建議改成「小○」或「阿○」保護服務對象喔！
+          </div>
+        </div>
+
+        <div class="form-block">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <label class="form-label" for="inpStory" style="margin:0;">今天發生的故事內容：</label>
+            <button type="button" id="btnClearStory" style="border:1.5px solid var(--ra-rose-primary);background:#fff;color:var(--ra-rose-primary);border-radius:999px;padding:4px 12px;font-size:0.78rem;font-weight:800;cursor:pointer;">清空重寫</button>
+          </div>
+
+          <button type="button" class="voice-big-btn" id="btnVoice">
+            <span style="font-size:1.25rem;">🎤</span>
+            <span>點這裡直接說話輸入（或用手機鍵盤麥克風）</span>
+          </button>
+
+          <textarea id="inpStory" class="a11y-textarea" placeholder="請在這裡打字輸入新故事……&#10;&#10;例如：今天美術課阿哲第一次主動拿起畫筆畫出彩色太陽，還開心地拿給同學看！"></textarea>
+
+          <span class="form-help" style="margin-top:10px;margin-bottom:4px;">👇 點一下橘色小貼紙，可幫您貼入開頭句子再自己改：</span>
+          <div class="helper-prompts">
+            <button type="button" class="prompt-pill" data-insert="今天在課堂上，看見他從原本不敢嘗試，到主動說出「我可以試試看」，順利完成了">＋學會新動作突破</button>
+            <button type="button" class="prompt-pill" data-insert="今天大家透過看圖片與公開投票，一起決定了我們最期待的">＋大家一起投票做決定</button>
+            <button type="button" class="prompt-pill" data-insert="當我們不急著催促，而是先溫柔安撫他的緊張情緒後，他慢慢放鬆下來，開心地參與">＋溫柔安撫情緒後投入</button>
+            <button type="button" class="prompt-pill" data-insert="今天夥伴們非常專注地親手完成手作與練習，看著成品臉上滿滿都是自信的笑容！">＋手作烘焙／樂團練習</button>
+          </div>
+        </div>
+
+        <div class="form-block" style="margin-bottom:0;">
+          <label class="form-label" for="inpPhotoDesc">照片裡有誰在做什麼？（選填，自動排成官網無障礙圖說）：</label>
+          <input id="inpPhotoDesc" type="text" class="a11y-input" placeholder="留空會自動產生；也可填：教保員(右)陪阿哲(左)一起畫畫" />
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="big-action-btn btn-white" id="btnS2Prev">← 上一步</button>
+          <button type="button" class="big-action-btn btn-rose" id="btnS2Next" style="justify-content:center;">下一步：現場需求 →</button>
+        </div>
+      </section>
+
+      <!-- 【畫面 3：第 3 步 — 私下反映現場卡點或需求】 -->
+      <section id="screenStep3" class="screen-card hidden">
+        <div style="display:inline-block;background:var(--ra-bg-amber);color:var(--ra-amber-strong);border:1.5px solid var(--ra-amber-border);border-radius:999px;padding:4px 12px;font-size:0.8rem;font-weight:800;margin-bottom:8px;">
+          🔒 安心保護：這一頁只會放進「給主管的接球信」，不會公開上網
+        </div>
+        <h2 class="screen-title">現場有沒有讓您覺得吃力、或缺少器材的地方？（選填）</h2>
+        <p class="screen-lead">勾選或寫下來後，下一步就能一鍵產生<strong>「接球信連結」傳到 LINE 讓主管點開收信並回覆您</strong>！</p>
+
+        <div class="form-block">
+          <span class="form-label">常見現場需求（點一下即可勾選，可複選）：</span>
+          <div class="choice-grid" id="needChoiceList">
+            <button type="button" class="choice-btn" data-need="長時間彎腰扶握輪椅學員操作導致腰背痠痛，盼專資部物理治療師協助評估桌高或省力輔具">
+              <div>
+                <strong>🩺 彎腰扶握腰背吃力，想評估省力輔具／桌高</strong>
+                <span>接球窗口：專業資源部（物理／職能治療師團隊）</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-need="教學現場缺少易讀化彩色圖卡耗材、A4直立木框或美術教學器材">
+              <div>
+                <strong>🖼️ 缺少教學圖卡耗材、畫具或 A4 木框</strong>
+                <span>接球窗口：組長 ＆ 公事組（官網捐物需求媒合）</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-need="社區外出活動／打擊樂團演出需要企業一日志工陪伴或 3.5 噸樂器貨車交通支援">
+              <div>
+                <strong>🚌 外出共融或樂團演出，需要企業志工／貨車支援</strong>
+                <span>接球窗口：公共事務組（分機 1688 企業 ESG 媒合）</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-need="據點手作（西大幸福蛋捲／竹香北愛飛羊餅乾／902小舖80人活動室）期盼竹科企業下午茶採購或租借">
+              <div>
+                <strong>🍪 希望推廣據點手工蛋捲餅乾／902小舖場地租借</strong>
+                <span>接球窗口：公共事務組（企業 ESG 永續採購提案）</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+            <button type="button" class="choice-btn" data-need="提早老化或住宿服務對象長期需要均衡營養配方（如安素／補體素／益力壯）補充">
+              <div>
+                <strong>🥛 老化長輩需要均衡營養品（安素／補體素）支持</strong>
+                <span>接球窗口：專業資源部營養師 × 公事組愛心捐物</span>
+              </div>
+              <span class="choice-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-block" style="margin-bottom:0;">
+          <label class="form-label" for="inpCustomNeed">或者自己寫下其他需要幫忙的地方（選填）：</label>
+          <input id="inpCustomNeed" type="text" class="a11y-input" placeholder="例如：需要新的蠟筆與教材、陽台斜坡雨天較滑盼加防滑條" />
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="big-action-btn btn-white" id="btnS3Prev">← 上一步</button>
+          <button type="button" class="big-action-btn btn-rose" id="btnS3Generate" style="justify-content:center;">✨ 幫我產生文章！</button>
+        </div>
+      </section>
+
+      <!-- 【畫面 4：完成領稿 ＆ 一鍵寄出 LINE 接球信給主管】 -->
+      <section id="screenResult" class="screen-card hidden">
+        <div class="offline-badge" id="resultEngineBadge">🎉 完成！已照仁愛官網與季刊格式排好</div>
+        <h2 class="screen-title">1. 先複製您的公開交稿文章（框內文字可直接修改）：</h2>
+
+        <div class="result-tabs" role="tablist">
+          <button type="button" class="res-tab active" data-rtab="web">① 官網最新消息版<br /><small style="font-weight:500;">(含無障礙圖說)</small></button>
+          <button type="button" class="res-tab" data-rtab="quarterly">② 仁愛之聲季刊版<br /><small style="font-weight:500;">(含專欄與署名)</small></button>
+          <button type="button" class="res-tab" data-rtab="social">③ FB 臉書短貼文<br /><small style="font-weight:500;">(溫暖好讀版)</small></button>
+        </div>
+
+        <textarea id="outEditor" class="a11y-textarea" style="min-height:235px;background:#FFFDFD;" aria-label="產出文章內容"></textarea>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+          <button type="button" class="big-action-btn btn-rose" id="btnCopyFinal" style="justify-content:center;">
+            <span>📋 點一下複製這篇「基礎合規版」文章</span>
+          </button>
+
+          <button type="button" class="big-action-btn" id="btnCopyPersonalAiPrompt" style="justify-content:center;background:#EDF3F8;border:2px solid #234E6B;color:#234E6B;min-height:56px;font-size:0.95rem;">
+            <span>✨ 想多輪微調語氣？複製「仁愛合規指令」去個人 Gemini / ChatGPT 繼續聊</span>
+          </button>
+
+          <!-- 跨手機 LINE 點開收信接球區 -->
+          <div style="margin-top:6px;padding:15px;background:var(--ra-bg-green);border:2.5px solid var(--ra-green-strong);border-radius:16px;">
+            <div style="font-size:0.98rem;font-weight:800;color:var(--ra-green-strong);margin-bottom:6px;">
+              📨 2. 把現場故事＆需求寄出「接球信」給主管！
+            </div>
+            <div style="font-size:0.85rem;color:var(--ra-ink-main);margin-bottom:12px;">
+              點下方綠色大按鈕會<strong>直接打開 LINE 選擇群組或主管寄出</strong>；主管在手機點開就能拆信並回信給您！
+            </div>
+            <button type="button" class="big-action-btn btn-line" id="btnSaveAndSendLine">
+              <span>💬 存檔並直接打開 LINE 寄「接球信」給主管</span>
+            </button>
+            <button type="button" class="big-action-btn btn-white" id="btnSaveAndCopyLetter" style="margin-top:8px;min-height:54px;font-size:0.95rem;">
+              <span>📋 或存檔並複製「接球信＋連結」手動貼到 LINE</span>
+            </button>
+            <button type="button" class="big-action-btn btn-amber-soft" id="btnSaveRecord" style="margin-top:8px;min-height:48px;font-size:0.88rem;">
+              <span>💾 先只存入本機紀錄簿（稍後再寄）</span>
+            </button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+            <button type="button" class="big-action-btn btn-white" id="btnEditAgain" style="min-height:50px;font-size:0.92rem;">← 回去修改內容</button>
+            <button type="button" class="big-action-btn btn-amber-soft" id="btnWriteAnother" style="min-height:50px;font-size:0.92rem;">✍️ 再寫下一篇</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 【畫面 5：歷史紀錄簿 ＆ 點開收信狀態追蹤】 -->
+      <section id="screenReplies" class="screen-card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 class="screen-title" style="margin:0;">📬 紀錄簿 ＆ 主管接球信箱</h2>
+          <button type="button" class="mode-pill" id="btnRepliesHome">← 回首頁</button>
+        </div>
+        <p class="screen-lead">
+          每一筆紀錄都可以點<strong>「📨 用 LINE 寄接球信給主管」</strong>；當主管在 LINE 回信給您、您點開回信連結時，這裡就會<strong>自動亮綠燈更新主管的回覆</strong>！
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <button type="button" class="big-action-btn btn-amber-soft" id="btnExportCsv" style="min-height:48px;font-size:0.9rem;flex:1;">
+            📥 匯出全部紀錄 CSV（嫁接後台 Excel／Google 試算表總表）
+          </button>
+        </div>
+
+        <div id="recordsContainer"></div>
+      </section>
+    </div>
+
+    <!-- 平板橫向雙欄即時預覽 -->
+    <aside class="tablet-preview-pane" aria-label="平板大螢幕即時預覽區">
+      <div class="screen-card" style="background:#FFF9FA;">
+        <div style="font-size:0.82rem;font-weight:800;color:var(--ra-rose-primary);margin-bottom:6px;">
+          📟 平板雙欄輔助視窗
+        </div>
+        <h3 style="margin:0 0 10px;font-size:1.06rem;">即時填寫摘要預覽</h3>
+        <div id="tabletLiveSummary" style="font-size:0.9rem;color:var(--ra-ink-sub);line-height:1.7;background:#FFFFFF;border:1.5px solid var(--ra-line-card);border-radius:14px;padding:14px;white-space:pre-wrap;">尚未開始填寫。點選左側「開始記下今天的故事」，這裡會即時同步放大顯示您填寫的重點！</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ================= 模式二：Figma 設計畫布總覽 ================= -->
+  <section class="figma-canvas-view hidden" id="figmaCanvasStage" aria-label="Figma 設計系統與全畫面流程畫布">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+      <div>
+        <h2 style="margin:0;font-size:1.22rem;color:var(--ra-rose-primary);">🎨 Figma UI/UX 設計規範畫布（仁愛官網色系 × 中高齡無障礙 AAA 標準）</h2>
+        <div style="font-size:0.85rem;color:var(--ra-ink-sub);">點擊任一畫面框可直接跳轉實測。</div>
+      </div>
+      <button type="button" class="big-action-btn btn-rose" id="btnBackToPrototype" style="width:auto;min-height:44px;font-size:0.9rem;padding:8px 16px;">
+        📱 返回操作畫面
+      </button>
+    </div>
+
+    <div class="figma-board">
+      <div class="swatch-grid">
+        <div class="swatch-box"><div class="swatch-color" style="background:#A62648;"></div><strong>仁愛玫瑰紅</strong> `#A62648` (AAA 7.6:1)</div>
+        <div class="swatch-box"><div class="swatch-color" style="background:#FCEEEF;border-color:#E598AC;"></div><strong>櫻花粉柔框</strong> `#FCEEEF` / `#E598AC`</div>
+        <div class="swatch-box"><div class="swatch-color" style="background:#EA8928;"></div><strong>博愛十字暖橘</strong> `#EA8928`</div>
+        <div class="swatch-box"><div class="swatch-color" style="background:#1B633E;"></div><strong>無障礙安心綠</strong> `#1B633E`</div>
+      </div>
+      <div class="frames-flow">
+        <div class="mini-frame" data-goto="home"><span class="mini-frame-tag">Frame 01</span><strong>溫暖首頁</strong><span style="font-size:0.78rem;">零術語雙入口＋字體三段放大</span></div>
+        <div class="mini-frame" data-goto="step1"><span class="mini-frame-tag">Frame 02</span><strong>第 1 步：選單位</strong><span style="font-size:0.78rem;">自動記憶組別與配對4組劃撥帳號</span></div>
+        <div class="mini-frame" data-goto="step2"><span class="mini-frame-tag">Frame 03</span><strong>第 2 步：說故事</strong><span style="font-size:0.78rem;">語音口述＋大字輸入框＋個資防呆</span></div>
+        <div class="mini-frame" data-goto="step3"><span class="mini-frame-tag">Frame 04</span><strong>第 3 步：私下提需求</strong><span style="font-size:0.78rem;">不公開上網，只放進給主管的接球信</span></div>
+        <div class="mini-frame" data-goto="result"><span class="mini-frame-tag">Frame 05</span><strong>完成領稿＆寄接球信</strong><span style="font-size:0.78rem;">複製官網稿＋一鍵 LINE 寄信給主管</span></div>
+        <div class="mini-frame" data-goto="replies"><span class="mini-frame-tag">Frame 06</span><strong>點開收信閉環</strong><span style="font-size:0.78rem;">收到主管 LINE 回信自動亮綠燈更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💌 點開收信禮盒 Modal (當老師點開主管傳回來的 ?reply=... 連結時自動彈出！) -->
+  <div class="envelope-backdrop hidden" id="replyEnvelopeModal" role="dialog" aria-modal="true" aria-labelledby="envTitle">
+    <div class="envelope-modal">
+      <div class="offline-badge" style="margin-bottom:10px;">💌 叮咚！您收到一封接球回信</div>
+      <h2 id="envTitle" class="screen-title" style="color:var(--ra-rose-primary);margin-bottom:6px;">主管／後台已經接球回覆囉！</h2>
+      <div id="envMeta" style="font-size:0.9rem;font-weight:700;color:var(--ra-ink-sub);margin-bottom:12px;"></div>
+
+      <div style="background:var(--ra-bg-green);border:2px solid var(--ra-green-border);border-radius:16px;padding:14px;margin-bottom:14px;">
+        <div id="envStatusBadge" style="font-size:0.86rem;font-weight:800;color:var(--ra-green-strong);margin-bottom:6px;"></div>
+        <div id="envReplyBody" style="font-size:1.02rem;font-weight:700;color:var(--ra-ink-main);line-height:1.65;white-space:pre-wrap;"></div>
+      </div>
+
+      <div id="envNeedEcho" style="font-size:0.84rem;color:var(--ra-amber-strong);background:var(--ra-bg-amber);padding:10px 12px;border-radius:12px;margin-bottom:16px;"></div>
+
+      <button type="button" class="big-action-btn btn-rose" id="btnAcceptReply" style="justify-content:center;">
+        <span>❤️ 收下回信並更新我的紀錄簿</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="toastBox" class="a11y-toast hidden" role="status" aria-live="polite">已完成</div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'RENAI_OFFLINE_RECORDS_V3';
+      var PROFILE_KEY = 'RENAI_TEACHER_PROFILE_V3';
+
+      /* URL-Safe UTF-8 Base64 信件封包編解碼 (純英數 -_ 絕不被 LINE 截斷) */
+      function encodeLetter(obj) {
+        try {
+          var json = JSON.stringify(obj);
+          var bytes = new TextEncoder().encode(json);
+          var bin = '';
+          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function decodeLetter(token) {
+        try {
+          var b64 = String(token || '').replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          var bin = atob(b64);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return JSON.parse(new TextDecoder('utf-8').decode(bytes));
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getBackstageBaseUrl() {
+        var href = window.location.href.split('?')[0].split('#')[0];
+        if (href.indexOf('github.io') !== -1) {
+          var dir = href.endsWith('/') ? href : href.substring(0, href.lastIndexOf('/') + 1);
+          return dir + 'v2-backstage.html';
+        }
+        return 'https://daan-h2m.github.io/renai-story-helper/v2-backstage.html';
+      }
+
+      function buildSupervisorLetterLink(rec) {
+        var packet = {
+          i: rec.id,
+          d: rec.date,
+          c: rec.center || '',
+          u: rec.unit || '',
+          a: rec.author || '第一線夥伴',
+          w: rec.who || '服務對象',
+          s: String(rec.story || '').slice(0, 220),
+          n: String(rec.needs || '').slice(0, 180),
+          g: rec.sdgCode || 'SDG10_CRPD平等參與',
+          k: rec.accountCode || '50037774',
+          o: rec.owner || '組長／專資部／公事組'
+        };
+        return getBackstageBaseUrl() + '?ball=' + encodeLetter(packet);
+      }
+
+      function copyTextSafe(txt, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(txt, successMsg);
+          });
+        } else {
+          fallbackCopy(txt, successMsg);
+        }
+      }
+
+      function fallbackCopy(txt, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
+      function buildFullLetterMessage(rec) {
+        var link = buildSupervisorLetterLink(rec);
+        return '📩【仁愛現場故事＆需求接球信】\n' +
+          '來自：' + rec.unit + ' ' + rec.author + '（主角：' + rec.who + '）\n' +
+          '私下反映需求：' + String(rec.needs || '').slice(0, 70) + '\n' +
+          '👉 請主管點開下方連結收信並點選接球回覆：\n' + link;
+      }
+
+      function shareLetterToSupervisorViaLine(rec) {
+        var msg = buildFullLetterMessage(rec);
+        var lineShareUrl = 'https://line.me/R/share?text=' + encodeURIComponent(msg);
+        window.location.href = lineShareUrl;
+      }
+
+      var ORG_UNITS = {
+        chenxi: {
+          centerName: '附設晨曦發展中心',
+          units: ['展能組', '展藝組', '技發組（樂活坊）', '技陶組（天使打擊樂團／手作）', '晨曦社工組'],
+          accountCode: '50037774',
+          accountText: '郵局劃撥一般捐款帳號：50037774（戶名：仁愛社會福利基金會）｜愛心專線：03-578-4633 分機 1688'
+        },
+        foundation: {
+          centerName: '仁愛社會福利基金會',
+          units: ['西大據點（社區日照／幸福手工蛋捲）', '光復據點（聖母園 902 小舖／仁愛共好）', '竹香北據點（日照小作／愛飛羊手工餅乾）', '社居組（社區家園）', '東區早療社資中心', '東區身障者服務中心'],
+          accountCode: '50037774',
+          accountText: '郵局劃撥一般捐款帳號：50037774（訂購西大蛋捲／竹香北愛飛羊餅乾／天使義賣品專屬劃撥：50046446）'
+        },
+        renqi: {
+          centerName: '私立天主教仁愛啟智中心（仁啟小型住宿所）',
+          units: ['仁啟夜間住宿組', '仁啟成功老化支持組', '仁啟社工暨護理組'],
+          accountCode: '10000745',
+          accountText: '仁啟住宿所專屬郵局劃撥帳號：10000745（戶名：仁愛啟智中心｜新竹市慈祥路99號2樓 03-567-0013）'
+        }
+      };
+
+      var SEED_RECORDS = [
+        {
+          id: 'RA-20261209-01',
+          date: '2026-12-09',
+          center: '附設晨曦發展中心',
+          unit: '展藝組',
+          author: '林老師',
+          who: '小安',
+          story: '今天做糖葫蘆，小安一開始對環境聲音很緊張。我們先溫柔安撫他的情緒，陪他深呼吸再扶著他的手一起裹上糖衣，小安終於露出燦爛笑容！',
+          needs: '長時間彎腰扶握輪椅學員操作導致腰背痠痛，盼專資部物理治療師協助評估桌高或省力輔具',
+          sdgCode: 'SDG3_健康福祉與職安; SDG5_友善職場',
+          accountCode: '50037774',
+          altText: '圖一說明：教保員(左右兩側)彎身扶握坐輪椅服務對象小安(中)雙手，共同體驗製作糖葫蘆。',
+          status: '已接球處理中',
+          owner: '專業資源部（物理治療師團隊）',
+          reply: '林老師辛苦了！物理治療師已排定週四下午入班測量輪椅與工作桌高度，評估加裝可調式手臂支撐墊，幫大家減輕腰背負擔！'
+        },
+        {
+          id: 'RA-20261130-02',
+          date: '2026-11-30',
+          center: '仁愛社會福利基金會',
+          unit: '西大據點（社區日照／幸福手工蛋捲）',
+          author: '張老師',
+          who: '阿瑜與西大同學們',
+          story: '大家今天用平板電腦查旅遊景點照片，透過公開投票自己決定一日遊目的地，下午還一起親手捲出超香的幸福手工蛋捲！',
+          needs: '據點手作（西大幸福蛋捲／竹香北愛飛羊餅乾）期盼竹科企業下午茶採購',
+          sdgCode: 'SDG10_CRPD自主決策; SDG2_永續採購',
+          accountCode: '50046446',
+          altText: '圖一說明：教保員(後)陪伴服務對象阿瑜與同學們(前)使用平板查詢景點並進行投票。',
+          status: '資源已到位',
+          owner: '公共事務組（分機 1688）',
+          reply: '🎉 好消息回報！公事組已將這篇故事結合「愛飛羊手工蛋捲禮盒（帳號 50046446）」媒合竹科企業下午茶訂購 90 組！'
+        },
+        {
+          id: 'RA-20261125-03',
+          date: '2026-11-25',
+          center: '私立天主教仁愛啟智中心（仁啟小型住宿所）',
+          unit: '仁啟成功老化支持組',
+          author: '黃社工師',
+          who: '阿福哥',
+          story: '42歲提早老化的阿福哥今天透過垂直律動機舒緩關節脊椎壓力後精神很好，主動對老師比大拇指，晚上家庭會議也開心選出想吃的點心。',
+          needs: '提早老化或住宿服務對象長期需要均衡營養配方（如安素／補體素／益力壯）補充',
+          sdgCode: 'SDG3_成功老化醫療; SDG2_營養支持',
+          accountCode: '10000745',
+          altText: '圖一說明：教保員(右)陪伴老化服務對象阿福哥(左)使用垂直律動機舒緩關節壓力。',
+          status: '資源已到位',
+          owner: '專業資源部營養師 × 公事組',
+          reply: '🎉 已媒合銀行分行公益捐贈安素均衡營養品一批，本週直接送達慈祥路 99 號仁啟住宿所！'
+        }
+      ];
+
+      var appState = {
+        pillar: 'chenxi',
+        selectedNeeds: new Set(),
+        activeResultTab: 'web',
+        pendingReplyPacket: null,
+        drafts: { web: '', quarterly: '', social: '', altText: '', needsJoined: '', sdgCode: '', accountCode: '50037774' }
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      function showToast(msg) {
+        var box = $('toastBox');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { box.classList.add('hidden'); }, 2800);
+      }
+
+      function loadRecords() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_RECORDS));
+            return SEED_RECORDS.slice();
+          }
+          var parsed = JSON.parse(raw);
+          return (Array.isArray(parsed) && parsed.length) ? parsed : SEED_RECORDS.slice();
+        } catch (e) {
+          return SEED_RECORDS.slice();
+        }
+      }
+
+      function saveRecords(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+        $('homeRecordCount').textContent = String(list.length);
+      }
+
+      function loadSavedProfile() {
+        try {
+          var p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+          if (p.pillar && ORG_UNITS[p.pillar]) appState.pillar = p.pillar;
+          populateUnits(p.unit);
+          if (p.author) $('inpAuthor').value = p.author;
+        } catch (e) {
+          populateUnits();
+        }
+      }
+
+      function saveProfile() {
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify({
+            pillar: appState.pillar,
+            unit: $('inpUnit').value,
+            author: $('inpAuthor').value
+          }));
+        } catch (e) {}
+      }
+
+      function populateUnits(preferredUnit) {
+        var cfg = ORG_UNITS[appState.pillar];
+        var sel = $('inpUnit');
+        sel.innerHTML = '';
+        cfg.units.forEach(function (u) {
+          var opt = document.createElement('option');
+          opt.value = u;
+          opt.textContent = u;
+          if (preferredUnit && preferredUnit === u) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        document.querySelectorAll('[data-pillar]').forEach(function (btn) {
+          btn.classList.toggle('selected', btn.getAttribute('data-pillar') === appState.pillar);
+        });
+        updateTabletSummary();
+      }
+
+      function goScreen(name) {
+        $('figmaCanvasStage').classList.add('hidden');
+        $('interactiveStage').classList.remove('hidden');
+
+        var screens = ['screenHome', 'screenStep1', 'screenStep2', 'screenStep3', 'screenResult', 'screenReplies'];
+        screens.forEach(function (id) { $(id).classList.add('hidden'); });
+
+        var isWizardStep = (name === 'step1' || name === 'step2' || name === 'step3');
+        $('stepProgressBox').classList.toggle('hidden', !isWizardStep);
+
+        if (name === 'home') {
+          $('screenHome').classList.remove('hidden');
+          $('homeRecordCount').textContent = String(loadRecords().length);
+        } else if (name === 'step1') {
+          $('screenStep1').classList.remove('hidden');
+          $('stepProgressText').textContent = '第 1 步，共 3 步：選擇您的服務單位';
+          $('seg1').classList.add('filled'); $('seg2').classList.remove('filled'); $('seg3').classList.remove('filled');
+        } else if (name === 'step2') {
+          $('screenStep2').classList.remove('hidden');
+          $('stepProgressText').textContent = '第 2 步，共 3 步：寫下或說出今天的故事';
+          $('seg1').classList.add('filled'); $('seg2').classList.add('filled'); $('seg3').classList.remove('filled');
+        } else if (name === 'step3') {
+          $('screenStep3').classList.remove('hidden');
+          $('stepProgressText').textContent = '第 3 步，共 3 步：現場需要幫忙的地方（可略過）';
+          $('seg1').classList.add('filled'); $('seg2').classList.add('filled'); $('seg3').classList.add('filled');
+        } else if (name === 'result') {
+          $('screenResult').classList.remove('hidden');
+        } else if (name === 'replies') {
+          renderRecordsList();
+          $('screenReplies').classList.remove('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateTabletSummary();
+      }
+
+      function updateTabletSummary() {
+        var cfg = ORG_UNITS[appState.pillar];
+        var unit = $('inpUnit') ? $('inpUnit').value : '';
+        var author = ($('inpAuthor') && $('inpAuthor').value) ? $('inpAuthor').value : '（未填署名）';
+        var who = ($('inpWho') && $('inpWho').value) ? $('inpWho').value : '（尚未填主角化名）';
+        var story = ($('inpStory') && $('inpStory').value) ? $('inpStory').value : '（尚未輸入故事內容）';
+        var needsArr = Array.from(appState.selectedNeeds);
+        if ($('inpCustomNeed') && $('inpCustomNeed').value.trim()) {
+          needsArr.push($('inpCustomNeed').value.trim());
+        }
+
+        $('tabletLiveSummary').textContent =
+          '【服務單位】' + cfg.centerName + ' — ' + unit + '\n' +
+          '【撰稿夥伴】' + author + '\n' +
+          '【主角稱呼】' + who + '\n' +
+          '──────────────────\n' +
+          '【今天的故事】\n' + story + '\n' +
+          '──────────────────\n' +
+          '【放進接球信給主管的需求（不公開）】\n' + (needsArr.length ? ('• ' + needsArr.join('\n• ')) : '（目前無勾選額外需求）');
+      }
+
+      document.querySelectorAll('[data-fsize]').forEach(function (btn) {
+        btn.onclick = function () {
+          var sz = btn.getAttribute('data-fsize');
+          document.documentElement.setAttribute('data-font', sz);
+          document.querySelectorAll('[data-fsize]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var label = sz === 'xlarge' ? '特大字' : (sz === 'large' ? '大字' : '標準字');
+          showToast('🔍 已切換為「' + label + '」');
+        };
+      });
+
+      $('btnToggleFigmaView').onclick = function () {
+        $('interactiveStage').classList.add('hidden');
+        $('figmaCanvasStage').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      $('btnBackToPrototype').onclick = function () { goScreen('home'); };
+      document.querySelectorAll('[data-goto]').forEach(function (card) {
+        card.onclick = function () {
+          var target = card.getAttribute('data-goto');
+          if (target === 'result' && !appState.drafts.web) buildArticles();
+          goScreen(target);
+        };
+      });
+
+      $('btnHomeLogo').onclick = function () { goScreen('home'); };
+      $('btnBackHomeTop').onclick = function () { goScreen('home'); };
+      $('btnStartNew').onclick = function () { goScreen('step1'); };
+      $('btnOpenReplies').onclick = function () { goScreen('replies'); };
+      $('btnRepliesHome').onclick = function () { goScreen('home'); };
+
+      document.querySelectorAll('[data-pillar]').forEach(function (btn) {
+        btn.onclick = function () {
+          appState.pillar = btn.getAttribute('data-pillar');
+          populateUnits();
+          saveProfile();
+        };
+      });
+      $('inpUnit').onchange = function () { saveProfile(); updateTabletSummary(); };
+      $('inpAuthor').oninput = function () { saveProfile(); updateTabletSummary(); };
+
+      $('btnS1Prev').onclick = function () { goScreen('home'); };
+      $('btnS1Next').onclick = function () { saveProfile(); goScreen('step2'); };
+
+      function checkPrivacy() {
+        var w = ($('inpWho').value || '').trim();
+        var s = ($('inpStory').value || '').trim();
+        var fullNameRe = /^[陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴周徐蘇葉莊呂江何蕭羅高潘簡朱鍾彭游詹胡施沈余盧梁趙顏柯翁魏孫戴][^\s小阿哥姊姐叔姨老師同學夥伴]{2}$/;
+        var phoneIdRe = /([A-Z][12]\d{8})|(09\d{2}[-\s]?\d{3}[-\s]?\d{3})/;
+        $('privacyWarn').classList.toggle('hidden', !(fullNameRe.test(w) || phoneIdRe.test(w + ' ' + s)));
+        updateTabletSummary();
+      }
+      $('inpWho').oninput = checkPrivacy;
+      $('inpStory').oninput = checkPrivacy;
+      $('inpPhotoDesc').oninput = updateTabletSummary;
+
+      $('btnClearStory').onclick = function () {
+        $('inpWho').value = '';
+        $('inpStory').value = '';
+        $('inpPhotoDesc').value = '';
+        checkPrivacy();
+        $('inpStory').focus();
+        showToast('已清空文字框，請重新輸入');
+      };
+
+      document.querySelectorAll('[data-insert]').forEach(function (pill) {
+        pill.onclick = function () {
+          var txt = pill.getAttribute('data-insert');
+          var cur = $('inpStory').value;
+          $('inpStory').value = (cur ? cur + '\n' : '') + txt;
+          $('inpStory').focus();
+          updateTabletSummary();
+          showToast('已貼入句子，您可以接著往後寫！');
+        };
+      });
+
+      (function () {
+        var vBtn = $('btnVoice');
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          vBtn.onclick = function () {
+            $('inpStory').focus();
+            showToast('🎤 請點一下手機鍵盤右下角的「麥克風圖示」直接說話即可變成文字！');
+          };
+          return;
+        }
+        var rec = new SR();
+        rec.lang = 'zh-TW';
+        var active = false;
+        vBtn.onclick = function () {
+          if (active) { rec.stop(); return; }
+          try {
+            rec.start();
+            active = true;
+            vBtn.classList.add('recording');
+            vBtn.innerHTML = '<span>⏹️ 正在聽您說話…（說完請點這裡停止）</span>';
+          } catch (e) {
+            $('inpStory').focus();
+          }
+        };
+        rec.onresult = function (e) {
+          var t = e.results[0][0].transcript;
+          $('inpStory').value = ($('inpStory').value ? $('inpStory').value + '。' : '') + t;
+          updateTabletSummary();
+        };
+        rec.onend = function () {
+          active = false;
+          vBtn.classList.remove('recording');
+          vBtn.innerHTML = '<span style="font-size:1.25rem;">🎤</span><span>點這裡直接說話輸入（或用手機鍵盤麥克風）</span>';
+        };
+        if ($('btnShareToLine')) {
+        $('btnShareToLine').onclick = function () {
+          var shareUrl = window.location.href.split('?')[0].split('#')[0] + '?v=3';
+          var shareText = '老師辛苦了❤️ 點開這個網址，用說的或打幾句話就能排好「仁愛官網無障礙圖說稿」與「季刊稿」，還能寄接球信給主管回覆喔：\n' + shareUrl;
+          window.location.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareText);
+        };
+      }
+      /* 主動洗除舊版 v1/v2 快取並更新 Service Worker 為 v3 */
+      if ('caches' in window) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) {
+            if (k !== 'renai-story-helper-v7') caches.delete(k);
+          });
+        });
+      }
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js?v=7').then(function (reg) {
+            reg.update();
+          }).catch(function () {});
+        });
+      }
+    })();
+
+      $('btnS2Prev').onclick = function () { goScreen('step1'); };
+      $('btnS2Next').onclick = function () {
+        if (!($('inpStory').value || '').trim()) {
+          $('inpStory').focus();
+          showToast('✍️ 請先在框裡寫一兩句今天發生的事（或點橘色句子貼紙）喔！');
+          return;
+        }
+        goScreen('step3');
+      };
+
+      document.querySelectorAll('[data-need]').forEach(function (btn) {
+        btn.onclick = function () {
+          var val = btn.getAttribute('data-need');
+          if (appState.selectedNeeds.has(val)) {
+            appState.selectedNeeds.delete(val);
+            btn.classList.remove('selected');
+          } else {
+            appState.selectedNeeds.add(val);
+            btn.classList.add('selected');
+          }
+          updateTabletSummary();
+        };
+      });
+      $('inpCustomNeed').oninput = updateTabletSummary;
+
+            var AI_CFG_KEY = 'RENAI_AI_ENGINE_CONFIG_V1';
+
+      function loadAiConfig() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlGas = params.get('gas');
+          var cfg = JSON.parse(localStorage.getItem(AI_CFG_KEY) || '{}');
+          if (urlGas && urlGas.indexOf('https://script.google.com/') === 0) {
+            cfg.gasUrl = urlGas.trim();
+            localStorage.setItem(AI_CFG_KEY, JSON.stringify(cfg));
+          }
+          return cfg;
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function refreshAiConfigUI() {
+        var cfg = loadAiConfig();
+        if ($('inpGasProxy')) $('inpGasProxy').value = cfg.gasUrl || '';
+        if ($('inpGeminiKey')) $('inpGeminiKey').value = cfg.apiKey || '';
+        var tag = $('aiModeStatusTag');
+        if (!tag) return;
+        if (cfg.gasUrl) {
+          tag.textContent = '已啟用：仁愛機構託管 AI（老師免金鑰）';
+          tag.style.color = '#1B633E';
+        } else if (cfg.apiKey) {
+          tag.textContent = '已啟用：Gemini 3.5 Flash Lite 真實 AI 改寫';
+          tag.style.color = '#1B633E';
+        } else {
+          tag.textContent = '目前：本機強化離線版（可選填 AI）';
+          tag.style.color = '#234E6B';
+        }
+      }
+
+      if ($('btnSaveAiConfig')) {
+        $('btnSaveAiConfig').onclick = function () {
+          var cfg = {
+            gasUrl: ($('inpGasProxy').value || '').trim(),
+            apiKey: ($('inpGeminiKey').value || '').trim()
+          };
+          try { localStorage.setItem(AI_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+          refreshAiConfigUI();
+          showToast(cfg.gasUrl || cfg.apiKey ? '🤖 已啟用 Gemini AI 深度語意改寫！' : '✅ 已切換回本機強化離線引擎');
+        };
+      }
+      if ($('btnClearAiConfig')) {
+        $('btnClearAiConfig').onclick = function () {
+          try { localStorage.removeItem(AI_CFG_KEY); } catch (e) {}
+          refreshAiConfigUI();
+          showToast('已清除 AI 金鑰，切換回本機離線版');
+        };
+      }
+
+      /* 升級版文本前處理器：清網頁雜訊、抽既有無障礙圖說、嚴格拆解「，但…」子句防私密需求外洩！ */
+      function preprocessStoryInput(rawText, selectedNeedsSet, customNeedText) {
+        var lines = String(rawText || '').replace(/\r/g, '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+        var extractedCaptions = [];
+        var extractedTitle = '';
+        var bodyLines = [];
+
+        lines.forEach(function (line, idx) {
+          if (/^[:：·\-─═_=]{2,}$/.test(line)) return;
+          if (/^(最新消息|活動花絮|愛的服務|新聞稿|首頁)$/.test(line)) return;
+          if (/^作者[：:]/.test(line)) return;
+          if (/^(仁愛|晨曦|西大|光復|竹香北|仁啟).{0,12}\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(line)) return;
+          if (/^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(line)) return;
+          if (/^圖[0-9一二三四五六七八九十]+(說明)?[：:]/.test(line)) {
+            extractedCaptions.push(line.replace(/。+$/, '') + '。');
+            return;
+          }
+          if (idx <= 2 && !extractedTitle && line.length >= 6 && line.length <= 26 && !/[。！？，]/.test(line)) {
+            extractedTitle = line;
+            return;
+          }
+          bodyLines.push(line);
+        });
+
+        var bodyText = bodyLines.join('\n').trim();
+        var sents = (bodyText.match(/[^。！？!?\n]+[。！？!?\n]*/g) || (bodyText ? [bodyText] : [])).map(function (s) { return s.trim(); }).filter(Boolean);
+
+        var publicSents = [];
+        var autoNeeds = Array.from(selectedNeedsSet || []);
+        if (customNeedText && customNeedText.trim()) autoNeeds.push(customNeedText.trim());
+
+        var needKw = /(缺少|缺|不夠|不足|經費|預算|老舊|壞了|損壞|故障|濕滑|吃力|痠痛|酸痛|傷腰|彎腰|亟需|希望能補充|希望專資部|需要補助|需要贊助|需要支援|太低|太高|印刷費|列印費)/;
+        var contrastClauseRe = /^(.*?)([，、；]\s*)(不過|但是|但|然而|只是|可惜|唯獨)(.+)$/;
+
+        sents.forEach(function (s) {
+          var cleanS = s.replace(/\s+/g, '');
+          var m = cleanS.match(contrastClauseRe);
+          if (m && needKw.test(m[4])) {
+            var leftPublic = m[1].replace(/[，、；]+$/, '').trim();
+            var rightNeed = m[4].replace(/[。！？!?\n]+$/, '').trim();
+            if (leftPublic) publicSents.push(leftPublic + '。');
+            if (rightNeed) autoNeeds.push(rightNeed);
+          } else if (needKw.test(cleanS)) {
+            autoNeeds.push(cleanS.replace(/^(不過|但是|但|然而|只是|可惜)[，、\s]*/, '').replace(/[。！？!?\n]+$/, ''));
+          } else {
+            publicSents.push(s.match(/[。！？!?]$/) ? s : (s + '。'));
+          }
+        });
+
+        /* 過濾重複需求 */
+        var uniqNeeds = [];
+        autoNeeds.forEach(function (n) {
+          var t = String(n || '').trim();
+          if (t && uniqNeeds.indexOf(t) === -1) uniqNeeds.push(t);
+        });
+
+        return {
+          extractedTitle: extractedTitle,
+          extractedCaptions: extractedCaptions,
+          publicSents: publicSents,
+          cleanStory: publicSents.join(''),
+          autoNeeds: uniqNeeds
+        };
+      }
+
+      /* 本機抽取式重點摘要：長文自動精簡成適合 FB 閱讀的 2~3 句核心亮點 */
+      function buildExtractiveSocialSummary(publicSents, unitShort, who) {
+        if (!publicSents.length) return '今天在' + unitShort + '看見' + who + '認真投入與自信的笑容！';
+        var full = publicSents.join('');
+        if (full.length <= 130) return full;
+
+        var picked = [publicSents[0]];
+        var highlightKw = /(笑|主動|勇敢|成長|信任|尊嚴|溫暖|安心|進步|開心|感動|嘗試|肯定)/;
+        for (var i = 1; i < publicSents.length - 1; i++) {
+          if (highlightKw.test(publicSents[i]) && picked.join('').length < 105) {
+            picked.push(publicSents[i]);
+            break;
+          }
+        }
+        var last = publicSents[publicSents.length - 1];
+        if (last && picked.indexOf(last) === -1 && picked.join('').length + last.length <= 175) {
+          picked.push(last);
+        }
+        return picked.join('\n');
+      }
+
+      $('btnS3Prev').onclick = function () { goScreen('step2'); };
+      $('btnS3Generate').onclick = function () {
+        buildArticles();
+        goScreen('result');
+        var aiCfg = loadAiConfig();
+        if (aiCfg.gasUrl || aiCfg.apiKey) {
+          runAiSemanticRewrite(aiCfg);
+        } else {
+          showToast('✨ 文章已清洗分流排好！（首頁設定填入 Gemini 金鑰可啟用 AI 深度改寫）');
+        }
+      };
+
+      function buildArticles() {
+        var cfg = ORG_UNITS[appState.pillar];
+        var unit = $('inpUnit').value || cfg.units[0];
+        var unitShort = unit.replace(/（.*）/, '');
+        var author = ($('inpAuthor').value || '第一線服務夥伴').trim();
+        var rawStory = ($('inpStory').value || '').trim() || ('在' + unitShort + '的日常活動裡，服務對象展現了認真投入與自信的笑容。');
+        var who = ($('inpWho').value || '').trim();
+
+        var pre = preprocessStoryInput(rawStory, appState.selectedNeeds, $('inpCustomNeed').value);
+        var publicSents = pre.publicSents.length ? pre.publicSents : [('在' + unitShort + '的陪伴時刻裡，服務對象展現了溫暖笑容與勇敢嘗試。')];
+        var cleanStory = pre.cleanStory || publicSents.join('');
+
+        if (!who) {
+          var m = (cleanStory + pre.extractedCaptions.join('')).match(/(小[\u4e00-\u9fa5]|阿[\u4e00-\u9fa5]|[\u4e00-\u9fa5]{1,2}哥|[\u4e00-\u9fa5]{1,2}姊)/);
+          who = m ? m[1] : (unitShort + '服務對象夥伴');
+        }
+
+        var firstClause = publicSents[0].replace(/[。！？!?\n「」『』]/g, '');
+        var shortHook = firstClause.length > 16 ? firstClause.slice(0, 16) + '…' : firstClause;
+        var title = pre.extractedTitle
+          ? (pre.extractedTitle + '──' + unitShort + '陪伴紀實')
+          : ('看見' + who + '的閃亮時刻──' + unitShort + '溫馨日常紀實');
+
+        var customPhoto = ($('inpPhotoDesc').value || '').trim();
+        var altLines = [];
+        if (customPhoto) {
+          var pClean = customPhoto.replace(/^圖[一1](說明)?[：:]/, '').replace(/。+$/, '');
+          altLines.push('圖一說明：' + (/[左右中前後]/.test(pClean) ? pClean : ('教保員(右)與服務對象' + who + '(左)互動——' + pClean)) + '。');
+        }
+        pre.extractedCaptions.forEach(function (c) { altLines.push(c); });
+        if (!altLines.length) {
+          altLines.push('圖一說明：教保員(右)陪伴服務對象' + who + '(左)參與' + unitShort + '日常活動（' + shortHook + '），展現自信與溫暖互動。');
+        }
+        var altTextBlock = altLines.join('\n');
+
+        var allNeedStr = pre.autoNeeds.join('；');
+        var accCode = cfg.accountCode;
+        if (unit.indexOf('西大') !== -1 || unit.indexOf('竹香北') !== -1 || /蛋捲|餅乾|義賣|愛飛羊/.test(cleanStory + allNeedStr)) {
+          accCode = '50046446';
+        }
+
+        var sdgs = ['SDG10_CRPD平等參與'];
+        if (/蛋捲|餅乾|營養|安素|補體素|餐|切菜|食材/.test(cleanStory + allNeedStr)) sdgs.push('SDG2_營養與永續採購');
+        if (/律動|復健|健康|情緒|彎腰|輔具|老化|懷舊|相簿|相片/.test(cleanStory + allNeedStr)) sdgs.push('SDG3_健康福祉與職安');
+        if (/學習|圖卡|簡報|打擊樂|手作|早療|蠟筆|畫|溝通輔具/.test(cleanStory + allNeedStr)) sdgs.push('SDG4_優質教育與技藝');
+        sdgs.push('SDG5_友善職場AI賦權');
+
+        var isLongArticle = cleanStory.length >= 220;
+        var webBody = isLongArticle
+          ? publicSents.map(function (s, i) { return (i > 0 && i % 3 === 0 ? '\n\n' : '') + s; }).join('')
+          : ('在' + cfg.centerName + unitShort + '的日常陪伴裡，每一個微小的進步都值得被看見與喝采。' + cleanStory + '\n\n仁愛團隊始終秉持「愛主愛人、尊重生命、誠信專業」與《身心障礙者權利公約（CRPD）》自主參與精神，陪伴每位服務對象按著自己的步調探索生活、累積自信，活出有尊嚴與品質的每一天。');
+
+        var webDraft =
+          '【' + unitShort + '最新消息】' + title + '\n\n' +
+          webBody + '\n\n' +
+          '────────────────────\n' +
+          '【官網無障礙 2.1 照片圖說】\n' + altTextBlock + '\n\n' +
+          '【愛心支持資訊】\n' + cfg.accountText;
+
+        var quarterlyCol = /樂團|音樂|蛋捲|餅乾|手作/.test(cleanStory) ? '【愛的樂章】' : (/投票|旅遊|共好|大家/.test(cleanStory) ? '【活動分享】' : '【愛的服務】');
+        var quarterlyBody = isLongArticle
+          ? webBody
+          : ('陪伴是一段彼此溫暖的旅程。近期在' + unitShort + '，' + cleanStory + '\n\n只要給予適切的支持與耐心等待，每位身心障礙朋友都能在熟悉的生活場域裡，綻放屬於自己的生命光芒。');
+
+        var quarterlyDraft =
+          quarterlyCol + title + '\n\n' +
+          quarterlyBody + '\n\n' +
+          '——' + cfg.centerName + unitShort + ' ' + author;
+
+        var socialCore = buildExtractiveSocialSummary(publicSents, unitShort, who);
+        var socialDraft =
+          '❤️ ' + title + '\n\n' +
+          '✨ 今日現場溫暖亮點：\n' +
+          socialCore + '\n\n' +
+          '一起為認真生活的' + who + '與幕後陪伴團隊按個讚打氣吧👏\n' +
+          '#新竹天主教仁愛社會福利基金會 #' + unitShort + ' #用心陪伴用愛服務 #CRPD';
+
+        appState.drafts = {
+          title: title,
+          unit: unit,
+          center: cfg.centerName,
+          author: author,
+          who: who,
+          rawInput: rawStory,
+          cleanStory: cleanStory,
+          web: webDraft,
+          quarterly: quarterlyDraft,
+          social: socialDraft,
+          altText: altTextBlock,
+          needsJoined: allNeedStr || '無額外器材需求（推薦收錄季度亮點故事）',
+          sdgCode: sdgs.join('; '),
+          accountCode: accCode,
+          engineUsed: 'offline_v2'
+        };
+
+        if ($('resultEngineBadge')) {
+          $('resultEngineBadge').textContent = '✓ 完成！已自動清除雜訊、分離私密需求並排好三種文稿（本機強化版）';
+        }
+        appState.activeResultTab = 'web';
+        document.querySelectorAll('[data-rtab]').forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-rtab') === 'web');
+        });
+        $('outEditor').value = appState.drafts.web;
+      }
+
+      /* 方案 A：真實 Gemini 3.5 Flash Lite 語意改寫（支援機構 GAS 代理或個人 API Key） */
+      function buildGeminiPromptPayload() {
+        var d = appState.drafts;
+        var cfg = ORG_UNITS[appState.pillar];
+        return [
+          '你是新竹市天主教仁愛社會福利基金會的專業敘事與服務設計編輯，請嚴格遵守 CRPD 尊嚴敘事（不賣慘、不悲情、保護隱私）與政府無障礙 2.1 規範。',
+          '請將以下老師的原始輸入（可能是 2 句口語，或一篇 600 字長文）進行「真正的語意理解、去雜訊與分眾改寫」，並嚴格回傳 JSON 格式（不要加 markdown 圍欄）：',
+          '{',
+          '  "title": "溫暖吸睛、具生命力的文章標題（14~22字）",',
+          '  "web": "① 官網最新消息正式報導（220~350字，語句流暢有溫度；絕對不可出現缺經費/設備老舊/抱怨等內部私密需求；文末保留分隔線與無障礙2.1照片方位圖說及正確郵局劃撥帳號：' + cfg.accountText + '）",',
+          '  "quarterly": "② 《仁愛之聲》季刊專欄散文（250~380字，第一人稱陪伴者溫暖敘事視角，冠上【愛的服務】或【活動分享】或【愛的樂章】，文末署名：——' + d.center + d.unit + ' ' + d.author + '）",',
+          '  "social": "③ FB 臉書暖心短貼文（100~150字以內！精煉出 1~2 句感動金句與正向呼喚，附 3~4 個仁愛 Hashtag，絕不整篇照貼）",',
+          '  "altText": "符合無障礙 2.1 的方位化照片圖說（例如：圖一說明：教保員(左)陪伴服務對象(右)...；若原文已有圖1/圖2請保留精修）",',
+          '  "internalNeedSummary": "給內部主管／專資部／公事組的私密需求與 ESG 合作切入建議（把老師提到的缺經費／缺器材／桌高吃力／懷舊相片等需求，轉譯成具體可接球的行動或竹科企業 ESG 提案方向；若無需求請寫：無額外器材需求）"',
+          '}',
+          '',
+          '【單位】' + d.center + ' - ' + d.unit,
+          '【撰稿人】' + d.author + '｜【主角化名】' + d.who,
+          '【老師原始輸入故事】\n' + d.rawInput,
+          '【老師額外勾選或輸入的私下需求】\n' + d.needsJoined,
+          '【老師補充照片說明】\n' + (($('inpPhotoDesc').value || '').trim() || d.altText)
+        ].join('\n');
+      }
+
+      function applyAiResultJson(parsed) {
+        if (!parsed || !parsed.web) return false;
+        if (parsed.title) appState.drafts.title = parsed.title;
+        if (parsed.web) appState.drafts.web = parsed.web;
+        if (parsed.quarterly) appState.drafts.quarterly = parsed.quarterly;
+        if (parsed.social) appState.drafts.social = parsed.social;
+        if (parsed.altText) appState.drafts.altText = parsed.altText;
+        if (parsed.internalNeedSummary) appState.drafts.needsJoined = parsed.internalNeedSummary;
+        appState.drafts.engineUsed = 'gemini_2_5_flash';
+
+        $('outEditor').value = appState.drafts[appState.activeResultTab] || appState.drafts.web;
+        if ($('resultEngineBadge')) {
+          $('resultEngineBadge').textContent = '🤖 已由 Gemini 3.5 Flash Lite AI 完成深度語意改寫（三版皆為獨立撰寫文體）';
+        }
+        showToast('✨ Gemini AI 深度語意改寫完成！可切換三個頁籤看看不同文體');
+        return true;
+      }
+
+      function extractJsonFromText(raw) {
+        var cleaned = String(raw || '').replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/, '').trim();
+        try { return JSON.parse(cleaned); } catch (e) {}
+        var s = cleaned.indexOf('{');
+        var eIdx = cleaned.lastIndexOf('}');
+        if (s !== -1 && eIdx > s) {
+          try { return JSON.parse(cleaned.slice(s, eIdx + 1)); } catch (e2) {}
+        }
+        return null;
+      }
+
+      if ($('btnTestAiConfig')) {
+        $('btnTestAiConfig').onclick = function () {
+          var gasUrl = ($('inpGasProxy').value || '').trim();
+          var apiKey = ($('inpGeminiKey').value || '').trim();
+          var box = $('aiTestResultBox');
+          box.style.display = 'block';
+          box.style.background = '#EDF3F8';
+          box.style.color = '#234E6B';
+          if (!gasUrl && !apiKey) {
+            box.textContent = '⚠️ 請先貼入 Gemini API Key（AQ. 或 AIza 開頭）或機構 GAS 網址再測試。';
+            return;
+          }
+          box.textContent = '⏳ 正在測試 Gemini 3.5 Flash Lite 連線…';
+          if (apiKey) {
+            fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-goog-api-key': apiKey
+              },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: '請只回覆「連線成功」四個字' }] }]
+              })
+            }).then(function (r) {
+              return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; });
+            }).then(function (res) {
+              if (res.ok) {
+                box.style.background = '#EAF6F0';
+                box.style.color = '#1B633E';
+                box.textContent = '✅ 連線成功！您的 Gemini 3.5 Flash Lite 金鑰運作正常，請按「💾 儲存設定」即可開始深度改寫！';
+              } else {
+                var msg = (res.body && res.body.error && res.body.error.message) || ('HTTP ' + res.status);
+                box.style.background = '#FFF0F3';
+                box.style.color = '#A62648';
+                box.textContent = '❌ 連線失敗（' + res.status + '）：' + msg;
+              }
+            }).catch(function (err) {
+              box.style.background = '#FFF0F3';
+              box.style.color = '#A62648';
+              box.textContent = '❌ 無法連線至 Gemini API（請確認網路正常）：' + String(err);
+            });
+          } else if (gasUrl) {
+            fetch(gasUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'rewrite', prompt: '{"test": true}' })
+            }).then(function (r) { return r.json(); }).then(function (res) {
+              box.style.background = res && res.ok ? '#EAF6F0' : '#FFF0F3';
+              box.style.color = res && res.ok ? '#1B633E' : '#A62648';
+              box.textContent = res && res.ok ? '✅ 仁愛機構 GAS AI 代理連線成功！' : ('❌ 代理回傳錯誤：' + ((res && res.error) || '未知錯誤'));
+            }).catch(function (err) {
+              box.style.background = '#FFF0F3';
+              box.style.color = '#A62648';
+              box.textContent = '❌ GAS 代理無法連線：' + String(err);
+            });
+          }
+        };
+      }
+
+      function runAiSemanticRewrite(aiCfg) {
+        if ($('resultEngineBadge')) {
+          $('resultEngineBadge').textContent = '⏳ 正在呼叫 Gemini 3.5 Flash Lite 進行深度語意改寫，請稍候 3～5 秒…';
+        }
+        var promptText = buildGeminiPromptPayload();
+
+        if (aiCfg.gasUrl) {
+          fetch(aiCfg.gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'rewrite', prompt: promptText })
+          }).then(function (r) { return r.json(); }).then(function (res) {
+            if (res && res.ok && res.result && applyAiResultJson(res.result)) return;
+            throw new Error((res && res.error) || 'GAS rewrite returned empty');
+          }).catch(function () {
+            if ($('resultEngineBadge')) {
+              $('resultEngineBadge').textContent = '✓ 已使用本機強化版排好文稿（機構 AI 代理目前離線或未回應）';
+            }
+          });
+          return;
+        }
+
+        if (aiCfg.apiKey) {
+          var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
+          fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': aiCfg.apiKey
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: { temperature: 0.65, responseMimeType: 'application/json' }
+            })
+          }).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          }).then(function (data) {
+            var txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+            var parsed = extractJsonFromText(txt);
+            if (!applyAiResultJson(parsed)) throw new Error('Invalid JSON');
+          }).catch(function (err) {
+            if ($('resultEngineBadge')) {
+              $('resultEngineBadge').textContent = '✓ 已使用本機強化版排好文稿（Gemini 回應：' + String(err.message || err) + '）';
+            }
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-rtab]').forEach(function (tab) {
+        tab.onclick = function () {
+          appState.activeResultTab = tab.getAttribute('data-rtab');
+          document.querySelectorAll('[data-rtab]').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          $('outEditor').value = appState.drafts[appState.activeResultTab] || '';
+        };
+      });
+
+      $('outEditor').oninput = function () {
+        appState.drafts[appState.activeResultTab] = $('outEditor').value;
+      };
+
+            $('btnCopyFinal').onclick = function () {
+        var txt = $('outEditor').value;
+        copyTextSafe(txt, '✅ 已複製基礎合規文章！可貼上使用，或點下方綠色按鈕寄出 LINE 協力信');
+      };
+
+      /* 定位 2 核心：一鍵打包仁愛專屬規範＋純淨故事，帶去老師自己習慣的 Gemini / ChatGPT 自由多輪潤稿！ */
+      if ($('btnCopyPersonalAiPrompt')) {
+        $('btnCopyPersonalAiPrompt').onclick = function () {
+          var d = appState.drafts;
+          if (!d.web) buildArticles();
+          var cfg = ORG_UNITS[appState.pillar];
+          var tabLabel = appState.activeResultTab === 'quarterly'
+            ? '《仁愛之聲》季刊專欄散文（第一人稱溫暖陪伴視角，250~350字）'
+            : (appState.activeResultTab === 'social'
+              ? 'FB 臉書暖心短貼文（100~150字以內，精煉金句＋正向呼喚）'
+              : '仁愛官網最新消息正式報導（220~320字，語句流暢溫暖）');
+
+          var promptBundle = [
+            '請擔任「財團法人新竹市天主教仁愛社會福利基金會」的溫暖敘事編輯夥伴，協助我潤飾以下現場故事：',
+            '',
+            '【仁愛組織規範與防呆要求（請嚴格遵守）】',
+            '1. 敘事精神：秉持「愛主愛人、尊重生命、誠信專業」與《身心障礙者權利公約（CRPD）》自主參與理念，溫暖正向、展現服務對象的努力與光彩，絕對不賣慘、不悲情。',
+            '2. 隱私與分流：文內已自動抽離內部器材／支援需求，請勿在公開文章中提及缺器材或抱怨字眼；並維持化名保護隱私。',
+            '3. 目標文體：請先幫我改寫成「' + tabLabel + '」。',
+            '4. 政府無障礙 2.1 規範：文末請保留或優化方位化照片圖說（例如：圖一說明：教保員(左)陪伴服務對象(右)...）：',
+            '   ' + (d.altText || '圖一說明：教保員(右)陪伴服務對象(左)參與日常活動。'),
+            '5. 正確劃撥帳號防呆（請勿混用）：' + cfg.accountText,
+            '',
+            '【本次單位與撰稿人】',
+            d.center + ' — ' + d.unit + '｜撰稿：' + d.author + '｜主角稱呼：' + d.who,
+            '',
+            '【已去雜訊與防洩漏的純淨故事內容】',
+            d.cleanStory,
+            '',
+            '👉 請先給我第一版潤飾稿，接著等我跟你說想怎麼調整語氣、長短或補充現場細節！'
+          ].join('\n');
+
+          copyTextSafe(promptBundle, '✨ 已複製「仁愛合規潤稿指令」！請切到您習慣的 Gemini 或 ChatGPT 貼上就能直接多輪微調');
+        };
+      }
+
+      function createAndSaveCurrentRecord(statusText) {
+        var d = appState.drafts;
+        if (!d.web) buildArticles();
+        var isErgo = /彎腰|桌高|輔具|營養|安素|補體素|斜坡|輪椅/.test(d.needsJoined);
+        var list = loadRecords();
+        var recId = 'RA-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.floor(10 + Math.random() * 89);
+        var rec = {
+          id: recId,
+          date: new Date().toISOString().slice(0, 10),
+          center: d.center,
+          unit: d.unit,
+          author: d.author,
+          who: d.who,
+          story: d.cleanStory,
+          webDraft: d.web,
+          quarterlyDraft: d.quarterly,
+          needs: d.needsJoined,
+          sdgCode: d.sdgCode,
+          accountCode: d.accountCode,
+          altText: d.altText,
+          status: statusText || '已寄出接球信・待主管回信',
+          owner: isErgo ? '專業資源部（治療師／營養師）＋組長' : '公共事務組（分機 1688）＋組長',
+          reply: '接球信已準備好！主管在 LINE 點開您的接球信並按回覆後，點開主管傳回的連結即可自動更新進度。'
+        };
+        list.unshift(rec);
+        saveRecords(list);
+        return rec;
+      }
+
+      $('btnSaveAndSendLine').onclick = function () {
+        var rec = createAndSaveCurrentRecord('📨 已寄出接球信・待主管回信');
+        goScreen('replies');
+        setTimeout(function () {
+          shareLetterToSupervisorViaLine(rec);
+        }, 120);
+      };
+
+      $('btnSaveAndCopyLetter').onclick = function () {
+        var rec = createAndSaveCurrentRecord('📨 已複製接球信・待貼上 LINE');
+        var fullTxt = buildFullLetterMessage(rec);
+        copyTextSafe(fullTxt, '✅ 已存檔並複製整封「接球信＋連結」！請直接切到 LINE 貼上傳送');
+        goScreen('replies');
+      };
+
+      $('btnSaveRecord').onclick = function () {
+        createAndSaveCurrentRecord('已離線存檔・可隨時寄出接球信');
+        showToast('💾 已存入紀錄簿！隨時可點綠色按鈕寄信給主管');
+        goScreen('replies');
+      };
+
+      $('btnEditAgain').onclick = function () { goScreen('step2'); };
+      $('btnWriteAnother').onclick = function () {
+        $('inpWho').value = '';
+        $('inpStory').value = '';
+        $('inpPhotoDesc').value = '';
+        $('inpCustomNeed').value = '';
+        appState.selectedNeeds.clear();
+        document.querySelectorAll('[data-need]').forEach(function (b) { b.classList.remove('selected'); });
+        goScreen('step2');
+      };
+
+      function renderRecordsList() {
+        var list = loadRecords();
+        var box = $('recordsContainer');
+        box.innerHTML = '';
+        list.forEach(function (r) {
+          var div = document.createElement('article');
+          div.className = 'reply-card';
+          var isDone = (r.status.indexOf('到位') !== -1 || r.status.indexOf('已接球') !== -1);
+          div.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">' +
+              '<span class="status-banner ' + (isDone ? 'status-ok' : 'status-wait') + '">' + (isDone ? '✓ ' : '⏳ ') + r.status + '</span>' +
+              '<span style="font-size:0.8rem;color:var(--ra-ink-sub);font-weight:700;">' + r.date + ' · ' + r.id + '</span>' +
+            '</div>' +
+            '<div style="font-size:1.03rem;font-weight:800;margin-bottom:6px;color:var(--ra-rose-primary);">' + r.unit + '｜主角：' + r.who + '（填表：' + r.author + '）</div>' +
+            '<div style="font-size:0.92rem;margin-bottom:8px;"><strong>故事摘要：</strong>' + r.story + '</div>' +
+            '<div style="font-size:0.86rem;color:var(--ra-amber-strong);background:var(--ra-bg-amber);padding:8px 12px;border-radius:10px;margin-bottom:8px;"><strong>🔒 私下反映需求：</strong>' + r.needs + '（對應帳號：' + r.accountCode + '）</div>' +
+            '<div style="font-size:0.88rem;color:var(--ra-green-strong);background:var(--ra-bg-green);padding:10px 12px;border-radius:10px;"><strong>🤝 ' + r.owner + ' 回覆：</strong><br />' + r.reply + '</div>' +
+            '<div class="letter-actions">' +
+              '<button type="button" class="letter-btn" data-sendline="' + r.id + '" style="background:#06C755;color:#FFFFFF;">📨 用 LINE 寄「接球信」給主管</button>' +
+              '<button type="button" class="letter-btn" data-copylink="' + r.id + '" style="background:#FFFFFF;border:1.5px solid var(--ra-ink-main);color:var(--ra-ink-main);">📋 複製整封接球信</button>' +
+            '</div>';
+          box.appendChild(div);
+        });
+
+        box.querySelectorAll('[data-sendline]').forEach(function (btn) {
+          btn.onclick = function () {
+            var id = btn.getAttribute('data-sendline');
+            var target = list.find(function (x) { return x.id === id; });
+            if (target) shareLetterToSupervisorViaLine(target);
+          };
+        });
+
+        box.querySelectorAll('[data-copylink]').forEach(function (btn) {
+          btn.onclick = function () {
+            var id = btn.getAttribute('data-copylink');
+            var target = list.find(function (x) { return x.id === id; });
+            if (!target) return;
+            copyTextSafe(buildFullLetterMessage(target), '✅ 已複製整封接球信與連結！請直接貼到 LINE 給主管點開收信');
+          };
+        });
+      }
+
+      /* 💌 偵測網址是否帶有主管傳回來的 ?reply=... 接球回信封包 */
+      function checkIncomingSupervisorReply() {
+        var params = new URLSearchParams(window.location.search);
+        var token = params.get('reply');
+        if (!token && window.location.hash.indexOf('reply=') !== -1) {
+          token = window.location.hash.split('reply=')[1].split('&')[0];
+        }
+        if (!token) return;
+        var pkt = decodeLetter(token);
+        if (!pkt || !pkt.r) return;
+
+        appState.pendingReplyPacket = pkt;
+        $('envMeta').textContent = '案件編號：' + (pkt.i || '') + '｜單位：' + (pkt.u || '') + ' ' + (pkt.a || '') + '（主角：' + (pkt.w || '') + '）';
+        $('envStatusBadge').textContent = '✓ ' + (pkt.o || '主管／後台團隊') + ' — ' + (pkt.st || '已接球回覆');
+        $('envReplyBody').textContent = pkt.r;
+        $('envNeedEcho').textContent = '🔒 原反映需求：' + (pkt.n || '現場支持需求') + '（核定劃撥帳號：' + (pkt.k || '50037774') + '）';
+        $('replyEnvelopeModal').classList.remove('hidden');
+      }
+
+      $('btnAcceptReply').onclick = function () {
+        var pkt = appState.pendingReplyPacket;
+        if (pkt) {
+          var list = loadRecords();
+          var found = list.find(function (x) { return x.id === pkt.i; });
+          if (found) {
+            found.status = pkt.st || '已接球處理中';
+            found.owner = pkt.o || found.owner;
+            found.accountCode = pkt.k || found.accountCode;
+            found.reply = pkt.r;
+          } else {
+            // 若在群組其他老師的手機點開，也能把這筆已接球閉環案例收進紀錄簿見證成果！
+            list.unshift({
+              id: pkt.i || ('RA-' + Date.now()),
+              date: pkt.d || new Date().toISOString().slice(0, 10),
+              center: '仁愛社會福利基金會',
+              unit: pkt.u || '現場組別',
+              author: pkt.a || '第一線夥伴',
+              who: pkt.w || '服務對象',
+              story: pkt.s || '現場溫暖陪伴故事（已完成跨手機接球回信閉環）',
+              needs: pkt.n || '現場支持需求',
+              sdgCode: 'SDG5_友善職場AI賦權; SDG10_CRPD平等參與',
+              accountCode: pkt.k || '50037774',
+              altText: '',
+              status: pkt.st || '已接球處理中',
+              owner: pkt.o || '後台主管團隊',
+              reply: pkt.r
+            });
+          }
+          saveRecords(list);
+        }
+        $('replyEnvelopeModal').classList.add('hidden');
+        try {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (e) {}
+        goScreen('replies');
+        showToast('🎉 已收下主管回信，紀錄簿狀態已更新為綠燈！');
+      };
+
+      $('btnExportCsv').onclick = function () {
+        var list = loadRecords();
+        var headers = ['紀錄ID', '填寫日期', '服務支柱中心', '組別據點', '填表人', '主角化名', '故事原文', '無障礙2.1照片圖說', '私下反映現場需求(不公開)', '對應仁愛SDGs指標', '分流郵局劃撥帳號', '接球狀態', '主責接球單位', '後台回饋紀錄'];
+        function esc(v) {
+          var s = String(v == null ? '' : v).replace(/"/g, '""');
+          return '"' + s + '"';
+        }
+        var rows = [headers.map(esc).join(',')];
+        list.forEach(function (r) {
+          rows.push([r.id, r.date, r.center, r.unit, r.author, r.who, r.story, r.altText, r.needs, r.sdgCode, r.accountCode, r.status, r.owner, r.reply].map(esc).join(','));
+        });
+        var csvContent = '\uFEFF' + rows.join('\r\n');
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '仁愛故事好幫手_離線匯出後台資料表_' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('📥 已匯出 CSV 檔案，可直接匯入後台總資料庫 Excel 總表！');
+      };
+
+      /* 初始化 */
+      loadSavedProfile();
+      refreshAiConfigUI();
+      $('homeRecordCount').textContent = String(loadRecords().length);
+      checkIncomingSupervisorReply();
+    })();
+  </script>
+</body>
+</html>
