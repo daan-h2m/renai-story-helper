@@ -2197,34 +2197,56 @@
           var btn = $('btnSavePolishedToCloud');
           var origHtml = btn.innerHTML;
           btn.disabled = true;
-          btn.innerHTML = '<span>☁️ 正在另存新版本至雲端（不覆寫舊版）...</span>';
+          btn.innerHTML = '<span>☁️ 檢查雲端舊稿並安全另存中...</span>';
           var authorName = ($('inpAuthor') && $('inpAuthor').value.trim()) ? $('inpAuthor').value.trim() : '現場夥伴';
-          fetch(syncUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'saveDraft',
-              cardId: mapCardCtx.cardId || '',
-              unitId: mapCardCtx.unitId || 'xida',
-              author: authorName,
-              message: ($('inpStory') && $('inpStory').value) ? $('inpStory').value.trim().slice(0, 120) : polished.slice(0, 80),
-              polishedText: polished
-            })
-          })
+          var nowTag = new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+
+          fetch(syncUrl + (syncUrl.indexOf('?') === -1 ? '?t=' : '&t=') + Date.now())
             .then(function (r) { return r.json(); })
+            .catch(function () { return null; })
+            .then(function (getRes) {
+              var isV3 = !!(getRes && Number(getRes.scriptVersion) >= 3);
+              var payloadText = polished;
+              if (!isV3 && getRes && Array.isArray(getRes.cards) && mapCardCtx.cardId) {
+                var existingCard = getRes.cards.find(function (x) { return String(x.id) === String(mapCardCtx.cardId); });
+                var oldText = (existingCard && existingCard.polishedText) ? String(existingCard.polishedText).trim() : '';
+                if (oldText) {
+                  var nextVer = oldText.split('──────────').length + 1;
+                  payloadText = oldText + '\n\n──────────\n\n【第 ' + nextVer + ' 版｜' + nowTag + '｜' + authorName + '】\n' + polished;
+                } else {
+                  payloadText = '【第 1 版｜' + nowTag + '｜' + authorName + '】\n' + polished;
+                }
+              }
+              return fetch(syncUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                  action: 'saveDraft',
+                  cardId: mapCardCtx.cardId || '',
+                  unitId: mapCardCtx.unitId || 'xida',
+                  author: authorName,
+                  message: ($('inpStory') && $('inpStory').value) ? $('inpStory').value.trim().slice(0, 120) : polished.slice(0, 80),
+                  polishedText: payloadText
+                })
+              }).then(function (r) { return r.json(); });
+            })
             .then(function (data) {
               btn.disabled = false;
               btn.innerHTML = origHtml;
               if (data && data.ok) {
-                showToast('🎉 已自動另存新版本至雲端卡片與《故事版本庫》（舊版完整保留）！');
+                if (data.savedCol) {
+                  showToast('🎉 已另存到「' + data.savedCol + ' 欄（第 ' + (data.version || 1) + ' 版）」與《故事版本庫》，原儲存格完全不覆寫！');
+                } else {
+                  showToast('✅ 已自動保留舊版並往下另存！（若要每版分開存到 I/J/K 獨立儲存格，請更新部署 v3 腳本）');
+                }
               } else {
-                showToast('⚠️ 試算表腳本尚未更新至最新版本，請先更新部署一次！');
+                showToast('⚠️ 雲端寫入未成功，請確認 Apps Script 已更新部署為新版本。');
               }
             })
             .catch(function () {
               btn.disabled = false;
               btn.innerHTML = origHtml;
-              showToast('⚠️ 雲端寫入失敗，請確認 Apps Script 已更新部署為新版本。');
+              showToast('⚠️ 雲端寫入失敗，請確認網路與 Apps Script 部署狀態。');
             });
         };
       }
