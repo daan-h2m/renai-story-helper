@@ -682,7 +682,7 @@
           <summary style="cursor:pointer;font-weight:800;color:#234E6B;">🤖 AI 語意改寫引擎設定（<span id="aiModeStatusTag">目前：本機強化離線版</span>）</summary>
           <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
             <div style="background:#EDF3F8;padding:10px 12px;border-radius:10px;font-size:0.82rem;color:#1F1719;line-height:1.55;">
-              <strong>雙軌智慧引擎：</strong>未設定金鑰時自動使用「本機語意清洗＋子句防洩漏＋長文摘要」；填入下方任一項即可啟用 <strong>Gemini 2.5 Flash 真實 AI 深度改寫</strong>（官網／季刊／FB 截然不同文體＋ESG 專業提案）。
+              <strong>雙軌智慧引擎：</strong>未設定金鑰時自動使用「本機語意清洗＋子句防洩漏＋長文摘要」；填入下方任一項即可啟用 <strong>Gemini 3.5 Flash Lite 真實 AI 深度改寫</strong>（官網／季刊／FB 截然不同文體＋ESG 專業提案）。
             </div>
             <div>
               <label for="inpGasProxy" style="display:block;font-weight:800;color:#234E6B;margin-bottom:4px;">模式一（仁愛全院推薦）：機構 Apps Script 代理網址</label>
@@ -1482,7 +1482,7 @@
           tag.textContent = '已啟用：仁愛機構託管 AI（老師免金鑰）';
           tag.style.color = '#1B633E';
         } else if (cfg.apiKey) {
-          tag.textContent = '已啟用：Gemini 2.5 Flash 真實 AI 改寫';
+          tag.textContent = '已啟用：Gemini 3.5 Flash Lite 真實 AI 改寫';
           tag.style.color = '#1B633E';
         } else {
           tag.textContent = '目前：本機強化離線版（可選填 AI）';
@@ -1712,7 +1712,7 @@
         $('outEditor').value = appState.drafts.web;
       }
 
-      /* 方案 A：真實 Gemini 2.5 Flash 語意改寫（支援機構 GAS 代理或個人 API Key） */
+      /* 方案 A：真實 Gemini 3.5 Flash Lite 語意改寫（支援機構 GAS 代理或個人 API Key） */
       function buildGeminiPromptPayload() {
         var d = appState.drafts;
         var cfg = ORG_UNITS[appState.pillar];
@@ -1748,7 +1748,7 @@
 
         $('outEditor').value = appState.drafts[appState.activeResultTab] || appState.drafts.web;
         if ($('resultEngineBadge')) {
-          $('resultEngineBadge').textContent = '🤖 已由 Gemini 2.5 Flash AI 完成深度語意改寫（三版皆為獨立撰寫文體）';
+          $('resultEngineBadge').textContent = '🤖 已由 Gemini 3.5 Flash Lite AI 完成深度語意改寫（三版皆為獨立撰寫文體）';
         }
         showToast('✨ Gemini AI 深度語意改寫完成！可切換三個頁籤看看不同文體');
         return true;
@@ -1777,9 +1777,9 @@
             box.textContent = '⚠️ 請先貼入 Gemini API Key（AQ. 或 AIza 開頭）或機構 GAS 網址再測試。';
             return;
           }
-          box.textContent = '⏳ 正在測試 Gemini 2.5 Flash 連線…';
+          box.textContent = '⏳ 正在測試 Gemini 3.5 Flash Lite 連線…';
           if (apiKey) {
-            fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+            fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -1794,7 +1794,7 @@
               if (res.ok) {
                 box.style.background = '#EAF6F0';
                 box.style.color = '#1B633E';
-                box.textContent = '✅ 連線成功！您的 Gemini 2.5 Flash 金鑰運作正常，請按「💾 儲存設定」即可開始深度改寫！';
+                box.textContent = '✅ 連線成功！您的 Gemini 3.5 Flash Lite 金鑰運作正常，請按「💾 儲存設定」即可開始深度改寫！';
               } else {
                 var msg = (res.body && res.body.error && res.body.error.message) || ('HTTP ' + res.status);
                 box.style.background = '#FFF0F3';
@@ -1826,7 +1826,7 @@
 
       function runAiSemanticRewrite(aiCfg) {
         if ($('resultEngineBadge')) {
-          $('resultEngineBadge').textContent = '⏳ 正在呼叫 Gemini 2.5 Flash 進行深度語意改寫，請稍候 3～5 秒…';
+          $('resultEngineBadge').textContent = '⏳ 正在呼叫 Gemini 3.5 Flash Lite 進行深度語意改寫，請稍候 3～5 秒…';
         }
         var promptText = buildGeminiPromptPayload();
 
@@ -1847,7 +1847,7 @@
         }
 
         if (aiCfg.apiKey) {
-          var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+          var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
           fetch(endpoint, {
             method: 'POST',
             headers: {
