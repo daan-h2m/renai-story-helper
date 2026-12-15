@@ -941,8 +941,8 @@
           id: 'seed_1',
           unitId: 'chenxi',
           status: 'green',
-          message: '阿傑今天主動舉手，帶大家完成了第一幅春天拼貼畫！',
-          updatedAt: '剛剛',
+          message: '（該筆訊息測試用）阿傑今天主動舉手，帶大家完成了第一幅春天拼貼畫！',
+          updatedAt: '示範資料',
           claps: 12,
           catches: []
         },
@@ -950,8 +950,8 @@
           id: 'seed_2',
           unitId: 'xida',
           status: 'yellow',
-          message: '幸福手工蛋捲禮盒想串聯企業義賣，找神隊友一起聊聊！',
-          updatedAt: '10 分鐘前',
+          message: '（該筆訊息測試用）幸福手工蛋捲禮盒想串聯企業義賣，找神隊友一起聊聊！',
+          updatedAt: '示範資料',
           claps: 5,
           catches: []
         },
@@ -959,8 +959,8 @@
           id: 'seed_3',
           unitId: 'early',
           status: 'green',
-          message: '小宇第一次自己握緊湯匙吃完午飯，還對老師比了大拇指！',
-          updatedAt: '25 分鐘前',
+          message: '（該筆訊息測試用）小宇第一次自己握緊湯匙吃完午飯，還對老師比了大拇指！',
+          updatedAt: '示範資料',
           claps: 18,
           catches: []
         },
@@ -968,8 +968,8 @@
           id: 'seed_4',
           unitId: 'home',
           status: 'red',
-          message: '二樓無障礙斜坡止滑條翹起，需要儘快協助檢修！',
-          updatedAt: '15 分鐘前',
+          message: '（該筆訊息測試用）二樓無障礙斜坡止滑條翹起，需要儘快協助檢修！',
+          updatedAt: '示範資料',
           claps: 2,
           catches: []
         },
@@ -977,8 +977,8 @@
           id: 'seed_5',
           unitId: 'public',
           status: 'yellow',
-          message: '正在收集本週暖心花絮，歡迎各據點丟一句亮點給我們！',
-          updatedAt: '40 分鐘前',
+          message: '（該筆訊息測試用）正在收集本週暖心花絮，歡迎各據點丟一句亮點給我們！',
+          updatedAt: '示範資料',
           claps: 7,
           catches: []
         },
@@ -986,8 +986,8 @@
           id: 'seed_6',
           unitId: 'resource',
           status: 'green',
-          message: '新一批圖卡溝通輔具已整理好，各據點隨時可以來領用！',
-          updatedAt: '1 小時前',
+          message: '（該筆訊息測試用）新一批圖卡溝通輔具已整理好，各據點隨時可以來領用！',
+          updatedAt: '示範資料',
           claps: 9,
           catches: []
         }
@@ -1259,6 +1259,13 @@
             ? '<div class="catcher-chip">🤝 <span>' + escapeHtml(latestCatch.who) + ' 接球中</span></div>'
             : '';
 
+          const isTestCard = String(c.id || '').indexOf('seed_') === 0 ||
+            String(c.updatedAt || '') === '示範資料' ||
+            /測試用|示範/.test(String(c.message || ''));
+          const testChipHtml = isTestCard
+            ? '<div class="catcher-chip" style="color:#6D28D9;border-color:#DDD6FE;background:#F5F3FF;">🧪 <span>該筆訊息測試用</span></div>'
+            : '';
+
           const storyCount = (c.polishedText && c.polishedText.trim())
             ? c.polishedText.trim().split('──────────').length
             : 0;
@@ -1277,7 +1284,7 @@
               '</div>' +
               '<p class="card-msg">' + escapeHtml(c.message) + '</p>' +
               '<div class="card-meta-row">' +
-                '<div style="display:flex;gap:5px;flex-wrap:wrap;min-width:0;">' + catcherHtml + storyChipHtml + '</div>' +
+                '<div style="display:flex;gap:5px;flex-wrap:wrap;min-width:0;">' + testChipHtml + catcherHtml + storyChipHtml + '</div>' +
                 '<span class="card-time">' + escapeHtml(c.updatedAt || '') + '</span>' +
               '</div>' +
             '</div>' +
