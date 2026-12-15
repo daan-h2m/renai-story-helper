@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <title>仁愛服務溫度地圖</title>
+  <link rel="icon" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --ink: #292524;
+      --muted: #78716C;
+      --brand: #E05A2B;
+      --brand-soft: #FFF1EB;
+
+      --green-bg: #ECFDF5;
+      --green-border: #6EE7B7;
+      --green-accent: #059669;
+      --green-pill: #D1FAE5;
+
+      --yellow-bg: #FFFBEB;
+      --yellow-border: #FCD34D;
+      --yellow-accent: #D97706;
+      --yellow-pill: #FEF3C7;
+
+      --red-bg: #FEF2F2;
+      --red-border: #FCA5A5;
+      --red-accent: #DC2626;
+      --red-pill: #FEE2E2;
+
+      --radius: 22px;
+      --shadow: 0 8px 24px rgba(41, 37, 36, 0.06);
+      --font-scale: 1;
+    }
+
+    body.large-text {
+      --font-scale: 1.15;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      padding-bottom: 108px;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.45;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 251, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(41, 37, 36, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #FF8A5B, #E05A2B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(224, 90, 43, 0.25);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid rgba(41, 37, 36, 0.12);
+      background: var(--surface);
+      color: var(--ink);
+      height: 36px;
+      min-width: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      border: 1.5px solid rgba(41, 37, 36, 0.1);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill .cnt {
+      background: rgba(41, 37, 36, 0.07);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .filter-pill.active .cnt {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* 6-Block Map Grid */
+    .map-wrap {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .block-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .block-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .unit-card {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 14px;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 218px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    .unit-card:active {
+      transform: scale(0.98);
+    }
+
+    .unit-card.status-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .unit-card.status-yellow {
+      background: var(--yellow-bg);
+      border-color: var(--yellow-border);
+    }
+
+    .unit-card.status-red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      animation: softPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(220, 38, 38, 0.10); }
+      50% { box-shadow: 0 8px 28px rgba(220, 38, 38, 0.24); }
+    }
+
+    @keyframes popFlip {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .unit-card.just-updated {
+      animation: popFlip 0.45s ease;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .unit-identity {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .unit-emoji {
+      font-size: calc(22px * var(--font-scale));
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .unit-name {
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .light-badge {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .status-green .light-badge {
+      background: var(--green-pill);
+      color: var(--green-accent);
+    }
+    .status-yellow .light-badge {
+      background: var(--yellow-pill);
+      color: var(--yellow-accent);
+    }
+    .status-red .light-badge {
+      background: var(--red-pill);
+      color: var(--red-accent);
+    }
+
+    .card-msg {
+      font-size: calc(14.5px * var(--font-scale));
+      color: #44403C;
+      margin: 0 0 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .catcher-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(41, 37, 36, 0.1);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 700;
+      color: #0F766E;
+      margin-bottom: 10px;
+      max-width: 100%;
+    }
+
+    .catcher-chip span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-action-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-card {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 10px;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-card:active {
+      transform: scale(0.95);
+    }
+
+    .btn-clap {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--green-accent);
+      border: 1.5px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-catch-yellow {
+      background: #F59E0B;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-catch-red {
+      background: #EF4444;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-flip-green {
+      background: #10B981;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+
+    /* Floating Add Light Button */
+    .fab-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 20px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .fab {
+      pointer-events: auto;
+      border: none;
+      background: linear-gradient(135deg, #FF7A45, #E05A2B);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(224, 90, 43, 0.36);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.14s ease;
+    }
+
+    .fab:active {
+      transform: scale(0.95);
+    }
+
+    /* Bottom Sheet Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px 26px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.16);
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .sheet {
+        border-radius: 26px;
+        padding: 24px 22px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-btn {
+      border: none;
+      background: #F5F5F4;
+      color: var(--ink);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-box {
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .detail-box.green { background: var(--green-bg); border: 1.5px solid var(--green-border); }
+    .detail-box.yellow { background: var(--yellow-bg); border: 1.5px solid var(--yellow-border); }
+    .detail-box.red { background: var(--red-bg); border: 1.5px solid var(--red-border); }
+
+    .detail-text {
+      font-size: calc(16.5px * var(--font-scale));
+      font-weight: 600;
+      color: var(--ink);
+      margin: 8px 0 6px;
+    }
+
+    .detail-time {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--muted);
+    }
+
+    .section-label {
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 800;
+      color: var(--muted);
+      margin: 14px 0 8px;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pick-chip {
+      border: 1.5px solid #E7E5E4;
+      background: #FAFAF9;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .pick-chip.selected {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .light-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .light-pick {
+      border: 2px solid #E7E5E4;
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 6px;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .light-pick.selected.g { background: var(--green-bg); border-color: var(--green-accent); color: var(--green-accent); }
+    .light-pick.selected.y { background: var(--yellow-bg); border-color: var(--yellow-accent); color: var(--yellow-accent); }
+    .light-pick.selected.r { background: var(--red-bg); border-color: var(--red-accent); color: var(--red-accent); }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .qr-chip {
+      border: 1px solid #E7E5E4;
+      background: #FAFAF9;
+      color: #44403C;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qr-chip:active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .text-input {
+      width: 100%;
+      border: 1.5px solid #D6D3D1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: calc(15.5px * var(--font-scale));
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+      resize: none;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--brand);
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 800;
+      color: #fff;
+      background: var(--brand);
+      cursor: pointer;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .primary-btn.green { background: #10B981; }
+    .primary-btn.amber { background: #F59E0B; }
+    .primary-btn.red { background: #EF4444; }
+    .primary-btn:active { transform: scale(0.98); }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .log-item {
+      background: #FAFAF9;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: calc(13.5px * var(--font-scale));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .log-who {
+      font-weight: 800;
+      color: #0F766E;
+    }
+
+    .quiet-tools {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed #E7E5E4;
+      display: flex;
+      gap: 8px;
+    }
+
+    .quiet-btn {
+      flex: 1;
+      border: 1px solid #E7E5E4;
+      background: #FAFAF9;
+      color: #57534E;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(41, 37, 36, 0.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Floating Celebration Particles */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 26px;
+      animation: floatUp 0.95s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(-50%, -86px) scale(1.35); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🧡</div>
+        <h1 class="brand-title">仁愛服務溫度地圖</h1>
+      </div>
+      <div class="top-actions">
+        <button id="fontToggleBtn" class="icon-btn" type="button" aria-label="切換大字體">字+</button>
+        <button id="resetBtn" class="icon-btn" type="button" aria-label="重置示範">↺</button>
+      </div>
+    </div>
+    <div id="filterBar" class="filter-bar" role="tablist" aria-label="燈號篩選"></div>
+  </header>
+
+  <main class="map-wrap">
+    <div id="blockGrid" class="block-grid"></div>
+  </main>
+
+  <div class="fab-wrap">
+    <button id="openAddBtn" class="fab" type="button">
+      <span>＋</span>
+      <span>點亮一盞燈</span>
+    </button>
+  </div>
+
+  <!-- Detail & Catch Modal -->
+  <div id="detailBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div id="detailSheet" class="sheet"></div>
+  </div>
+
+  <!-- Add Light Modal -->
+  <div id="addBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div id="addSheet" class="sheet"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'renai_pulse_map_state_v1';
+
+      const LIGHT_META = {
+        green: { dot: '🟢', label: '星光', pill: '🟢 星光', btnText: '亮點星光' },
+        yellow: { dot: '🟡', label: '找隊友', pill: '🟡 找隊友', btnText: '找神隊友' },
+        red: { dot: '🔴', label: '需支援', pill: '🔴 需支援', btnText: '現場需支援' }
+      };
+
+      const QUICK_CATCH_REPLIES = {
+        yellow: ['我來協助聯絡！', '我們組有資源！', '下午找你聊聊！', '這球我先接下！'],
+        red: ['馬上過去看看！', '已聯絡廠商檢修！', '我先帶備品過去！', '現場支援中！']
+      };
+
+      const QUICK_POST_IDEAS = {
+        green: [
+          '阿霖今天主動向大家打招呼，笑得超開心！',
+          '烘焙課大家合力完成 30 盒幸福手工蛋捲！',
+          '小晴第一次獨立完成拼圖，開心地拍手歡呼！'
+        ],
+        yellow: [
+          '想找跨組夥伴一起討論下個月義賣攤位點子！',
+          '教室想借用感統教具，請問哪個據點有空檔？',
+          '這週有很棒的創作照片，歡迎公事組來挑圖！'
+        ],
+        red: [
+          '教室冷氣滴水，需要協助檢修與鋪防滑墊！',
+          '無障礙坡道扶手有些鬆動，請協助儘快查看！',
+          '明天外出活動臨時少一位協助人力，急尋支援！'
+        ]
+      };
+
+      const DEFAULT_UNITS = [
+        {
+          id: 'chenxi',
+          name: '晨曦展藝組',
+          emoji: '☀️',
+          status: 'green',
+          message: '阿傑今天主動舉手，帶大家完成了第一幅春天拼貼畫！',
+          updatedAt: '剛剛',
+          claps: 12,
+          catches: []
+        },
+        {
+          id: 'xida',
+          name: '西大據點',
+          emoji: '🥚',
+          status: 'yellow',
+          message: '幸福手工蛋捲禮盒想串聯企業義賣，找神隊友一起聊聊！',
+          updatedAt: '10 分鐘前',
+          claps: 5,
+          catches: []
+        },
+        {
+          id: 'early',
+          name: '早療中心',
+          emoji: '🌱',
+          status: 'green',
+          message: '小宇第一次自己握緊湯匙吃完午飯，還對老師比了大拇指！',
+          updatedAt: '25 分鐘前',
+          claps: 18,
+          catches: []
+        },
+        {
+          id: 'home',
+          name: '愛心家園',
+          emoji: '🏡',
+          status: 'red',
+          message: '二樓無障礙斜坡止滑條翹起，需要儘快協助檢修！',
+          updatedAt: '15 分鐘前',
+          claps: 2,
+          catches: []
+        },
+        {
+          id: 'public',
+          name: '公事組',
+          emoji: '📣',
+          status: 'yellow',
+          message: '正在收集本週暖心花絮，歡迎各據點丟一句亮點給我們！',
+          updatedAt: '40 分鐘前',
+          claps: 7,
+          catches: []
+        },
+        {
+          id: 'resource',
+          name: '專資部',
+          emoji: '🛠️',
+          status: 'green',
+          message: '新一批圖卡溝通輔具已整理好，各據點隨時可以來領用！',
+          updatedAt: '1 小時前',
+          claps: 9,
+          catches: []
+        }
+      ];
+
+      let units = loadState();
+      let activeFilter = 'all';
+      let openUnitId = null;
+      let catchMode = false;
+      let selectedCatcherUnit = '公事組';
+      let addState = { unitId: 'xida', status: 'green', message: '' };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length === 6) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_UNITS));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(units));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2000);
+      }
+
+      function burstParticles(emoji, x, y, count) {
+        const cx = x || window.innerWidth / 2;
+        const cy = y || window.innerHeight / 2;
+        const total = count || 4;
+        for (let i = 0; i < total; i++) {
+          const span = document.createElement('span');
+          span.className = 'particle';
+          span.textContent = emoji;
+          const offsetX = (Math.random() - 0.5) * 90;
+          const offsetY = (Math.random() - 0.5) * 30;
+          span.style.left = (cx + offsetX) + 'px';
+          span.style.top = (cy + offsetY) + 'px';
+          span.style.animationDelay = (i * 0.05) + 's';
+          document.body.appendChild(span);
+          setTimeout(function () { span.remove(); }, 1050);
+        }
+      }
+
+      function renderFilters() {
+        const counts = {
+          all: units.length,
+          green: units.filter(function (u) { return u.status === 'green'; }).length,
+          yellow: units.filter(function (u) { return u.status === 'yellow'; }).length,
+          red: units.filter(function (u) { return u.status === 'red'; }).length
+        };
+
+        const items = [
+          { key: 'all', text: '全部', count: counts.all },
+          { key: 'green', text: '🟢 星光', count: counts.green },
+          { key: 'yellow', text: '🟡 找隊友', count: counts.yellow },
+          { key: 'red', text: '🔴 需支援', count: counts.red }
+        ];
+
+        const bar = document.getElementById('filterBar');
+        bar.innerHTML = items.map(function (it) {
+          return '<button type="button" class="filter-pill ' + (activeFilter === it.key ? 'active' : '') + '" data-filter="' + it.key + '">' +
+            '<span>' + it.text + '</span>' +
+            '<span class="cnt">' + it.count + '</span>' +
+            '</button>';
+        }).join('');
+
+        bar.querySelectorAll('.filter-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeFilter = btn.getAttribute('data-filter');
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid(updatedId) {
+        const grid = document.getElementById('blockGrid');
+        const list = activeFilter === 'all'
+          ? units
+          : units.filter(function (u) { return u.status === activeFilter; });
+
+        grid.innerHTML = list.map(function (u) {
+          const meta = LIGHT_META[u.status];
+          const latestCatch = u.catches && u.catches.length ? u.catches[0] : null;
+          let actionHtml = '';
+
+          if (u.status === 'green') {
+            actionHtml = '<button type="button" class="btn-card btn-clap" data-action="clap" data-id="' + u.id + '">❤️ 拍拍手 <span>' + u.claps + '</span></button>';
+          } else if (latestCatch) {
+            actionHtml = '<button type="button" class="btn-card btn-flip-green" data-action="flip" data-id="' + u.id + '">✨ 轉回綠燈</button>';
+          } else if (u.status === 'yellow') {
+            actionHtml = '<button type="button" class="btn-card btn-catch-yellow" data-action="catch" data-id="' + u.id + '">🙋 我來接球</button>';
+          } else {
+            actionHtml = '<button type="button" class="btn-card btn-catch-red" data-action="catch" data-id="' + u.id + '">🙋 我來馳援</button>';
+          }
+
+          const catcherHtml = latestCatch
+            ? '<div class="catcher-chip">🤝 <span>' + escapeHtml(latestCatch.who) + ' 接球中</span></div>'
+            : '';
+
+          return '<article class="unit-card status-' + u.status + (updatedId === u.id ? ' just-updated' : '') + '" data-unit-id="' + u.id + '">' +
+            '<div>' +
+              '<div class="card-top">' +
+                '<div class="unit-identity">' +
+                  '<span class="unit-emoji" aria-hidden="true">' + u.emoji + '</span>' +
+                  '<div class="unit-name">' + escapeHtml(u.name) + '</div>' +
+                '</div>' +
+                '<span class="light-badge">' + meta.pill + '</span>' +
+              '</div>' +
+              '<p class="card-msg">' + escapeHtml(u.message) + '</p>' +
+              catcherHtml +
+            '</div>' +
+            '<div class="card-action-row">' + actionHtml + '</div>' +
+          '</article>';
+        }).join('');
+
+        grid.querySelectorAll('.unit-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            openDetail(card.getAttribute('data-unit-id'), false);
+          });
+        });
+
+        grid.querySelectorAll('[data-action]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-id');
+            const act = btn.getAttribute('data-action');
+            const rect = btn.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top;
+
+            if (act === 'clap') {
+              handleClap(id, cx, cy);
+            } else if (act === 'catch') {
+              openDetail(id, true);
+            } else if (act === 'flip') {
+              handleFlipToGreen(id, cx, cy);
+            }
+          });
+        });
+      }
+
+      function handleClap(unitId, x, y) {
+        const u = units.find(function (item) { return item.id === unitId; });
+        if (!u) return;
+        u.claps += 1;
+        saveState();
+        burstParticles('❤️', x, y, 4);
+        renderGrid();
+        if (openUnitId === unitId) renderDetailSheet();
+        showToast('已送出拍拍手給 ' + u.name + ' ❤️');
+      }
+
+      function handleFlipToGreen(unitId, x, y) {
+        const u = units.find(function (item) { return item.id === unitId; });
+        if (!u) return;
+        const helper = u.catches && u.catches.length ? u.catches[0].who : '團隊夥伴';
+        u.status = 'green';
+        u.message = '✨ 與「' + helper + '」攜手完成！原事項已順利解決。';
+        u.updatedAt = '剛剛';
+        u.claps += 1;
+        u.catches = [];
+        saveState();
+        burstParticles('🎉', x, y, 7);
+        burstParticles('✨', x, y, 5);
+        renderFilters();
+        renderGrid(unitId);
+        closeDetail();
+        showToast(u.name + ' 已點亮綠燈 ✨');
+      }
+
+      function openDetail(unitId, startCatch) {
+        openUnitId = unitId;
+        catchMode = !!startCatch;
+        const u = units.find(function (item) { return item.id === unitId; });
+        if (u) {
+          const otherUnit = units.find(function (item) { return item.id !== unitId; });
+          if (selectedCatcherUnit === u.name && otherUnit) {
+            selectedCatcherUnit = otherUnit.name;
+          }
+        }
+        renderDetailSheet();
+        document.getElementById('detailBackdrop').classList.add('open');
+      }
+
+      function closeDetail() {
+        openUnitId = null;
+        catchMode = false;
+        document.getElementById('detailBackdrop').classList.remove('open');
+      }
+
+      function renderDetailSheet() {
+        const u = units.find(function (item) { return item.id === openUnitId; });
+        if (!u) return;
+        const meta = LIGHT_META[u.status];
+        const sheet = document.getElementById('detailSheet');
+        const hasCatch = u.catches && u.catches.length > 0;
+
+        let mainActionHtml = '';
+
+        if (u.status === 'green') {
+          mainActionHtml =
+            '<button type="button" id="sheetClapBtn" class="primary-btn green">❤️ 送出拍拍手（' + u.claps + '）</button>' +
+            '<button type="button" id="sheetUpdateBtn" class="quiet-btn" style="width:100%;margin-top:8px;">🔄 幫 ' + escapeHtml(u.name) + ' 換一盞燈</button>';
+        } else if (catchMode) {
+          const unitChips = units.map(function (item) {
+            return '<button type="button" class="pick-chip ' + (selectedCatcherUnit === item.name ? 'selected' : '') + '" data-catcher="' + escapeHtml(item.name) + '">' +
+              item.emoji + ' ' + escapeHtml(item.name) +
+            '</button>';
+          }).join('');
+
+          const qrs = (QUICK_CATCH_REPLIES[u.status] || QUICK_CATCH_REPLIES.yellow).map(function (txt) {
+            return '<button type="button" class="qr-chip" data-qr="' + escapeHtml(txt) + '">' + escapeHtml(txt) + '</button>';
+          }).join('');
+
+          mainActionHtml =
+            '<div class="section-label">你是哪一個單位？</div>' +
+            '<div class="chip-grid">' + unitChips + '</div>' +
+            '<div class="section-label">留一句接球回應</div>' +
+            '<div class="quick-replies">' + qrs + '</div>' +
+            '<textarea id="catchNoteInput" class="text-input" rows="2" placeholder="寫一句暖心回應（可留白直接接球）"></textarea>' +
+            '<button type="button" id="confirmCatchBtn" class="primary-btn ' + (u.status === 'red' ? 'red' : 'amber') + '">🤝 確認接球！</button>';
+        } else {
+          if (hasCatch) {
+            mainActionHtml =
+              '<button type="button" id="sheetFlipBtn" class="primary-btn green">✨ 處理好了，翻回綠燈！</button>' +
+              '<button type="button" id="sheetMoreCatchBtn" class="quiet-btn" style="width:100%;margin-top:8px;">🙋 再加一位神隊友接球</button>';
+          } else {
+            mainActionHtml =
+              '<button type="button" id="sheetStartCatchBtn" class="primary-btn ' + (u.status === 'red' ? 'red' : 'amber') + '">' +
+              (u.status === 'red' ? '🙋 我來馳援接球' : '🙋 我來接球') +
+              '</button>';
+          }
+        }
+
+        const catchesHtml = hasCatch
+          ? '<div class="section-label">🤝 接球動態</div><div class="log-list">' +
+            u.catches.map(function (c) {
+              return '<div class="log-item"><div><span class="log-who">' + escapeHtml(c.who) + '</span>：' + escapeHtml(c.note) + '</div><span class="detail-time">' + escapeHtml(c.time) + '</span></div>';
+            }).join('') +
+            '</div>'
+          : '';
+
+        sheet.innerHTML =
+          '<div class="sheet-head">' +
+            '<div class="sheet-title"><span>' + u.emoji + '</span><span>' + escapeHtml(u.name) + '</span></div>' +
+            '<button type="button" id="closeDetailBtn" class="close-btn" aria-label="關閉">✕</button>' +
+          '</div>' +
+          '<div class="detail-box ' + u.status + '">' +
+            '<span class="light-badge">' + meta.pill + '</span>' +
+            '<div class="detail-text">' + escapeHtml(u.message) + '</div>' +
+            '<div class="detail-time">更新於 ' + escapeHtml(u.updatedAt) + ' · ❤️ ' + u.claps + '</div>' +
+          '</div>' +
+          catchesHtml +
+          mainActionHtml +
+          '<div class="quiet-tools">' +
+            '<button type="button" id="shareLineBtn" class="quiet-btn">💬 傳到 LINE</button>' +
+            '<button type="button" id="copyAiBtn" class="quiet-btn">✨ 複製給 AI 潤稿</button>' +
+          '</div>';
+
+        document.getElementById('closeDetailBtn').addEventListener('click', closeDetail);
+
+        const clapBtn = document.getElementById('sheetClapBtn');
+        if (clapBtn) {
+          clapBtn.addEventListener('click', function (e) {
+            handleClap(u.id, e.clientX, e.clientY);
+          });
+        }
+
+        const updateBtn = document.getElementById('sheetUpdateBtn');
+        if (updateBtn) {
+          updateBtn.addEventListener('click', function () {
+            closeDetail();
+            openAddModal(u.id);
+          });
+        }
+
+        const startCatchBtn = document.getElementById('sheetStartCatchBtn');
+        if (startCatchBtn) {
+          startCatchBtn.addEventListener('click', function () {
+            catchMode = true;
+            renderDetailSheet();
+          });
+        }
+
+        const moreCatchBtn = document.getElementById('sheetMoreCatchBtn');
+        if (moreCatchBtn) {
+          moreCatchBtn.addEventListener('click', function () {
+            catchMode = true;
+            renderDetailSheet();
+          });
+        }
+
+        const flipBtn = document.getElementById('sheetFlipBtn');
+        if (flipBtn) {
+          flipBtn.addEventListener('click', function (e) {
+            handleFlipToGreen(u.id, e.clientX, e.clientY);
+          });
+        }
+
+        sheet.querySelectorAll('[data-catcher]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedCatcherUnit = btn.getAttribute('data-catcher');
+            sheet.querySelectorAll('[data-catcher]').forEach(function (b) {
+              b.classList.toggle('selected', b.getAttribute('data-catcher') === selectedCatcherUnit);
+            });
+          });
+        });
+
+        sheet.querySelectorAll('[data-qr]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const inp = document.getElementById('catchNoteInput');
+            if (inp) inp.value = btn.getAttribute('data-qr');
+          });
+        });
+
+        const confirmBtn = document.getElementById('confirmCatchBtn');
+        if (confirmBtn) {
+          confirmBtn.addEventListener('click', function (e) {
+            const inp = document.getElementById('catchNoteInput');
+            const note = (inp && inp.value.trim()) ? inp.value.trim() : '這球我來接，馬上協助！';
+            u.catches.unshift({
+              who: selectedCatcherUnit,
+              note: note,
+              time: '剛剛'
+            });
+            saveState();
+            burstParticles('🤝', e.clientX, e.clientY, 6);
+            catchMode = false;
+            renderGrid(u.id);
+            renderDetailSheet();
+            showToast(selectedCatcherUnit + ' 已接球 🤝');
+          });
+        }
+
+        document.getElementById('shareLineBtn').addEventListener('click', function () {
+          const catchLine = u.catches && u.catches.length
+            ? '\n🤝 接球夥伴：' + u.catches[0].who + '（' + u.catches[0].note + '）'
+            : '';
+          const text = '【仁愛服務溫度地圖】\n' +
+            u.emoji + ' ' + u.name + '｜' + meta.pill + '\n' +
+            u.message + catchLine;
+          window.open('https://line.me/R/msg/text/?' + encodeURIComponent(text), '_blank');
+        });
+
+        document.getElementById('copyAiBtn').addEventListener('click', function () {
+          const prompt = [
+            '請以財團法人新竹市天主教仁愛社會福利基金會的溫暖、尊重生命與 CRPD 自主精神，幫我把以下現場紀錄潤飾成一篇適合官網或粉專的簡短溫暖貼文（約 150 字，並附上 1 句照片圖說）：',
+            '',
+            '單位：' + u.name,
+            '內容：' + u.message
+          ].join('\n');
+          copyText(prompt, '已複製！直接貼給你的 AI 即可 ✨');
+        });
+      }
+
+      function openAddModal(presetUnitId) {
+        addState = {
+          unitId: presetUnitId || 'chenxi',
+          status: 'green',
+          message: ''
+        };
+        renderAddSheet();
+        document.getElementById('addBackdrop').classList.add('open');
+      }
+
+      function closeAddModal() {
+        document.getElementById('addBackdrop').classList.remove('open');
+      }
+
+      function renderAddSheet() {
+        const sheet = document.getElementById('addSheet');
+        const unitChips = units.map(function (u) {
+          return '<button type="button" class="pick-chip ' + (addState.unitId === u.id ? 'selected' : '') + '" data-add-unit="' + u.id + '">' +
+            u.emoji + ' ' + escapeHtml(u.name) +
+          '</button>';
+        }).join('');
+
+        const ideas = (QUICK_POST_IDEAS[addState.status] || []).map(function (txt) {
+          return '<button type="button" class="qr-chip" data-idea="' + escapeHtml(txt) + '">' + escapeHtml(txt) + '</button>';
+        }).join('');
+
+        sheet.innerHTML =
+          '<div class="sheet-head">' +
+            '<div class="sheet-title">✨ 點亮一盞燈</div>' +
+            '<button type="button" id="closeAddBtn" class="close-btn" aria-label="關閉">✕</button>' +
+          '</div>' +
+          '<div class="section-label">1. 哪一個據點／組別？</div>' +
+          '<div class="chip-grid">' + unitChips + '</div>' +
+          '<div class="section-label">2. 想亮什麼燈？</div>' +
+          '<div class="light-grid">' +
+            '<button type="button" class="light-pick g ' + (addState.status === 'green' ? 'selected' : '') + '" data-add-status="green"><span>🟢</span><span>亮點星光</span></button>' +
+            '<button type="button" class="light-pick y ' + (addState.status === 'yellow' ? 'selected' : '') + '" data-add-status="yellow"><span>🟡</span><span>找神隊友</span></button>' +
+            '<button type="button" class="light-pick r ' + (addState.status === 'red' ? 'selected' : '') + '" data-add-status="red"><span>🔴</span><span>現場需支援</span></button>' +
+          '</div>' +
+          '<div class="section-label">3. 寫一句話</div>' +
+          '<div class="quick-replies">' + ideas + '</div>' +
+          '<textarea id="addMsgInput" class="text-input" rows="3" placeholder="用一句話分享今天發生的小事或需求...">' + escapeHtml(addState.message) + '</textarea>' +
+          '<button type="button" id="submitAddBtn" class="primary-btn">點亮地圖 ✨</button>';
+
+        document.getElementById('closeAddBtn').addEventListener('click', closeAddModal);
+
+        sheet.querySelectorAll('[data-add-unit]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            addState.unitId = btn.getAttribute('data-add-unit');
+            sheet.querySelectorAll('[data-add-unit]').forEach(function (b) {
+              b.classList.toggle('selected', b.getAttribute('data-add-unit') === addState.unitId);
+            });
+          });
+        });
+
+        sheet.querySelectorAll('[data-add-status]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const inp = document.getElementById('addMsgInput');
+            if (inp) addState.message = inp.value;
+            addState.status = btn.getAttribute('data-add-status');
+            renderAddSheet();
+          });
+        });
+
+        sheet.querySelectorAll('[data-idea]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const inp = document.getElementById('addMsgInput');
+            const val = btn.getAttribute('data-idea');
+            addState.message = val;
+            if (inp) inp.value = val;
+          });
+        });
+
+        document.getElementById('submitAddBtn').addEventListener('click', function (e) {
+          const inp = document.getElementById('addMsgInput');
+          const msg = inp ? inp.value.trim() : '';
+          if (!msg) {
+            showToast('請先寫一句話，或點上方範例喔！');
+            if (inp) inp.focus();
+            return;
+          }
+          const u = units.find(function (item) { return item.id === addState.unitId; });
+          if (!u) return;
+          u.status = addState.status;
+          u.message = msg;
+          u.updatedAt = '剛剛';
+          u.catches = [];
+          if (addState.status === 'green') u.claps = Math.max(u.claps, 1);
+          saveState();
+          activeFilter = 'all';
+          renderFilters();
+          renderGrid(u.id);
+          closeAddModal();
+          burstParticles(LIGHT_META[addState.status].dot, e.clientX, e.clientY, 6);
+          showToast(u.name + ' 已亮起 ' + LIGHT_META[addState.status].pill);
+        });
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('請手動複製內容');
+        }
+        ta.remove();
+      }
+
+      // Global Controls
+      document.getElementById('openAddBtn').addEventListener('click', function () {
+        openAddModal();
+      });
+
+      document.getElementById('fontToggleBtn').addEventListener('click', function () {
+        const isLarge = document.body.classList.toggle('large-text');
+        this.classList.toggle('active', isLarge);
+        this.textContent = isLarge ? '字-' : '字+';
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        if (confirm('要恢復初始示範燈號嗎？')) {
+          units = JSON.parse(JSON.stringify(DEFAULT_UNITS));
+          saveState();
+          activeFilter = 'all';
+          renderFilters();
+          renderGrid();
+          showToast('已恢復初始示範地圖');
+        }
+      });
+
+      document.getElementById('detailBackdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeDetail();
+      });
+
+      document.getElementById('addBackdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeAddModal();
+      });
+
+      // Init
+      renderFilters();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
