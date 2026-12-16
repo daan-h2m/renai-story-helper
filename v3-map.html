@@ -1102,8 +1102,9 @@
           .then(function (r) { return r.json(); })
           .then(function (data) {
             if (data && data.ok && Array.isArray(data.cards)) {
-              if (data.cards.length > 0) {
-                cards = data.cards;
+              const frontline = data.cards.filter(function (c) { return c.unitId !== 'shared_esg'; });
+              if (frontline.length > 0) {
+                cards = frontline;
                 saveLocalCards();
               }
               renderAll();
@@ -1127,10 +1128,13 @@
         })
           .then(function (r) { return r.json(); })
           .then(function (data) {
-            if (data && data.ok && Array.isArray(data.cards) && data.cards.length) {
-              cards = data.cards;
-              saveLocalCards();
-              renderAll();
+            if (data && data.ok && Array.isArray(data.cards)) {
+              const frontline = data.cards.filter(function (c) { return c.unitId !== 'shared_esg'; });
+              if (frontline.length) {
+                cards = frontline;
+                saveLocalCards();
+                renderAll();
+              }
             }
             if (onDone) onDone();
           })
