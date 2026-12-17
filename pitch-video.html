@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <title>仁愛服務溫度地圖｜30 秒介紹短片</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --ink: #292524;
+      --muted: #78716C;
+      --brand: #EA8928;
+      --brand-deep: #C2410C;
+      --brand-rose: #C23E62;
+      --brand-soft: #FFF3E6;
+      --border: #E7E5E4;
+      --shadow: 0 12px 32px rgba(41, 37, 36, 0.10);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      padding-bottom: 40px;
+    }
+
+    .topbar {
+      background: rgba(255, 251, 245, 0.94);
+      border-bottom: 1.5px solid rgba(234, 137, 40, 0.18);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand svg { width: 36px; height: 36px; flex-shrink: 0; }
+    .brand-org { display: block; font-size: 11.5px; font-weight: 700; color: var(--brand-rose); }
+    .brand-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+
+    .nav-link {
+      text-decoration: none;
+      background: var(--brand-soft);
+      border: 1.5px solid var(--brand);
+      color: var(--brand-deep);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .player-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FFFBF5;
+      border: 1.5px solid #F3E8D8;
+      cursor: pointer;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(41, 37, 36, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity 0.25s ease;
+    }
+
+    .play-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .big-play-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #EA8928, #C23E62);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 10px 28px rgba(194, 62, 98, 0.42);
+      padding-left: 5px;
+    }
+
+    .play-hint {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Controls */
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scrub-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .time-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 84px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .ctrl-btn.record {
+      background: #ECFDF5;
+      color: #059669;
+      border-color: #6EE7B7;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .chapter-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .chapter-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    .chap-btn {
+      border: 1.5px solid var(--border);
+      background: #FAFAF9;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .chap-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-deep);
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="16" y="3" width="16" height="42" rx="4" fill="#EA8928" />
+          <rect x="3" y="16" width="42" height="16" rx="4" fill="#EA8928" />
+          <rect x="13" y="13" width="22" height="22" rx="5" fill="#FFFFFF" />
+          <path d="M24 32.5C24 32.5 15.5 26.8 15.5 21.2C15.5 18.4 17.7 16.5 20.2 16.5C21.9 16.5 23.3 17.4 24 18.7C24.7 17.4 26.1 16.5 27.8 16.5C30.3 16.5 32.5 18.4 32.5 21.2C32.5 26.8 24 32.5 24 32.5Z" fill="#C23E62" />
+        </svg>
+        <div>
+          <span class="brand-org">新竹市天主教仁愛社會福利基金會</span>
+          <h1 class="brand-title">30 秒概念與操作介紹短片</h1>
+        </div>
+      </div>
+      <a class="nav-link" href="architecture.html">📐 看完整架構圖</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="player-card">
+      <div id="stageWrap" class="stage-wrap">
+        <canvas id="stage" width="1280" height="720"></canvas>
+        <div id="playOverlay" class="play-overlay">
+          <div class="big-play-circle">▶</div>
+          <div class="play-hint">點擊播放 30 秒介紹短片（含溫暖配樂）</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="scrub-row">
+          <input id="scrubber" type="range" min="0" max="30" step="0.05" value="0" aria-label="播放進度" />
+          <div id="timeLabel" class="time-label">00:00 / 00:30</div>
+        </div>
+        <div class="btn-row">
+          <div class="btn-group">
+            <button id="btnPlayPause" class="ctrl-btn primary" type="button">▶ 播放</button>
+            <button id="btnReplay" class="ctrl-btn" type="button">↺ 重播</button>
+            <button id="btnMute" class="ctrl-btn" type="button">🔊 配樂開</button>
+          </div>
+          <button id="btnDownloadVideo" class="ctrl-btn record" type="button">⬇️ 錄製並下載 30 秒影片檔</button>
+        </div>
+      </div>
+
+      <div class="chapter-bar" id="chapterBar">
+        <button type="button" class="chap-btn active" data-sec="0">1. 核心理念</button>
+        <button type="button" class="chap-btn" data-sec="5">2. 溫度地圖</button>
+        <button type="button" class="chap-btn" data-sec="10">3. 安全與當責</button>
+        <button type="button" class="chap-btn" data-sec="15">4. 兩大延伸</button>
+        <button type="button" class="chap-btn" data-sec="20">5. 資安主權</button>
+        <button type="button" class="chap-btn" data-sec="25">6. 共創邀請</button>
+      </div>
+
+      <div id="statusNote" class="status-note">提示：可直接點上方 6 個章節快速跳轉，或點「錄製並下載」輸出影片檔分享到 LINE。</div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var W = 1280, H = 720, DURATION = 30.0;
+      var canvas = document.getElementById('stage');
+      var ctx = canvas.getContext('2d');
+      var FONT = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif';
+
+      var playing = false;
+      var muted = false;
+      var currentTime = 0;
+      var lastTs = null;
+      var recording = false;
+
+      // Web Audio gentle warm chord synthesizer
+      var audioCtx = null;
+      var masterGain = null;
+      var audioDest = null;
+      var lastChordStep = -1;
+
+      function ensureAudio() {
+        if (audioCtx) {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return;
+        }
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = muted ? 0 : 0.14;
+        masterGain.connect(audioCtx.destination);
+        if (audioCtx.createMediaStreamDestination) {
+          audioDest = audioCtx.createMediaStreamDestination();
+          masterGain.connect(audioDest);
+        }
+      }
+
+      var CHORDS = [
+        [261.63, 329.63, 392.00, 523.25],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 329.63],
+        [196.00, 246.94, 293.66, 392.00]
+      ];
+
+      function triggerChord(step) {
+        if (!audioCtx || muted) return;
+        var freqs = CHORDS[step % CHORDS.length];
+        var now = audioCtx.currentTime;
+        freqs.forEach(function (f, i) {
+          var osc = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.12);
+          g.gain.setValueAtTime(0.0001, now + i * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.35, now + i * 0.12 + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 2.3);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 2.4);
+        });
+      }
+
+      function easeOut(t) {
+        t = Math.max(0, Math.min(1, t));
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function roundRect(x, y, w, h, r, fill, stroke, lw) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
+      }
+
+      function drawEmblem(cx, cy, size) {
+        var s = size / 48;
+        var x0 = cx - size / 2;
+        var y0 = cy - size / 2;
+        roundRect(x0 + 16 * s, y0 + 3 * s, 16 * s, 42 * s, 4 * s, '#EA8928');
+        roundRect(x0 + 3 * s, y0 + 16 * s, 42 * s, 16 * s, 4 * s, '#EA8928');
+        roundRect(x0 + 13 * s, y0 + 13 * s, 22 * s, 22 * s, 5 * s, '#FFFFFF');
+        ctx.save();
+        ctx.translate(x0, y0);
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.moveTo(24, 32.5);
+        ctx.bezierCurveTo(24, 32.5, 15.5, 26.8, 15.5, 21.2);
+        ctx.bezierCurveTo(15.5, 18.4, 17.7, 16.5, 20.2, 16.5);
+        ctx.bezierCurveTo(21.9, 16.5, 23.3, 17.4, 24, 18.7);
+        ctx.bezierCurveTo(24.7, 17.4, 26.1, 16.5, 27.8, 16.5);
+        ctx.bezierCurveTo(30.3, 16.5, 32.5, 18.4, 32.5, 21.2);
+        ctx.bezierCurveTo(32.5, 26.8, 24, 32.5, 24, 32.5);
+        ctx.fillStyle = '#C23E62';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawTextCenter(txt, cx, y, size, weight, color) {
+        ctx.font = (weight || 800) + ' ' + size + 'px ' + FONT;
+        ctx.fillStyle = color || '#292524';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(txt, cx, y);
+      }
+
+      function drawTextLeft(txt, x, y, size, weight, color) {
+        ctx.font = (weight || 600) + ' ' + size + 'px ' + FONT;
+        ctx.fillStyle = color || '#292524';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(txt, x, y);
+      }
+
+      function drawTopBar(sceneIdx, prog) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, 68);
+        ctx.fillStyle = '#F3E8D8';
+        ctx.fillRect(0, 68, W, 2);
+        drawEmblem(46, 34, 36);
+        drawTextLeft('新竹市天主教仁愛社會福利基金會｜仁愛服務溫度地圖', 78, 22, 22, 800, '#292524');
+        roundRect(W - 114, 17, 86, 34, 17, '#FFF3E6', '#FDBA74', 2);
+        drawTextCenter((sceneIdx + 1) + ' / 6', W - 71, 24, 18, 800, '#C2410C');
+        ctx.fillStyle = '#EFE9E1';
+        ctx.fillRect(0, H - 8, W, 8);
+        ctx.fillStyle = '#EA8928';
+        ctx.fillRect(0, H - 8, W * prog, 8);
+      }
+
+      function render(t) {
+        var prog = Math.max(0, Math.min(1, t / DURATION));
+        var sceneIdx = Math.min(5, Math.floor(t / 5.0));
+        var lt = t - sceneIdx * 5.0;
+
+        // Warm cream background
+        ctx.fillStyle = '#FFFBF5';
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft decorative blobs
+        ctx.beginPath();
+        ctx.arc(W - 60, 40, 210, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 243, 230, 0.85)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(60, H - 40, 190, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 241, 242, 0.85)';
+        ctx.fill();
+
+        if (sceneIdx === 0) {
+          var p1 = easeOut(lt / 0.75);
+          var p2 = easeOut((lt - 0.45) / 0.75);
+          var p3 = easeOut((lt - 1.1) / 0.75);
+          drawEmblem(W / 2, lerp(130, 175, p1), lerp(72, 112, p1));
+          if (p2 > 0.02) {
+            ctx.save();
+            ctx.globalAlpha = p2;
+            var dy = lerp(26, 0, p2);
+            drawTextCenter('新竹市天主教仁愛社會福利基金會', W / 2, 255 + dy, 28, 800, '#C23E62');
+            drawTextCenter('仁愛服務溫度地圖', W / 2, 302 + dy, 64, 900, '#292524');
+            drawTextCenter('把複雜留給系統，把簡單與溫度留給現場', W / 2, 392 + dy, 34, 800, '#C2410C');
+            ctx.restore();
+          }
+          if (p3 > 0.02) {
+            ctx.save();
+            ctx.globalAlpha = p3;
+            var pills = ['免下載 App', 'LINE 點開即用', '現場 10 秒完成'];
+            var pw = 250, ph = 58, gap = 28;
+            var sx = (W - (3 * pw + 2 * gap)) / 2;
+            var py = lerp(525, 488, p3);
+            pills.forEach(function (txt, i) {
+              var bx = sx + i * (pw + gap);
+              roundRect(bx, py, pw, ph, 29, '#FFFFFF', '#EA8928', 3);
+              drawTextCenter(txt, bx + pw / 2, py + 16, 24, 800, '#292524');
+            });
+            ctx.restore();
+          }
+          ctx.fillStyle = '#EFE9E1'; ctx.fillRect(0, H - 8, W, 8);
+          ctx.fillStyle = '#EA8928'; ctx.fillRect(0, H - 8, W * prog, 8);
+          return;
+        }
+
+        drawTopBar(sceneIdx, prog);
+
+        if (sceneIdx === 1) {
+          var ph1 = easeOut(lt / 0.55);
+          drawTextCenter('第一層｜全院日常入口：六大據點一眼看溫度', W / 2, lerp(118, 96, ph1), 36, 900, '#292524');
+          var units = ['☀️ 晨曦展藝組', '🥚 西大據點', '🌱 早療中心', '🏡 愛心家園', '📣 公事組', '🛠️ 專資部'];
+          var uw = 182, uh = 46, ugap = 12;
+          var ux0 = (W - (6 * uw + 5 * ugap)) / 2;
+          units.forEach(function (u, i) {
+            var pu = easeOut((lt - 0.2 - i * 0.07) / 0.45);
+            if (pu > 0.02) {
+              ctx.save(); ctx.globalAlpha = pu;
+              var ux = ux0 + i * (uw + ugap);
+              var uy = lerp(186, 162, pu);
+              roundRect(ux, uy, uw, uh, 23, '#FFFFFF', '#FDBA74', 2);
+              drawTextCenter(u, ux + uw / 2, uy + 11, 20, 800, '#292524');
+              ctx.restore();
+            }
+          });
+
+          var cards = [
+            ['🟢 亮點星光', ['記錄服務對象微笑與進步', '全院一鍵送出 ❤️ 拍拍手', '讓一線照顧者被看見'], '#ECFDF5', '#6EE7B7', '#059669'],
+            ['🟡 找神隊友', ['跨組義賣、教具與點子', '夥伴點「🙋 我來接球」', '立即啟動跨部門協力'], '#FFFBEB', '#FCD34D', '#B45309'],
+            ['🔴 現場需支援', ['設備或安全卡點無責通報', '主管與專資部迅速馳援', '化解後一起「✨ 翻回綠燈」'], '#FEF2F2', '#FCA5A5', '#DC2626']
+          ];
+          var cw = 370, ch = 360, cgap = 26;
+          var cx0 = (W - (3 * cw + 2 * cgap)) / 2;
+          cards.forEach(function (c, i) {
+            var pc = easeOut((lt - 0.7 - i * 0.25) / 0.6);
+            if (pc > 0.02) {
+              ctx.save(); ctx.globalAlpha = pc;
+              var cx = cx0 + i * (cw + cgap);
+              var cy = lerp(310, 246, pc);
+              roundRect(cx, cy, cw, ch, 26, c[2], c[3], 4);
+              drawTextLeft(c[0], cx + 28, cy + 28, 30, 900, c[4]);
+              ctx.fillStyle = c[3]; ctx.fillRect(cx + 28, cy + 78, cw - 56, 2);
+              c[1].forEach(function (line, li) {
+                drawTextLeft(line, cx + 28, cy + 108 + li * 68, 25, 700, '#292524');
+              });
+              ctx.restore();
+            }
+          });
+        } else if (sceneIdx === 2) {
+          var ph2 = easeOut(lt / 0.55);
+          drawTextCenter('保護心理安全感 × 建立清楚當責', W / 2, lerp(120, 98, ph2), 40, 900, '#292524');
+          drawTextCenter('不給一線考核壓力，又能讓每顆球穩穩落地', W / 2, 154, 24, 600, '#57534E');
+          var boxes = [
+            ['發球（點亮燈號）', '稱呼選填・安心發聲', ['・ 現場 10 秒寫一句話即可送出', '・ 預設顯示單位，稱呼自由選填', '・ 降低通報壓力，真誠反映現場'], '#FFF3E6', '#EA8928', '#C2410C'],
+            ['接球（跨組支援）', '必填稱呼・清楚當責', ['・ 按「🙋 我來接球」留單位與稱呼', '・ 手機自動記住一次，下次免重打', '・ 全院一眼知道誰接手、找誰聯絡'], '#EDF3F8', '#234E6B', '#234E6B']
+          ];
+          var bw = 544, bh = 392, bgap = 40;
+          var bx0 = (W - (2 * bw + bgap)) / 2;
+          boxes.forEach(function (b, i) {
+            var pb = easeOut((lt - 0.45 - i * 0.35) / 0.65);
+            if (pb > 0.02) {
+              ctx.save(); ctx.globalAlpha = pb;
+              var bx = bx0 + i * (bw + bgap);
+              var by = lerp(290, 222, pb);
+              roundRect(bx, by, bw, bh, 28, b[3], b[4], 4);
+              drawTextLeft(b[0], bx + 34, by + 32, 34, 900, b[5]);
+              roundRect(bx + 34, by + 88, 268, 44, 22, b[5]);
+              drawTextCenter(b[1], bx + 168, by + 98, 22, 800, '#FFFFFF');
+              b[2].forEach(function (ln, li) {
+                drawTextLeft(ln, bx + 34, by + 166 + li * 66, 25, 700, '#292524');
+              });
+              ctx.restore();
+            }
+          });
+        } else if (sceneIdx === 3) {
+          var ph3 = easeOut(lt / 0.55);
+          drawTextCenter('第二層｜寫一次現場小事，兩側自然延伸', W / 2, lerp(118, 96, ph3), 38, 900, '#292524');
+          drawTextCenter('日常清爽不打擾，需要時從卡片一鍵展開', W / 2, 150, 24, 600, '#57534E');
+          var panels = [
+            ['✍️ 左側延伸｜故事撰寫與潤飾頁', '#C23E62', '#FFF1F2', [
+              '・ 點開卡片自動帶入單位與現場內容',
+              '・ 一鍵排出官網／季刊稿與無障礙圖說',
+              '・ 可帶去個人 AI 繼續微調語氣',
+              '・ 防呆另存：自動寫入新欄位，絕不覆蓋舊稿'
+            ]],
+            ['📊 右側延伸｜主管與部門彙整工作台', '#234E6B', '#EDF3F8', [
+              '・ 頂部儀表板一眼掌握全院各燈號件數',
+              '・ 支援燈號、六大單位與關鍵字篩選',
+              '・ 自由勾選單篇或多篇，一鍵產出 ESG 提案',
+              '・ 存入「團隊共用文章庫」，跨裝置共享取用'
+            ]]
+          ];
+          var pw2 = 556, ph2b = 412, pgap = 36;
+          var px0 = (W - (2 * pw2 + pgap)) / 2;
+          panels.forEach(function (p, i) {
+            var pp = easeOut((lt - 0.4 - i * 0.35) / 0.65);
+            if (pp > 0.02) {
+              ctx.save(); ctx.globalAlpha = pp;
+              var px = px0 + i * (pw2 + pgap);
+              var py = lerp(280, 210, pp);
+              roundRect(px, py, pw2, ph2b, 26, '#FFFFFF', p[1], 4);
+              roundRect(px + 2, py + 2, pw2 - 4, 74, [22, 22, 0, 0], p[2]);
+              drawTextLeft(p[0], px + 26, py + 23, 27, 900, p[1]);
+              p[3].forEach(function (ln, li) {
+                drawTextLeft(ln, px + 26, py + 108 + li * 72, 23, 700, '#292524');
+              });
+              ctx.restore();
+            }
+          });
+        } else if (sceneIdx === 4) {
+          var ph4 = easeOut(lt / 0.55);
+          drawTextCenter('第三層｜資安把關，資料主權 100% 歸屬仁愛', W / 2, lerp(118, 96, ph4), 38, 900, '#059669');
+          drawTextCenter('網頁與資料完全分離，零綁定、零月費、可整包移交', W / 2, 152, 24, 600, '#57534E');
+          var secs = [
+            ['🛡️ 空殼網頁不存資料', ['網頁僅負責顯示畫面與按鈕', '本身沒有後端資料庫', '不會留存仁愛任何一筆文字']],
+            ['📁 仁愛自有試算表', ['資料直接寫入仁愛官方', 'Google 雲端硬碟試算表', '自動備份《故事版本庫》']],
+            ['🔐 正式導入自主控管', ['可限縮僅限仁愛官方帳號存取', '整個系統就是幾個純文字檔', '可整包移交基金會伺服器']]
+          ];
+          var sw = 370, sh = 360, sgap = 26;
+          var sx0 = (W - (3 * sw + 2 * sgap)) / 2;
+          secs.forEach(function (s, i) {
+            var ps = easeOut((lt - 0.45 - i * 0.25) / 0.6);
+            if (ps > 0.02) {
+              ctx.save(); ctx.globalAlpha = ps;
+              var sx = sx0 + i * (sw + sgap);
+              var sy = lerp(290, 224, ps);
+              roundRect(sx, sy, sw, sh, 26, '#ECFDF5', '#6EE7B7', 4);
+              drawTextLeft(s[0], sx + 28, sy + 32, 27, 900, '#059669');
+              ctx.fillStyle = '#6EE7B7'; ctx.fillRect(sx + 28, sy + 80, sw - 56, 2);
+              s[1].forEach(function (ln, li) {
+                drawTextLeft(ln, sx + 28, sy + 114 + li * 66, 24, 700, '#292524');
+              });
+              ctx.restore();
+            }
+          });
+        } else {
+          var pEnd1 = easeOut(lt / 0.65);
+          var pEnd2 = easeOut((lt - 0.55) / 0.75);
+          drawEmblem(W / 2, lerp(165, 200, pEnd1), 98);
+          drawTextCenter('這只是與仁愛共創的起點', W / 2, lerp(298, 276, pEnd1), 52, 900, '#292524');
+          if (pEnd2 > 0.02) {
+            ctx.save(); ctx.globalAlpha = pEnd2;
+            drawTextCenter('誠摯邀請主管與一線老師一起試用體驗', W / 2, 366, 30, 800, '#C23E62');
+            drawTextCenter('告訴我們怎麼調整，才能最貼近仁愛現場的真實需要 ❤️', W / 2, 422, 27, 600, '#57534E');
+            var steps = ['1. 現場點燈', '2. 我來接球', '3. 另存故事', '4. 彙整共享'];
+            var stw = 224, sth = 56, stgap = 20;
+            var stx0 = (W - (4 * stw + 3 * stgap)) / 2;
+            var sty = lerp(556, 514, pEnd2);
+            steps.forEach(function (st, i) {
+              var stx = stx0 + i * (stw + stgap);
+              roundRect(stx, sty, stw, sth, 28, '#FFF3E6', '#EA8928', 3);
+              drawTextCenter(st, stx + stw / 2, sty + 15, 23, 800, '#C2410C');
+            });
+            ctx.restore();
+          }
+        }
+      }
+
+      function updateUI() {
+        var sec = Math.floor(currentTime);
+        var sStr = String(sec).padStart(2, '0');
+        document.getElementById('timeLabel').textContent = '00:' + sStr + ' / 00:30';
+        document.getElementById('scrubber').value = currentTime.toFixed(2);
+        document.getElementById('btnPlayPause').textContent = playing ? '⏸ 暫停' : '▶ 播放';
+        document.getElementById('playOverlay').classList.toggle('hidden', playing || currentTime > 0.05);
+        var curScene = Math.min(5, Math.floor(currentTime / 5.0));
+        document.querySelectorAll('.chap-btn').forEach(function (btn, idx) {
+          btn.classList.toggle('active', idx === curScene);
+        });
+      }
+
+      function tick(ts) {
+        if (playing) {
+          if (lastTs !== null) {
+            currentTime += (ts - lastTs) / 1000;
+          }
+          lastTs = ts;
+          var chordStep = Math.floor(currentTime / 2.5);
+          if (chordStep !== lastChordStep && currentTime < DURATION) {
+            lastChordStep = chordStep;
+            triggerChord(chordStep);
+          }
+          if (currentTime >= DURATION) {
+            currentTime = DURATION;
+            playing = false;
+            lastTs = null;
+          }
+          render(currentTime);
+          updateUI();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function togglePlay() {
+        ensureAudio();
+        if (currentTime >= DURATION) {
+          currentTime = 0;
+          lastChordStep = -1;
+        }
+        playing = !playing;
+        lastTs = null;
+        if (playing) {
+          lastChordStep = Math.floor(currentTime / 2.5) - 1;
+        }
+        updateUI();
+      }
+
+      document.getElementById('stageWrap').addEventListener('click', togglePlay);
+      document.getElementById('btnPlayPause').addEventListener('click', togglePlay);
+
+      document.getElementById('btnReplay').addEventListener('click', function () {
+        ensureAudio();
+        currentTime = 0;
+        lastChordStep = -1;
+        playing = true;
+        lastTs = null;
+        render(0);
+        updateUI();
+      });
+
+      document.getElementById('btnMute').addEventListener('click', function () {
+        muted = !muted;
+        if (masterGain) masterGain.gain.value = muted ? 0 : 0.14;
+        this.textContent = muted ? '🔇 配樂關' : '🔊 配樂開';
+      });
+
+      document.getElementById('scrubber').addEventListener('input', function () {
+        currentTime = parseFloat(this.value) || 0;
+        lastChordStep = Math.floor(currentTime / 2.5);
+        render(currentTime);
+        updateUI();
+      });
+
+      document.querySelectorAll('.chap-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          ensureAudio();
+          currentTime = parseFloat(btn.getAttribute('data-sec')) || 0;
+          lastChordStep = Math.floor(currentTime / 2.5) - 1;
+          playing = true;
+          lastTs = null;
+          render(currentTime);
+          updateUI();
+        });
+      });
+
+      // Built-in 30s WebM/MP4 Video Recorder & Downloader
+      document.getElementById('btnDownloadVideo').addEventListener('click', function () {
+        if (recording) return;
+        if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+          document.getElementById('statusNote').textContent = '目前瀏覽器不支援直接錄製，建議用電腦 Chrome 開啟此頁按下載，或直接把本頁網址傳到 LINE 觀看！';
+          return;
+        }
+        ensureAudio();
+        recording = true;
+        var btn = this;
+        btn.disabled = true;
+        btn.textContent = '⏺ 錄製中（30 秒自動下載）...';
+        document.getElementById('statusNote').textContent = '正在高畫質錄製 30 秒介紹短片，請保持此分頁開啟，完成後將自動下載影片檔！';
+
+        var videoStream = canvas.captureStream(30);
+        var tracks = videoStream.getVideoTracks().slice();
+        if (audioDest && audioDest.stream) {
+          audioDest.stream.getAudioTracks().forEach(function (t) { tracks.push(t); });
+        }
+        var combined = new MediaStream(tracks);
+        var mime = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')
+          ? 'video/mp4;codecs=avc1'
+          : (MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+            ? 'video/webm;codecs=vp9,opus'
+            : 'video/webm');
+        var ext = mime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+        var chunks = [];
+        var rec = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 3500000 });
+        rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        rec.onstop = function () {
+          var blob = new Blob(chunks, { type: mime });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = '仁愛服務溫度地圖_30秒介紹短片.' + ext;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          recording = false;
+          btn.disabled = false;
+          btn.textContent = '⬇️ 錄製並下載 30 秒影片檔';
+          document.getElementById('statusNote').textContent = '🎉 30 秒短片已下載完成！可直接傳到 LINE 或放進簡報。';
+        };
+
+        currentTime = 0;
+        lastChordStep = -1;
+        playing = true;
+        lastTs = null;
+        rec.start();
+
+        var checkStop = setInterval(function () {
+          if (!playing || currentTime >= DURATION) {
+            clearInterval(checkStop);
+            if (rec.state !== 'inactive') rec.stop();
+          }
+        }, 200);
+      });
+
+      // Init first frame
+      render(0);
+      updateUI();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
