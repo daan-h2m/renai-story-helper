@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <title>仁愛服務溫度地圖｜雙手機實機操作產品短片</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --ink: #292524;
+      --muted: #78716C;
+      --brand: #EA8928;
+      --brand-deep: #C2410C;
+      --brand-rose: #C23E62;
+      --brand-soft: #FFF3E6;
+      --border: #E7E5E4;
+      --shadow: 0 14px 36px rgba(41, 37, 36, 0.12);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      padding-bottom: 42px;
+    }
+
+    .topbar {
+      background: rgba(255, 251, 245, 0.94);
+      border-bottom: 1.5px solid rgba(234, 137, 40, 0.18);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand svg { width: 36px; height: 36px; flex-shrink: 0; }
+    .brand-org { display: block; font-size: 11.5px; font-weight: 700; color: var(--brand-rose); }
+    .brand-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      text-decoration: none;
+      background: var(--brand-soft);
+      border: 1.5px solid var(--brand);
+      color: var(--brand-deep);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .player-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1C1917;
+      border: 1.5px solid #F3E8D8;
+      cursor: pointer;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity 0.25s ease;
+    }
+
+    .play-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .big-play-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #EA8928, #C23E62);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 12px 30px rgba(194, 62, 98, 0.45);
+      padding-left: 5px;
+    }
+
+    .play-hint {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 7px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scrub-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .time-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 88px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .ctrl-btn.record {
+      background: #ECFDF5;
+      color: #059669;
+      border-color: #6EE7B7;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .chapter-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .chapter-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    .chap-btn {
+      border: 1.5px solid var(--border);
+      background: #FAFAF9;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .chap-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-deep);
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="16" y="3" width="16" height="42" rx="4" fill="#EA8928" />
+          <rect x="3" y="16" width="42" height="16" rx="4" fill="#EA8928" />
+          <rect x="13" y="13" width="22" height="22" rx="5" fill="#FFFFFF" />
+          <path d="M24 32.5C24 32.5 15.5 26.8 15.5 21.2C15.5 18.4 17.7 16.5 20.2 16.5C21.9 16.5 23.3 17.4 24 18.7C24.7 17.4 26.1 16.5 27.8 16.5C30.3 16.5 32.5 18.4 32.5 21.2C32.5 26.8 24 32.5 24 32.5Z" fill="#C23E62" />
+        </svg>
+        <div>
+          <span class="brand-org">新竹市天主教仁愛社會福利基金會</span>
+          <h1 class="brand-title">雙手機實機操作產品短片（48 秒）</h1>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="architecture.html">📐 架構圖</a>
+        <a class="nav-link" href="v3-map.html">🧡 體驗地圖</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="player-card">
+      <div id="stageWrap" class="stage-wrap">
+        <canvas id="stage" width="1280" height="720"></canvas>
+        <div id="playOverlay" class="play-overlay">
+          <div class="big-play-circle">▶</div>
+          <div class="play-hint">點擊播放 48 秒「雙手機傳球・接球」實機操作短片</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="scrub-row">
+          <input id="scrubber" type="range" min="0" max="48" step="0.05" value="0" aria-label="播放進度" />
+          <div id="timeLabel" class="time-label">00:00 / 00:48</div>
+        </div>
+        <div class="btn-row">
+          <div class="btn-group">
+            <button id="btnPlayPause" class="ctrl-btn primary" type="button">▶ 播放</button>
+            <button id="btnReplay" class="ctrl-btn" type="button">↺ 重播</button>
+            <button id="btnMute" class="ctrl-btn" type="button">🔊 配樂開</button>
+          </div>
+          <button id="btnDownloadVideo" class="ctrl-btn record" type="button">⬇️ 錄製並下載 48 秒影片檔</button>
+        </div>
+      </div>
+
+      <div class="chapter-bar" id="chapterBar">
+        <button type="button" class="chap-btn active" data-sec="0">1. 層級視角</button>
+        <button type="button" class="chap-btn" data-sec="6">2. 左機傳球</button>
+        <button type="button" class="chap-btn" data-sec="15">3. 右機接球</button>
+        <button type="button" class="chap-btn" data-sec="25">4. 翻綠閉環</button>
+        <button type="button" class="chap-btn" data-sec="33">5. 層級彙整</button>
+        <button type="button" class="chap-btn" data-sec="42">6. 彈性架構</button>
+      </div>
+
+      <div id="statusNote" class="status-note">左右雙機同步呈現「據點／幹部發球 ➔ 專資部／公事組接球與彙整」真實互動；可點章節跳轉或一鍵下載影片檔。</div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var W = 1280, H = 720, DURATION = 48.0;
+      var canvas = document.getElementById('stage');
+      var ctx = canvas.getContext('2d');
+      var FONT = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif';
+
+      var playing = false;
+      var muted = false;
+      var currentTime = 0;
+      var lastTs = null;
+      var recording = false;
+
+      // Web Audio upbeat modern product-launch pluck soundtrack
+      var audioCtx = null;
+      var masterGain = null;
+      var audioDest = null;
+      var lastBeat = -1;
+
+      function ensureAudio() {
+        if (audioCtx) {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return;
+        }
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = muted ? 0 : 0.13;
+        masterGain.connect(audioCtx.destination);
+        if (audioCtx.createMediaStreamDestination) {
+          audioDest = audioCtx.createMediaStreamDestination();
+          masterGain.connect(audioDest);
+        }
+      }
+
+      var MELODY = [
+        [261.63, 329.63, 392.00], // C
+        [293.66, 392.00, 493.88], // G/D
+        [220.00, 329.63, 392.00], // Am7
+        [174.61, 261.63, 329.63]  // Fmaj7
+      ];
+
+      function playPulse(beatIdx) {
+        if (!audioCtx || muted) return;
+        var chord = MELODY[Math.floor(beatIdx / 4) % MELODY.length];
+        var note = chord[beatIdx % chord.length];
+        var now = audioCtx.currentTime;
+        var osc = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(note * (beatIdx % 2 === 0 ? 1 : 2), now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.32, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      }
+
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      function easeOut(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
+      function easeInOut(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function rr(x, y, w, h, r, fill, stroke, lw) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
+      }
+
+      function txtC(s, x, y, sz, wt, col) {
+        ctx.font = (wt || 800) + ' ' + sz + 'px ' + FONT;
+        ctx.fillStyle = col || '#292524';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(s, x, y);
+      }
+
+      function txtL(s, x, y, sz, wt, col) {
+        ctx.font = (wt || 700) + ' ' + sz + 'px ' + FONT;
+        ctx.fillStyle = col || '#292524';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(s, x, y);
+      }
+
+      function drawEmblem(cx, cy, size) {
+        var s = size / 48;
+        var x0 = cx - size / 2;
+        var y0 = cy - size / 2;
+        rr(x0 + 16 * s, y0 + 3 * s, 16 * s, 42 * s, 4 * s, '#EA8928');
+        rr(x0 + 3 * s, y0 + 16 * s, 42 * s, 16 * s, 4 * s, '#EA8928');
+        rr(x0 + 13 * s, y0 + 13 * s, 22 * s, 22 * s, 5 * s, '#FFFFFF');
+        ctx.save();
+        ctx.translate(x0, y0);
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.moveTo(24, 32.5);
+        ctx.bezierCurveTo(24, 32.5, 15.5, 26.8, 15.5, 21.2);
+        ctx.bezierCurveTo(15.5, 18.4, 17.7, 16.5, 20.2, 16.5);
+        ctx.bezierCurveTo(21.9, 16.5, 23.3, 17.4, 24, 18.7);
+        ctx.bezierCurveTo(24.7, 17.4, 26.1, 16.5, 27.8, 16.5);
+        ctx.bezierCurveTo(30.3, 16.5, 32.5, 18.4, 32.5, 21.2);
+        ctx.bezierCurveTo(32.5, 26.8, 24, 32.5, 24, 32.5);
+        ctx.fillStyle = '#C23E62';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawTapRipple(x, y, progress) {
+        if (progress <= 0 || progress >= 1) return;
+        ctx.save();
+        var r = lerp(10, 34, easeOut(progress));
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(234, 137, 40, ' + (1 - progress) + ')';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, 11 * (1 - progress * 0.4), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(234, 137, 40, ' + (0.65 * (1 - progress)) + ')';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw an iPhone shell and invoke contentDrawer(sx, sy, sw, sh)
+      function drawPhone(cx, cy, scale, alpha, roleLabel, roleColor, glowColor, contentDrawer) {
+        var pw = 266, ph = 524;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+
+        // Role pill above phone
+        rr(-126, -ph / 2 - 44, 252, 32, 16, roleColor, '#FFFFFF', 2);
+        txtC(roleLabel, 0, -ph / 2 - 36, 14, 800, '#FFFFFF');
+
+        // Soft focus glow
+        if (glowColor) {
+          ctx.shadowColor = glowColor;
+          ctx.shadowBlur = 32;
+        } else {
+          ctx.shadowColor = 'rgba(28, 25, 23, 0.22)';
+          ctx.shadowBlur = 24;
+        }
+        ctx.shadowOffsetY = 12;
+        rr(-pw / 2, -ph / 2, pw, ph, 38, '#1C1917', '#44403C', 3);
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        // Inner screen clip
+        var sx = -pw / 2 + 10, sy = -ph / 2 + 10, sw = pw - 20, sh = ph - 20;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(sx, sy, sw, sh, 30);
+        ctx.clip();
+        ctx.fillStyle = '#FFFBF5';
+        ctx.fillRect(sx, sy, sw, sh);
+
+        contentDrawer(sx, sy, sw, sh);
+
+        // Dynamic Island
+        rr(-34, sy + 7, 68, 18, 9, '#1C1917');
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // Left Phone Screen: Service Pulse Map
+      function drawLeftPhoneUI(sx, sy, sw, sh, st) {
+        // App header
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(sx, sy, sw, 64);
+        ctx.fillStyle = '#F3E8D8';
+        ctx.fillRect(sx, sy + 64, sw, 1.5);
+        drawEmblem(sx + 24, sy + 44, 22);
+        txtL('仁愛服務溫度地圖', sx + 42, sy + 35, 14, 900, '#292524');
+
+        // 6 unit mini tiles (2 rows x 3 cols)
+        var units = [
+          ['☀️ 晨曦', '#ECFDF5', '#6EE7B7'],
+          ['🥚 西大', '#FFFBEB', '#FCD34D'],
+          ['🌱 早療', '#ECFDF5', '#6EE7B7'],
+          ['🏡 愛心家園', st.homeRed ? '#FEF2F2' : '#ECFDF5', st.homeRed ? '#FCA5A5' : '#6EE7B7'],
+          ['📣 公事', '#FFFBEB', '#FCD34D'],
+          ['🛠️ 專資', '#ECFDF5', '#6EE7B7']
+        ];
+        var tw = 74, th = 28, tg = 6;
+        units.forEach(function (u, idx) {
+          var col = idx % 3, row = Math.floor(idx / 3);
+          var ux = sx + 8 + col * (tw + tg);
+          var uy = sy + 74 + row * (th + 6);
+          rr(ux, uy, tw, th, 9, u[1], u[2], 1.5);
+          txtC(u[0], ux + tw / 2, uy + 7, 11, 800, '#292524');
+        });
+
+        var cardY = sy + 148;
+        // Main spotlight card (Home)
+        if (st.showHomeCard) {
+          var bg = st.homeFlipped ? '#ECFDF5' : '#FEF2F2';
+          var bd = st.homeFlipped ? '#6EE7B7' : '#FCA5A5';
+          var badgeBg = st.homeFlipped ? '#D1FAE5' : '#FEE2E2';
+          var badgeInk = st.homeFlipped ? '#059669' : '#DC2626';
+          var badgeTxt = st.homeFlipped ? '🟢 星光' : '🔴 需支援';
+
+          rr(sx + 10, cardY, sw - 20, st.homeCaught || st.homeFlipped ? 152 : 124, 16, bg, bd, 2);
+          txtL('🏡 愛心家園', sx + 20, cardY + 12, 13.5, 900, '#292524');
+          rr(sx + sw - 82, cardY + 10, 62, 20, 10, badgeBg);
+          txtC(badgeTxt, sx + sw - 51, cardY + 14, 10.5, 800, badgeInk);
+
+          var msg1 = st.homeFlipped
+            ? '✨ 與「專資部・阿明」攜手完成！'
+            : '二樓無障礙斜坡止滑條翹起，';
+          var msg2 = st.homeFlipped
+            ? '斜坡止滑條已檢修完成！'
+            : '需要儘快協助檢修！';
+          txtL(msg1, sx + 20, cardY + 40, 12, 600, '#44403C');
+          txtL(msg2, sx + 20, cardY + 58, 12, 600, '#44403C');
+
+          if (st.homeCaught && !st.homeFlipped) {
+            rr(sx + 20, cardY + 80, sw - 40, 24, 8, '#FFFFFF', '#99F6E4', 1.5);
+            txtL('🤝 專資部・阿明 接球中', sx + 28, cardY + 86, 11, 800, '#0F766E');
+            rr(sx + 20, cardY + 112, sw - 40, 30, 10, '#10B981');
+            txtC('✨ 處理好了，翻回綠燈！', sx + sw / 2, cardY + 120, 12, 800, '#FFFFFF');
+          } else if (st.homeFlipped) {
+            rr(sx + 20, cardY + 108, sw - 40, 30, 10, '#FFFFFF', '#6EE7B7', 1.5);
+            txtC('❤️ 拍拍手  ' + (st.claps || 1), sx + sw / 2, cardY + 116, 12, 800, '#059669');
+          } else {
+            rr(sx + 20, cardY + 84, sw - 40, 28, 10, '#EF4444');
+            txtC('🙋 等待跨組馳援中...', sx + sw / 2, cardY + 91, 11.5, 800, '#FFFFFF');
+          }
+          cardY += (st.homeCaught || st.homeFlipped ? 162 : 134);
+        }
+
+        // Second warm card below
+        rr(sx + 10, cardY, sw - 20, 104, 16, '#FFFBEB', '#FCD34D', 2);
+        txtL('🥚 西大據點', sx + 20, cardY + 12, 13, 900, '#292524');
+        rr(sx + sw - 82, cardY + 10, 62, 20, 10, '#FEF3C7');
+        txtC('🟡 找隊友', sx + sw - 51, cardY + 14, 10.5, 800, '#B45309');
+        txtL('幸福蛋捲禮盒想串聯企業義賣！', sx + 20, cardY + 40, 11.5, 600, '#44403C');
+        rr(sx + 20, cardY + 66, sw - 40, 26, 9, '#F59E0B');
+        txtC('🙋 我來接球', sx + sw / 2, cardY + 72, 11.5, 800, '#FFFFFF');
+
+        // Floating Add Button at bottom
+        rr(sx + sw / 2 - 64, sy + sh - 46, 128, 34, 17, '#EA8928');
+        txtC('＋ 點亮一盞燈', sx + sw / 2, sy + sh - 37, 12.5, 800, '#FFFFFF');
+
+        // Optional Add-Light Bottom Sheet Overlay (Scene 2)
+        if (st.addSheet > 0.02) {
+          ctx.fillStyle = 'rgba(28, 25, 23, ' + (0.45 * st.addSheet) + ')';
+          ctx.fillRect(sx, sy, sw, sh);
+          var sheetH = 310;
+          var sheetY = lerp(sy + sh, sy + sh - sheetH, st.addSheet);
+          rr(sx, sheetY, sw, sheetH + 20, 22, '#FFFFFF');
+          txtL('✨ 點亮一盞新燈', sx + 16, sheetY + 16, 14.5, 900, '#292524');
+          txtL('1. 單位：🏡 愛心家園', sx + 16, sheetY + 46, 12, 800, '#C2410C');
+          // 3 light buttons
+          rr(sx + 16, sheetY + 72, 66, 36, 10, '#FAFAF9', '#E7E5E4', 1.5);
+          txtC('🟢 星光', sx + 49, sheetY + 83, 11, 800, '#57534E');
+          rr(sx + 90, sheetY + 72, 66, 36, 10, '#FAFAF9', '#E7E5E4', 1.5);
+          txtC('🟡 隊友', sx + 123, sheetY + 83, 11, 800, '#57534E');
+          rr(sx + 164, sheetY + 72, 66, 36, 10, '#FEF2F2', '#DC2626', 2);
+          txtC('🔴 支援', sx + 197, sheetY + 83, 11, 800, '#DC2626');
+
+          // Typed message box
+          rr(sx + 16, sheetY + 120, sw - 32, 62, 12, '#FFFBF5', '#EA8928', 1.5);
+          var typed = '二樓斜坡止滑條翹起需檢修！'.slice(0, st.typedChars || 0);
+          txtL(typed, sx + 24, sheetY + 132, 12, 700, '#292524');
+          txtL('稱呼選填（安心發聲）', sx + 24, sheetY + 158, 10.5, 600, '#78716C');
+
+          // Privacy pill
+          rr(sx + 16, sheetY + 192, sw - 32, 24, 8, '#FFF7ED', '#FED7AA', 1);
+          txtC('🔒 請勿輸入個人敏感資訊', sx + sw / 2, sheetY + 198, 10.5, 700, '#9A3412');
+
+          // Submit button
+          rr(sx + 16, sheetY + 230, sw - 32, 38, 12, '#EA8928');
+          txtC('點亮地圖 ✨', sx + sw / 2, sheetY + 241, 13.5, 900, '#FFFFFF');
+        }
+
+        // Tap ripple inside left phone
+        if (st.tap) drawTapRipple(sx + st.tap.x, sy + st.tap.y, st.tap.p);
+      }
+
+      // Right Phone Screen: Backstage Dashboard & Multi-Select Compiler
+      function drawRightPhoneUI(sx, sy, sw, sh, st) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(sx, sy, sw, 64);
+        ctx.fillStyle = '#F3E8D8';
+        ctx.fillRect(sx, sy + 64, sw, 1.5);
+        drawEmblem(sx + 24, sy + 44, 22);
+        txtL('後台管理與共用工作台', sx + 42, sy + 35, 13.5, 900, '#292524');
+
+        // Top 3 Dashboard Summary Cards
+        var kpis = [
+          ['🔴 緊急支援', String(st.kpiRed), '#FEF2F2', '#FCA5A5', '#DC2626', st.kpiRed > 0],
+          ['🟡 討論接球', String(st.kpiYellow), '#FFFBEB', '#FCD34D', '#B45309', false],
+          ['🟢 亮點故事', String(st.kpiGreen), '#ECFDF5', '#6EE7B7', '#059669', false]
+        ];
+        var kw = 72, kh = 54, kg = 6;
+        kpis.forEach(function (k, i) {
+          var kx = sx + 10 + i * (kw + kg);
+          var ky = sy + 74;
+          rr(kx, ky, kw, kh, 12, k[2], k[3], k[5] ? 2.5 : 1.5);
+          txtC(k[0], kx + kw / 2, ky + 8, 9.5, 800, '#57534E');
+          txtC(k[1], kx + kw / 2, ky + 26, 20, 900, k[4]);
+        });
+
+        if (st.showCompiler) {
+          // Scene 5: Multi-select + ESG Shared Library view
+          txtL('📥 勾選卡片彙整（已選 2 篇）', sx + 12, sy + 140, 12, 800, '#234E6B');
+          // 2 checked items
+          rr(sx + 10, sy + 162, sw - 20, 44, 11, '#FFF9FA', '#234E6B', 1.8);
+          txtL('☑️ 🏡 愛心家園｜🟢 檢修完成', sx + 18, sy + 176, 11.5, 800, '#292524');
+          rr(sx + 10, sy + 212, sw - 20, 44, 11, '#FFF9FA', '#234E6B', 1.8);
+          txtL('☑️ 🥚 西大據點｜🟡 蛋捲義賣', sx + 18, sy + 226, 11.5, 800, '#292524');
+
+          // Mode Tabs
+          var isEsg = st.compilerTab === 'esg';
+          rr(sx + 10, sy + 268, 110, 30, 10, isEsg ? '#234E6B' : '#FAFAF9', '#234E6B', 1.5);
+          txtC('🤝 公事 ESG 媒合', sx + 65, sy + 276, 10.5, 800, isEsg ? '#FFFFFF' : '#234E6B');
+          rr(sx + 126, sy + 268, 110, 30, 10, !isEsg ? '#234E6B' : '#FAFAF9', '#234E6B', 1.5);
+          txtC('🩺 專資評估清單', sx + 181, sy + 276, 10.5, 800, !isEsg ? '#FFFFFF' : '#234E6B');
+
+          // Generated output box
+          rr(sx + 10, sy + 306, sw - 20, 96, 12, '#FFFFFF', '#D6D3D1', 1.5);
+          txtL(isEsg ? '【仁愛 ESG 企業媒合提案】' : '【專資部現場品管評估清單】', sx + 18, sy + 316, 11, 800, '#C23E62');
+          txtL('1. 西大據點：幸福蛋捲企業合作', sx + 18, sy + 338, 10.5, 600, '#44403C');
+          txtL('2. 愛心家園：無障礙斜坡改善', sx + 18, sy + 356, 10.5, 600, '#44403C');
+          txtL('劃撥帳號防呆：50046446 ✅', sx + 18, sy + 376, 10.5, 800, '#059669');
+
+          // Save to shared library button
+          rr(sx + 10, sy + 412, sw - 20, 34, 11, '#059669');
+          txtC('☁️ 存入團隊共用文章庫', sx + sw / 2, sy + 422, 12, 800, '#FFFFFF');
+
+          if (st.savedShared) {
+            rr(sx + 10, sy + 454, sw - 20, 36, 11, '#FFF3E6', '#EA8928', 1.5);
+            txtC('📚 已同步至團隊共用庫 ✅', sx + sw / 2, sy + 465, 11.5, 800, '#C2410C');
+          }
+        } else {
+          // Normal Backstage Inbox Cards
+          txtL('📥 即時收件匣清單', sx + 12, sy + 140, 12, 800, '#57534E');
+          var cy = sy + 162;
+          if (st.hasRedIncoming) {
+            var rBg = st.homeFlipped ? '#ECFDF5' : '#FEF2F2';
+            var rBd = st.homeFlipped ? '#6EE7B7' : '#FCA5A5';
+            rr(sx + 10, cy, sw - 20, 124, 14, rBg, rBd, 2);
+            txtL('🏡 愛心家園', sx + 18, cy + 10, 13, 900, '#292524');
+            txtL(st.homeFlipped ? '🟢 已翻回綠燈' : (st.homeCaught ? '🤝 專資・阿明' : '🔴 緊急待支援'), sx + sw - 96, cy + 12, 10.5, 800, st.homeFlipped ? '#059669' : '#DC2626');
+            txtL('二樓斜坡止滑條翹起需檢修！', sx + 18, cy + 36, 11.5, 600, '#44403C');
+            if (st.homeFlipped) {
+              rr(sx + 18, cy + 78, sw - 36, 30, 10, '#FFFFFF', '#6EE7B7', 1.5);
+              txtC('❤️ 送出拍拍手', sx + sw / 2, cy + 86, 12, 800, '#059669');
+            } else if (st.homeCaught) {
+              rr(sx + 18, cy + 78, sw - 36, 30, 10, '#D1FAE5');
+              txtC('🤝 專資部・阿明 馳援中', sx + sw / 2, cy + 86, 11.5, 800, '#065F46');
+            } else {
+              rr(sx + 18, cy + 78, sw - 36, 30, 10, '#EF4444');
+              txtC('🙋 我來馳援接球', sx + sw / 2, cy + 86, 12, 800, '#FFFFFF');
+            }
+            cy += 134;
+          }
+
+          rr(sx + 10, cy, sw - 20, 88, 14, '#FFFBEB', '#FCD34D', 1.5);
+          txtL('🥚 西大據點', sx + 18, cy + 10, 12.5, 900, '#292524');
+          txtL('🟡 找神隊友', sx + sw - 78, cy + 12, 10.5, 800, '#B45309');
+          txtL('幸福蛋捲禮盒想串聯企業義賣！', sx + 18, cy + 38, 11.5, 600, '#44403C');
+          txtL('可一鍵轉公事組 ESG 媒合', sx + 18, cy + 60, 10.5, 700, '#78716C');
+        }
+
+        // Catch-the-Ball Modal inside Right Phone (Scene 3)
+        if (st.catchSheet > 0.02) {
+          ctx.fillStyle = 'rgba(28, 25, 23, ' + (0.45 * st.catchSheet) + ')';
+          ctx.fillRect(sx, sy, sw, sh);
+          var cH = 266;
+          var cY = lerp(sy + sh, sy + sh - cH, st.catchSheet);
+          rr(sx, cY, sw, cH + 20, 22, '#FFFFFF');
+          txtL('🙋 專資部／幹部接球當責', sx + 16, cY + 16, 14, 900, '#234E6B');
+          rr(sx + 16, cY + 48, 104, 30, 10, '#FFF3E6', '#EA8928', 2);
+          txtC('🛠️ 專資部 ✅', sx + 68, cY + 56, 11, 800, '#C2410C');
+          rr(sx + 128, cY + 48, 102, 30, 10, '#FAFAF9', '#E7E5E4', 1.5);
+          txtC('📣 公事組', sx + 179, cY + 56, 11, 800, '#57534E');
+
+          txtL('接球稱呼（必填，清楚聯絡）', sx + 16, cY + 90, 11, 800, '#57534E');
+          rr(sx + 16, cY + 110, sw - 32, 32, 10, '#FFFBF5', '#234E6B', 1.5);
+          txtL('阿明（已自動記憶）', sx + 24, cY + 119, 12, 800, '#292524');
+
+          rr(sx + 16, cY + 154, sw - 32, 32, 10, '#FAFAF9', '#D6D3D1', 1);
+          txtL('💬 馬上過去檢修斜坡！', sx + 24, cY + 163, 11.5, 700, '#44403C');
+
+          rr(sx + 16, cY + 200, sw - 32, 38, 12, '#EF4444');
+          txtC('🤝 確認接球！', sx + sw / 2, cY + 211, 13.5, 900, '#FFFFFF');
+        }
+
+        if (st.tap) drawTapRipple(sx + st.tap.x, sy + st.tap.y, st.tap.p);
+      }
+
+      // Draw Signal Bridge & Flying Orb between the two phones
+      function drawBridge(mode, orbProg, orbLabel, orbColor) {
+        var x1 = 460, x2 = 820, y = 412;
+        ctx.save();
+        ctx.setLineDash([8, 8]);
+        ctx.strokeStyle = 'rgba(120, 113, 108, 0.35)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x2, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Center badge
+        if (mode === 'idle') {
+          rr(W / 2 - 110, y - 24, 220, 48, 24, '#FFFFFF', '#E7E5E4', 2);
+          txtC('⚡ 跨層級即時同步', W / 2, y - 9, 16, 800, '#57534E');
+        } else if (mode === 'db') {
+          rr(W / 2 - 134, y - 48, 268, 96, 20, '#ECFDF5', '#34D399', 2.5);
+          txtC('📁 仁愛自有 Google 試算表', W / 2, y - 30, 16, 900, '#059669');
+          txtC('空殼網頁不存資料', W / 2, y - 2, 14, 700, '#292524');
+          txtC('故事潤飾按需選用・絕不覆寫', W / 2, y + 20, 13, 700, '#57534E');
+        }
+
+        if (orbProg > 0 && orbProg < 1) {
+          var p = easeInOut(orbProg);
+          var ox = mode === 'r2l' ? lerp(x2, x1, p) : lerp(x1, x2, p);
+          var oy = y - Math.sin(p * Math.PI) * 76;
+          ctx.shadowColor = orbColor;
+          ctx.shadowBlur = 22;
+          ctx.beginPath();
+          ctx.arc(ox, oy, 20, 0, Math.PI * 2);
+          ctx.fillStyle = orbColor;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          rr(ox - 102, oy - 54, 204, 30, 15, '#FFFFFF', orbColor, 2);
+          txtC(orbLabel, ox, oy - 46, 13.5, 900, orbColor);
+        }
+        ctx.restore();
+      }
+
+      function render(t) {
+        var prog = clamp(t / DURATION, 0, 1);
+
+        // Sleek warm studio gradient background
+        var grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#FFFBF5');
+        grad.addColorStop(0.5, '#FFF7ED');
+        grad.addColorStop(1, '#FFF1F2');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top Minimal Headline Strip (1 crisp sentence per scene)
+        var headline = '';
+        var subline = '';
+        var leftState = { homeRed: false, showHomeCard: false, homeCaught: false, homeFlipped: false, addSheet: 0, typedChars: 0, claps: 1, tap: null };
+        var rightState = { kpiRed: 0, kpiYellow: 2, kpiGreen: 3, hasRedIncoming: false, homeCaught: false, homeFlipped: false, catchSheet: 0, showCompiler: false, compilerTab: 'esg', savedShared: false, tap: null };
+
+        var lScale = 1, rScale = 1, lAlpha = 1, rAlpha = 1;
+        var lX = 290, rX = 990;
+        var bridgeMode = 'idle', orbProg = 0, orbLabel = '', orbColor = '#EF4444';
+
+        if (t < 6) {
+          // Scene 1: Mindset Contrast
+          var p1 = easeOut(t / 0.8);
+          headline = '不同層級的思維，需要同一張看得見的訊號橋';
+          subline = '左：據點／幹部現場發聲  ×  右：專資部品管追蹤 ＆ 公事組媒合';
+          lX = lerp(180, 290, p1);
+          rX = lerp(1100, 990, p1);
+          // Mindset callouts
+        } else if (t < 15) {
+          // Scene 2: Left Phone sends a Red Light ball
+          var lt2 = t - 6;
+          headline = '① 據點／幹部 10 秒發球：安全訊號直達、不被 LINE 洗版';
+          subline = '稱呼選填保護心理安全感，按一下「點亮地圖」立即同步';
+          lScale = 1.05; rScale = 0.96; rAlpha = 0.88;
+          if (lt2 < 1.0) {
+            leftState.tap = { x: 123, y: 475, p: lt2 / 0.8 };
+          } else if (lt2 < 5.6) {
+            leftState.addSheet = easeOut((lt2 - 1.0) / 0.45);
+            leftState.typedChars = Math.floor(clamp((lt2 - 1.8) / 2.2, 0, 1) * 14);
+            if (lt2 > 4.6) leftState.tap = { x: 123, y: 438, p: (lt2 - 4.6) / 0.8 };
+          } else {
+            leftState.addSheet = 1 - easeOut((lt2 - 5.6) / 0.3);
+            leftState.homeRed = true;
+            leftState.showHomeCard = true;
+            orbProg = clamp((lt2 - 6.0) / 2.4, 0, 1);
+            bridgeMode = 'l2r';
+            orbLabel = '🔴 愛心家園：斜坡需檢修';
+            orbColor = '#DC2626';
+            if (lt2 > 8.1) {
+              rightState.kpiRed = 1;
+              rightState.hasRedIncoming = true;
+            }
+          }
+        } else if (t < 25) {
+          // Scene 3: Right Phone catches the ball with required name
+          var lt3 = t - 15;
+          headline = '② 專資部／幹部即時接球：必填稱呼，品管追蹤當責落地';
+          subline = '全院一眼看見誰接手、找誰聯絡，徹底打破旁觀者效應';
+          lScale = 0.96; lAlpha = 0.88; rScale = 1.05;
+          leftState.homeRed = true; leftState.showHomeCard = true;
+          rightState.kpiRed = 1; rightState.hasRedIncoming = true;
+
+          if (lt3 < 1.2) {
+            rightState.tap = { x: 123, y: 255, p: lt3 / 0.9 };
+          } else if (lt3 < 6.0) {
+            rightState.catchSheet = easeOut((lt3 - 1.2) / 0.45);
+            if (lt3 > 5.0) rightState.tap = { x: 123, y: 458, p: (lt3 - 5.0) / 0.8 };
+          } else {
+            rightState.catchSheet = 1 - easeOut((lt3 - 6.0) / 0.3);
+            rightState.homeCaught = true;
+            orbProg = clamp((lt3 - 6.3) / 2.5, 0, 1);
+            bridgeMode = 'r2l';
+            orbLabel = '🤝 專資部・阿明 接球中';
+            orbColor = '#0F766E';
+            if (lt3 > 8.5) leftState.homeCaught = true;
+          }
+        } else if (t < 33) {
+          // Scene 4: Flip to Green + Clap celebration
+          var lt4 = t - 25;
+          headline = '③ 化解後親手「翻回綠燈」：把回報壓力變成團隊成就感';
+          subline = '紅燈歸零、綠燈加一，跨組再送出 ❤️ 拍拍手肯定彼此';
+          leftState.showHomeCard = true; rightState.hasRedIncoming = true;
+          if (lt4 < 1.6) {
+            leftState.homeRed = true; leftState.homeCaught = true;
+            rightState.kpiRed = 1; rightState.homeCaught = true;
+            leftState.tap = { x: 123, y: 274, p: lt4 / 1.0 };
+          } else {
+            leftState.homeFlipped = true;
+            rightState.homeFlipped = true;
+            rightState.kpiRed = 0; rightState.kpiGreen = 4;
+            if (lt4 > 3.2 && lt4 < 4.4) {
+              rightState.tap = { x: 123, y: 255, p: (lt4 - 3.2) / 0.9 };
+            }
+            if (lt4 >= 4.0) {
+              orbProg = clamp((lt4 - 4.0) / 2.4, 0, 1);
+              bridgeMode = 'r2l';
+              orbLabel = '❤️ 跨組拍拍手 +1';
+              orbColor = '#C23E62';
+              if (lt4 > 6.2) leftState.claps = 2;
+            }
+          }
+        } else if (t < 42) {
+          // Scene 5: Right Phone Backstage multi-select & ESG / Ergo handoff
+          var lt5 = t - 33;
+          headline = '④ 跨層級彙整：專資評估 ＆ 公事媒合各取所需，資料不重複填';
+          subline = '自由勾選卡片一鍵轉成 ESG 或評估清單，故事潤飾按需選用・絕不覆寫';
+          lScale = 0.94; lAlpha = 0.78; rScale = 1.05;
+          leftState.showHomeCard = true; leftState.homeFlipped = true; leftState.claps = 2;
+          rightState.kpiRed = 0; rightState.kpiGreen = 4;
+          rightState.showCompiler = true;
+          rightState.compilerTab = lt5 < 3.5 ? 'ergo' : 'esg';
+          bridgeMode = 'db';
+          if (lt5 > 3.2 && lt5 < 4.2) rightState.tap = { x: 65, y: 283, p: (lt5 - 3.2) / 0.8 };
+          if (lt5 > 5.8 && lt5 < 6.8) rightState.tap = { x: 123, y: 429, p: (lt5 - 5.8) / 0.8 };
+          if (lt5 > 6.5) rightState.savedShared = true;
+        } else {
+          // Scene 6: Modular & Flexible Closing
+          var lt6 = t - 42;
+          var p6 = easeOut(lt6 / 0.9);
+          headline = '';
+          lX = lerp(290, 195, p6);
+          rX = lerp(990, 1085, p6);
+          lScale = lerp(0.94, 0.82, p6);
+          rScale = lerp(1.05, 0.82, p6);
+          lAlpha = 0.86; rAlpha = 0.86;
+          leftState.showHomeCard = true; leftState.homeFlipped = true; leftState.claps = 2;
+          rightState.kpiRed = 0; rightState.kpiGreen = 4; rightState.showCompiler = true; rightState.savedShared = true;
+        }
+
+        // Draw Top Headline
+        if (headline) {
+          txtC(headline, W / 2, 24, 30, 900, '#292524');
+          txtC(subline, W / 2, 66, 18, 700, '#78716C');
+        }
+
+        // Draw Bridge (Scenes 1-5)
+        if (t < 42) {
+          drawBridge(bridgeMode, orbProg, orbLabel, orbColor);
+        }
+
+        // Draw Left & Right Phones
+        drawPhone(lX, 412, lScale, lAlpha, '📱 據點／幹部（發球端）', '#EA8928', lScale > 1 ? 'rgba(234,137,40,0.35)' : null, function (sx, sy, sw, sh) {
+          drawLeftPhoneUI(sx, sy, sw, sh, leftState);
+        });
+
+        drawPhone(rX, 412, rScale, rAlpha, '📊 專資部／公事組（接球彙整端）', '#234E6B', rScale > 1 ? 'rgba(35,78,107,0.35)' : null, function (sx, sy, sw, sh) {
+          drawRightPhoneUI(sx, sy, sw, sh, rightState);
+        });
+
+        // Scene 1 Mindset Speech Bubbles
+        if (t < 6 && t > 0.6) {
+          var pb = easeOut((t - 0.6) / 0.6);
+          ctx.save(); ctx.globalAlpha = pb;
+          rr(438, 224, 404, 62, 18, '#FFFFFF', '#EA8928', 2.5);
+          txtC('👈 據點：現場卡點怎麼說才不被洗版？', 640, 245, 17, 800, '#C2410C');
+          rr(438, 302, 404, 62, 18, '#FFFFFF', '#234E6B', 2.5);
+          txtC('👉 專資／公事：怎麼掌握優先與追蹤？', 640, 323, 17, 800, '#234E6B');
+          ctx.restore();
+        }
+
+        // Scene 6 Center Hero Overlay
+        if (t >= 42) {
+          var pEnd = easeOut((t - 42) / 0.8);
+          ctx.save(); ctx.globalAlpha = pEnd;
+          rr(W / 2 - 270, 145, 540, 440, 30, 'rgba(255,255,255,0.96)', '#FDBA74', 3);
+          drawEmblem(W / 2, 232, 86);
+          txtC('仁愛服務溫度地圖', W / 2, 298, 40, 900, '#292524');
+          txtC('讓每個層級，看見彼此的需要', W / 2, 354, 24, 800, '#C23E62');
+          rr(W / 2 - 210, 406, 420, 44, 22, '#FFF3E6', '#EA8928', 2);
+          txtC('不綁死流程・不留存資料・依組織層級彈性調整', W / 2, 419, 16.5, 800, '#C2410C');
+          txtC('新竹市天主教仁愛社會福利基金會｜數位協力原型', W / 2, 480, 16, 700, '#78716C');
+          txtC('點上方連結即可親手體驗或查看完整架構圖', W / 2, 514, 15, 700, '#059669');
+          ctx.restore();
+        }
+
+        // Bottom thin progress bar
+        ctx.fillStyle = 'rgba(41, 37, 36, 0.1)';
+        ctx.fillRect(0, H - 7, W, 7);
+        ctx.fillStyle = '#EA8928';
+        ctx.fillRect(0, H - 7, W * prog, 7);
+      }
+
+      function getSceneIdx(t) {
+        if (t < 6) return 0;
+        if (t < 15) return 1;
+        if (t < 25) return 2;
+        if (t < 33) return 3;
+        if (t < 42) return 4;
+        return 5;
+      }
+
+      function updateUI() {
+        var sec = Math.floor(currentTime);
+        document.getElementById('timeLabel').textContent = '00:' + String(sec).padStart(2, '0') + ' / 00:48';
+        document.getElementById('scrubber').value = currentTime.toFixed(2);
+        document.getElementById('btnPlayPause').textContent = playing ? '⏸ 暫停' : '▶ 播放';
+        document.getElementById('playOverlay').classList.toggle('hidden', playing || currentTime > 0.05);
+        var idx = getSceneIdx(currentTime);
+        document.querySelectorAll('.chap-btn').forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+      }
+
+      function tick(ts) {
+        if (playing) {
+          if (lastTs !== null) currentTime += (ts - lastTs) / 1000;
+          lastTs = ts;
+          var beat = Math.floor(currentTime * 2);
+          if (beat !== lastBeat && currentTime < DURATION) {
+            lastBeat = beat;
+            playPulse(beat);
+          }
+          if (currentTime >= DURATION) {
+            currentTime = DURATION;
+            playing = false;
+            lastTs = null;
+          }
+          render(currentTime);
+          updateUI();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function togglePlay() {
+        ensureAudio();
+        if (currentTime >= DURATION) { currentTime = 0; lastBeat = -1; }
+        playing = !playing;
+        lastTs = null;
+        if (playing) lastBeat = Math.floor(currentTime * 2) - 1;
+        updateUI();
+      }
+
+      document.getElementById('stageWrap').addEventListener('click', togglePlay);
+      document.getElementById('btnPlayPause').addEventListener('click', togglePlay);
+      document.getElementById('btnReplay').addEventListener('click', function () {
+        ensureAudio();
+        currentTime = 0; lastBeat = -1; playing = true; lastTs = null;
+        render(0); updateUI();
+      });
+
+      document.getElementById('btnMute').addEventListener('click', function () {
+        muted = !muted;
+        if (masterGain) masterGain.gain.value = muted ? 0 : 0.13;
+        this.textContent = muted ? '🔇 配樂關' : '🔊 配樂開';
+      });
+
+      document.getElementById('scrubber').addEventListener('input', function () {
+        currentTime = parseFloat(this.value) || 0;
+        lastBeat = Math.floor(currentTime * 2);
+        render(currentTime); updateUI();
+      });
+
+      document.querySelectorAll('.chap-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          ensureAudio();
+          currentTime = parseFloat(btn.getAttribute('data-sec')) || 0;
+          lastBeat = Math.floor(currentTime * 2) - 1;
+          playing = true; lastTs = null;
+          render(currentTime); updateUI();
+        });
+      });
+
+      document.getElementById('btnDownloadVideo').addEventListener('click', function () {
+        if (recording) return;
+        if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+          document.getElementById('statusNote').textContent = '目前瀏覽器不支援直接錄製，建議用電腦 Chrome 開啟按下載，或直接把本頁網址傳到 LINE 觀看！';
+          return;
+        }
+        ensureAudio();
+        recording = true;
+        var btn = this;
+        btn.disabled = true;
+        btn.textContent = '⏺ 錄製中（48 秒自動下載）...';
+        document.getElementById('statusNote').textContent = '正在高畫質錄製 48 秒雙手機產品短片，完成後將自動下載影片檔！';
+
+        var videoStream = canvas.captureStream(30);
+        var tracks = videoStream.getVideoTracks().slice();
+        if (audioDest && audioDest.stream) {
+          audioDest.stream.getAudioTracks().forEach(function (tr) { tracks.push(tr); });
+        }
+        var combined = new MediaStream(tracks);
+        var mime = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')
+          ? 'video/mp4;codecs=avc1'
+          : (MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm');
+        var ext = mime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+        var chunks = [];
+        var rec = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 4000000 });
+        rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        rec.onstop = function () {
+          var blob = new Blob(chunks, { type: mime });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = '仁愛服務溫度地圖_雙手機實機操作短片48秒.' + ext;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          recording = false;
+          btn.disabled = false;
+          btn.textContent = '⬇️ 錄製並下載 48 秒影片檔';
+          document.getElementById('statusNote').textContent = '🎉 48 秒雙手機產品短片已下載完成！可直接放進簡報或傳到 LINE。';
+        };
+
+        currentTime = 0; lastBeat = -1; playing = true; lastTs = null;
+        rec.start();
+
+        var checkStop = setInterval(function () {
+          if (!playing || currentTime >= DURATION) {
+            clearInterval(checkStop);
+            if (rec.state !== 'inactive') rec.stop();
+          }
+        }, 200);
+      });
+
+      render(0);
+      updateUI();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
