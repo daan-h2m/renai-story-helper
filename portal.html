@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <title>仁愛服務溫度地圖｜整合入口</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --ink: #292524;
+      --muted: #57534E;
+      --brand: #EA8928;
+      --brand-deep: #C2410C;
+      --brand-rose: #C23E62;
+      --brand-soft: #FFF3E6;
+      --navy: #234E6B;
+      --navy-soft: #EDF3F8;
+      --green-bg: #ECFDF5;
+      --green-bd: #6EE7B7;
+      --green-ink: #059669;
+      --border: #E7E5E4;
+      --radius: 24px;
+      --shadow: 0 10px 28px rgba(41, 37, 36, 0.07);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      line-height: 1.55;
+      padding-bottom: 52px;
+    }
+
+    .topbar {
+      background: rgba(255, 251, 245, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(234, 137, 40, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .brand-org {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-rose);
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .share-btn {
+      border: 1.5px solid var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-deep);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFF1F2 100%);
+      border: 2px solid #FED7AA;
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #FDBA74;
+      color: var(--brand-deep);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 640px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 4-Card Portal Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .entry-card {
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .entry-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(41, 37, 36, 0.10);
+    }
+
+    .entry-card:active { transform: scale(0.985); }
+
+    .entry-card.accent-orange { border-color: #FDBA74; background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF5 100%); }
+    .entry-card.accent-rose { border-color: #FBCFE8; background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F9 100%); }
+    .entry-card.accent-navy { border-color: #CBD5E1; background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%); }
+    .entry-card.accent-green { border-color: #A7F3D0; background: linear-gradient(180deg, #FFFFFF 0%, #F2FDF8 100%); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .accent-orange .icon-badge { background: #FFF3E6; }
+    .accent-rose .icon-badge { background: #FFF1F2; }
+    .accent-navy .icon-badge { background: #EDF3F8; }
+    .accent-green .icon-badge { background: #ECFDF5; }
+
+    .tag-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .accent-orange .tag-pill { background: #EA8928; color: #fff; }
+    .accent-rose .tag-pill { background: #C23E62; color: #fff; }
+    .accent-navy .tag-pill { background: #234E6B; color: #fff; }
+    .accent-green .tag-pill { background: #059669; color: #fff; }
+
+    .entry-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .entry-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(41, 37, 36, 0.12);
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .accent-orange .cta-row { color: var(--brand-deep); }
+    .accent-rose .cta-row { color: var(--brand-rose); }
+    .accent-navy .cta-row { color: var(--navy); }
+    .accent-green .cta-row { color: var(--green-ink); }
+
+    /* Sub-links bar */
+    .quick-bar {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-bar-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .quick-btn {
+      text-decoration: none;
+      background: var(--navy-soft);
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 8px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 0 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(41, 37, 36, 0.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="16" y="3" width="16" height="42" rx="4" fill="#EA8928" />
+          <rect x="3" y="16" width="42" height="16" rx="4" fill="#EA8928" />
+          <rect x="13" y="13" width="22" height="22" rx="5" fill="#FFFFFF" />
+          <path d="M24 32.5C24 32.5 15.5 26.8 15.5 21.2C15.5 18.4 17.7 16.5 20.2 16.5C21.9 16.5 23.3 17.4 24 18.7C24.7 17.4 26.1 16.5 27.8 16.5C30.3 16.5 32.5 18.4 32.5 21.2C32.5 26.8 24 32.5 24 32.5Z" fill="#C23E62" />
+        </svg>
+        <div>
+          <span class="brand-org">新竹市天主教仁愛社會福利基金會</span>
+          <h1 class="brand-title">仁愛服務溫度地圖｜整合入口</h1>
+        </div>
+      </div>
+      <button id="btnCopyPortal" class="share-btn" type="button">🔗 複製入口網址</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="hero-pill">🧡 四合一整合導覽｜手機與電腦皆可一鍵開啟</span>
+      <h2>讓每個層級，看見彼此的需要</h2>
+      <p>
+        免下載 App、免申請帳號，從熟悉的 LINE 點開即可瀏覽短片、檢視完整概念架構，或直接親手體驗互動系統。
+      </p>
+    </section>
+
+    <section class="grid" aria-label="四大主要入口">
+      <!-- 1. 48 秒雙手機實機操作產品短片 -->
+      <a id="linkDemoVideo" class="entry-card accent-rose" href="demo-video.html">
+        <div>
+          <div class="card-top">
+            <div class="icon-badge" aria-hidden="true">📱</div>
+            <span class="tag-pill">推薦先看・48 秒</span>
+          </div>
+          <h3 class="entry-title" style="margin-top:12px;">雙手機實機操作產品短片</h3>
+          <p class="entry-desc">
+            左右兩台手機同框即時演示：據點／幹部發球 ➔ 專資部／公事組接球當責 ➔ 翻回綠燈閉環與跨層級彙整（可下載影片檔）。
+          </p>
+        </div>
+        <div class="cta-row">
+          <span>點此播放實機操作短片</span>
+          <span>▶</span>
+        </div>
+      </a>
+
+      <!-- 2. 主網頁：仁愛服務溫度地圖 -->
+      <a id="linkMainApp" class="entry-card accent-orange" href="v3-map.html">
+        <div>
+          <div class="card-top">
+            <div class="icon-badge" aria-hidden="true">🧡</div>
+            <span class="tag-pill">互動主網頁</span>
+          </div>
+          <h3 class="entry-title" style="margin-top:12px;">仁愛服務溫度地圖（實機體驗）</h3>
+          <p class="entry-desc">
+            六大核心據點色彩卡片牆，支援 10 秒點燈、拍拍手、我來接球、翻回綠燈，並可延伸撰寫故事（獨立欄位不覆寫）或進入後台儀表板。
+          </p>
+        </div>
+        <div class="cta-row">
+          <span>直接開啟互動地圖體驗</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 3. 整體概念與操作架構圖 -->
+      <a id="linkArch" class="entry-card accent-navy" href="architecture.html">
+        <div>
+          <div class="card-top">
+            <div class="icon-badge" aria-hidden="true">📐</div>
+            <span class="tag-pill">主管專用・可存 PDF</span>
+          </div>
+          <h3 class="entry-title" style="margin-top:12px;">整體概念與操作架構圖</h3>
+          <p class="entry-desc">
+            一頁清楚呈現三層系統架構、日常 4 步驟閉環、心理安全感與不對稱當責設計，以及 100% 歸屬仁愛的資安與資料主權說明。
+          </p>
+        </div>
+        <div class="cta-row">
+          <span>查看完整概念與操作架構</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 4. 30 秒核心概念介紹短片 -->
+      <a id="linkPitchVideo" class="entry-card accent-green" href="pitch-video.html">
+        <div>
+          <div class="card-top">
+            <div class="icon-badge" aria-hidden="true">🎬</div>
+            <span class="tag-pill">精華總覽・30 秒</span>
+          </div>
+          <h3 class="entry-title" style="margin-top:12px;">30 秒核心概念介紹短片</h3>
+          <p class="entry-desc">
+            6 幕快速導覽設計理念、三色燈號機制、兩大延伸工作台與資安主權保障，支援章節跳轉與一鍵下載影片檔。
+          </p>
+        </div>
+        <div class="cta-row">
+          <span>點此播放 30 秒精華短片</span>
+          <span>▶</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- 後台管理直通快捷列 -->
+    <section class="quick-bar">
+      <div class="quick-bar-text">📊 主管／公事組／專資部也可直接開啟「後台儀表板與共用文章庫」</div>
+      <a id="linkBackstage" class="quick-btn" href="v2-backstage.html">前往後台工作台 →</a>
+    </section>
+
+    <div class="footer-note">
+      🔒 試用提醒：體驗期間請勿輸入真實姓名、身分證字號、病歷或個人敏感資訊。本網頁僅為空殼介面不儲存資料，正式導入可 100% 移交仁愛官方自主管理。
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var SYNC_KEY = 'renai_pulse_sync_url';
+      var params = new URLSearchParams(window.location.search);
+      var syncParam = params.get('sync') || (function () {
+        try { return localStorage.getItem(SYNC_KEY) || ''; } catch (e) { return ''; }
+      })();
+
+      if (syncParam && syncParam.indexOf('https://script.google.com/') === 0) {
+        try { localStorage.setItem(SYNC_KEY, syncParam); } catch (e) {}
+        var qs = '?sync=' + encodeURIComponent(syncParam);
+        document.getElementById('linkMainApp').href = 'v3-map.html' + qs;
+        document.getElementById('linkBackstage').href = 'v2-backstage.html' + qs;
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      document.getElementById('btnCopyPortal').addEventListener('click', function () {
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            showToast('🔗 已複製整合入口網址，可直接貼到 LINE！');
+          }).catch(function () {
+            showToast('請從瀏覽器網址列複製分享');
+          });
+        } else {
+          showToast('請從瀏覽器網址列複製分享');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
