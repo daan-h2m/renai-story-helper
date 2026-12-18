@@ -497,10 +497,10 @@
 
         // 6 unit mini tiles (2 rows x 3 cols)
         var units = [
-          ['☀️ 晨曦', '#ECFDF5', '#6EE7B7'],
+          ['☀️ 晨曦中心', '#ECFDF5', '#6EE7B7'],
           ['🥚 西大', '#FFFBEB', '#FCD34D'],
           ['🌱 早療', '#ECFDF5', '#6EE7B7'],
-          ['🏡 愛心家園', st.homeRed ? '#FEF2F2' : '#ECFDF5', st.homeRed ? '#FCA5A5' : '#6EE7B7'],
+          ['🏡 社區家園', st.homeRed ? '#FEF2F2' : '#ECFDF5', st.homeRed ? '#FCA5A5' : '#6EE7B7'],
           ['📣 公事', '#FFFBEB', '#FCD34D'],
           ['🛠️ 專資', '#ECFDF5', '#6EE7B7']
         ];
@@ -523,7 +523,7 @@
           var badgeTxt = st.homeFlipped ? '🟢 星光' : '🔴 需支援';
 
           rr(sx + 10, cardY, sw - 20, st.homeCaught || st.homeFlipped ? 152 : 124, 16, bg, bd, 2);
-          txtL('🏡 愛心家園', sx + 20, cardY + 12, 13.5, 900, '#292524');
+          txtL('🏡 社區家園', sx + 20, cardY + 12, 13.5, 900, '#292524');
           rr(sx + sw - 82, cardY + 10, 62, 20, 10, badgeBg);
           txtC(badgeTxt, sx + sw - 51, cardY + 14, 10.5, 800, badgeInk);
 
@@ -572,7 +572,7 @@
           var sheetY = lerp(sy + sh, sy + sh - sheetH, st.addSheet);
           rr(sx, sheetY, sw, sheetH + 20, 22, '#FFFFFF');
           txtL('✨ 點亮一盞新燈', sx + 16, sheetY + 16, 14.5, 900, '#292524');
-          txtL('1. 單位：🏡 愛心家園', sx + 16, sheetY + 46, 12, 800, '#C2410C');
+          txtL('1. 單位：🏡 社區家園', sx + 16, sheetY + 46, 12, 800, '#C2410C');
           // 3 light buttons
           rr(sx + 16, sheetY + 72, 66, 36, 10, '#FAFAF9', '#E7E5E4', 1.5);
           txtC('🟢 星光', sx + 49, sheetY + 83, 11, 800, '#57534E');
@@ -629,7 +629,7 @@
           txtL('📥 勾選卡片彙整（已選 2 篇）', sx + 12, sy + 140, 12, 800, '#234E6B');
           // 2 checked items
           rr(sx + 10, sy + 162, sw - 20, 44, 11, '#FFF9FA', '#234E6B', 1.8);
-          txtL('☑️ 🏡 愛心家園｜🟢 檢修完成', sx + 18, sy + 176, 11.5, 800, '#292524');
+          txtL('☑️ 🏡 社區家園｜🟢 檢修完成', sx + 18, sy + 176, 11.5, 800, '#292524');
           rr(sx + 10, sy + 212, sw - 20, 44, 11, '#FFF9FA', '#234E6B', 1.8);
           txtL('☑️ 🥚 西大據點｜🟡 蛋捲義賣', sx + 18, sy + 226, 11.5, 800, '#292524');
 
@@ -644,7 +644,7 @@
           rr(sx + 10, sy + 306, sw - 20, 96, 12, '#FFFFFF', '#D6D3D1', 1.5);
           txtL(isEsg ? '【仁愛 ESG 企業媒合提案】' : '【專資部現場品管評估清單】', sx + 18, sy + 316, 11, 800, '#C23E62');
           txtL('1. 西大據點：幸福蛋捲企業合作', sx + 18, sy + 338, 10.5, 600, '#44403C');
-          txtL('2. 愛心家園：無障礙斜坡改善', sx + 18, sy + 356, 10.5, 600, '#44403C');
+          txtL('2. 社區家園：無障礙斜坡改善', sx + 18, sy + 356, 10.5, 600, '#44403C');
           txtL('劃撥帳號防呆：50046446 ✅', sx + 18, sy + 376, 10.5, 800, '#059669');
 
           // Save to shared library button
@@ -663,7 +663,7 @@
             var rBg = st.homeFlipped ? '#ECFDF5' : '#FEF2F2';
             var rBd = st.homeFlipped ? '#6EE7B7' : '#FCA5A5';
             rr(sx + 10, cy, sw - 20, 124, 14, rBg, rBd, 2);
-            txtL('🏡 愛心家園', sx + 18, cy + 10, 13, 900, '#292524');
+            txtL('🏡 社區家園', sx + 18, cy + 10, 13, 900, '#292524');
             txtL(st.homeFlipped ? '🟢 已翻回綠燈' : (st.homeCaught ? '🤝 專資・阿明' : '🔴 緊急待支援'), sx + sw - 96, cy + 12, 10.5, 800, st.homeFlipped ? '#059669' : '#DC2626');
             txtL('二樓斜坡止滑條翹起需檢修！', sx + 18, cy + 36, 11.5, 600, '#44403C');
             if (st.homeFlipped) {
@@ -801,7 +801,7 @@
             leftState.showHomeCard = true;
             orbProg = clamp((lt2 - 6.0) / 2.4, 0, 1);
             bridgeMode = 'l2r';
-            orbLabel = '🔴 愛心家園：斜坡需檢修';
+            orbLabel = '🔴 社區家園：斜坡需檢修';
             orbColor = '#DC2626';
             if (lt2 > 8.1) {
               rightState.kpiRed = 1;
